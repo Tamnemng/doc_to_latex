@@ -1,0 +1,74 @@
+{
+  "0": {
+    "title": "Introduction",
+    "role": "introduction",
+    "reviews": [
+      [
+        {
+          "summary": "Mock review for introduction.",
+          "ready_for_next_stage": true,
+          "issues": [],
+          "strengths": [
+            "Structure preserved for local validation."
+          ]
+        },
+        {
+          "summary": "Mock review for introduction.",
+          "ready_for_next_stage": true,
+          "issues": [],
+          "strengths": [
+            "Structure preserved for local validation."
+          ]
+        }
+      ]
+    ]
+  },
+  "1": {
+    "title": "Method",
+    "role": "method",
+    "reviews": [
+      [
+        {
+          "summary": "Mock review for method.",
+          "ready_for_next_stage": true,
+          "issues": [],
+          "strengths": [
+            "Structure preserved for local validation."
+          ]
+        },
+        {
+          "summary": "Mock review for method.",
+          "ready_for_next_stage": true,
+          "issues": [],
+          "strengths": [
+            "Structure preserved for local validation."
+          ]
+        }
+      ]
+    ]
+  },
+  "2": {
+    "title": "Experiments",
+    "role": "experiments",
+    "reviews": [
+      [
+        {
+          "summary": "Mock review for experiments.",
+          "ready_for_next_stage": true,
+          "issues": [],
+          "strengths": [
+            "Structure preserved for local validation."
+          ]
+        },
+        {
+          "summary": "Mock review for experiments.",
+          "ready_for_next_stage": true,
+          "issues": [],
+          "strengths": [
+            "Structure preserved for local validation."
+          ]
+        }
+      ]
+    ]
+  }
+}

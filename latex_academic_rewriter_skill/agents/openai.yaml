@@ -1,0 +1,4 @@
+version: 1
+display_name: LaTeX Academic Rewriter
+short_description: Multi-agent LaTeX-to-IEEE paper rewriting skill with planner, writer, cleaner, math, figure-table, reviewer, and finalizer stages.
+default_prompt: Rewrite this LaTeX draft into a publication-ready IEEE-style paper while preserving equations, figures, tables, citations, and technical correctness.

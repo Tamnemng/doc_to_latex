@@ -1,0 +1,64 @@
+\documentclass[conference]{IEEEtran}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{array}
+\usepackage{cite}
+\usepackage{url}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\hypersetup{
+  colorlinks=true,
+  linkcolor=black,
+  citecolor=black,
+  urlcolor=blue
+}
+
+\usepackage{amsmath}
+\usepackage{graphicx}
+
+\title{Skeleton-Guided Video Understanding}
+\author{
+\IEEEauthorblockN{Jane Doe}
+\IEEEauthorblockA{Affiliation \\ jane.doe@example.com}
+}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+This paper studies multimodal human action recognition under occlusion and viewpoint variation. We present a skeleton-guided fusion framework that combines RGB and graph-based pose features through a confidence-aware gating mechanism. The rewritten paper structure emphasizes the problem setting, technical formulation, and evaluation protocol in a concise IEEE style.
+\end{abstract}
+
+\begin{IEEEkeywords}
+action recognition, multimodal fusion, skeleton modeling, graph convolution
+\end{IEEEkeywords}
+
+\section{Introduction}
+Human action recognition remains difficult when appearance and motion cues become unreliable because of occlusion, viewpoint shifts, or sensor noise. To address this issue, we study a skeleton-guided multimodal fusion framework that combines RGB features with graph-based pose representations. The paper focuses on clarifying the motivation, separating technical design from empirical findings, and presenting contributions in a publication-oriented format.
+
+\section{Method}
+The RGB stream is encoded with a convolutional backbone, whereas the skeleton stream is modeled by a graph convolutional network. The fused representation is defined as
+\begin{equation}
+z = \alpha f_{rgb}(x) + (1-\alpha) f_{skel}(s).
+\end{equation}
+A confidence gate then estimates which modality should dominate the final representation for a given sample.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.8\linewidth]{images/media/image1.png}
+\caption{Overview of the skeleton-guided multimodal fusion pipeline.}
+\label{fig:pipeline}
+\end{figure}
+
+\section{Experiments}
+The evaluation compares the proposed model with competitive baselines on two benchmark datasets. In the full document, all tables, metrics, and dataset details should be preserved exactly while the surrounding prose is rewritten for clarity and stronger academic framing.
+
+\bibliography{refs}
+
+\end{document}

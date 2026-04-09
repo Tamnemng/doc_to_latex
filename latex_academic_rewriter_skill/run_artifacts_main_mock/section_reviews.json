@@ -1,0 +1,560 @@
+{
+  "0": {
+    "title": "Front Matter",
+    "role": "front_matter",
+    "reviews": [
+      [
+        {
+          "summary": "Mock review for front_matter.",
+          "ready_for_next_stage": true,
+          "issues": [],
+          "strengths": [
+            "Structure preserved for local validation."
+          ]
+        },
+        {
+          "summary": "Mock review for front_matter.",
+          "ready_for_next_stage": true,
+          "issues": [],
+          "strengths": [
+            "Structure preserved for local validation."
+          ]
+        }
+      ]
+    ]
+  },
+  "1": {
+    "title": "LỜI CẢM ƠN",
+    "role": "acknowledgment",
+    "reviews": [
+      [
+        {
+          "summary": "Mock review for acknowledgment.",
+          "ready_for_next_stage": true,
+          "issues": [],
+          "strengths": [
+            "Structure preserved for local validation."
+          ]
+        },
+        {
+          "summary": "Mock review for acknowledgment.",
+          "ready_for_next_stage": true,
+          "issues": [],
+          "strengths": [
+            "Structure preserved for local validation."
+          ]
+        }
+      ]
+    ]
+  },
+  "2": {
+    "title": "LỜI CAM ĐOAN",
+    "role": "declaration",
+    "reviews": [
+      [
+        {
+          "summary": "Mock review for declaration.",
+          "ready_for_next_stage": true,
+          "issues": [],
+          "strengths": [
+            "Structure preserved for local validation."
+          ]
+        },
+        {
+          "summary": "Mock review for declaration.",
+          "ready_for_next_stage": true,
+          "issues": [],
+          "strengths": [
+            "Structure preserved for local validation."
+          ]
+        }
+      ]
+    ]
+  },
+  "3": {
+    "title": "MỤC LỤC",
+    "role": "toc",
+    "reviews": [
+      [
+        {
+          "summary": "Mock review for toc.",
+          "ready_for_next_stage": true,
+          "issues": [],
+          "strengths": [
+            "Structure preserved for local validation."
+          ]
+        },
+        {
+          "summary": "Mock review for toc.",
+          "ready_for_next_stage": true,
+          "issues": [],
+          "strengths": [
+            "Structure preserved for local validation."
+          ]
+        }
+      ]
+    ]
+  },
+  "4": {
+    "title": "DANH MỤC CÁC TỪ VIẾT TẮT",
+    "role": "abbreviations",
+    "reviews": [
+      [
+        {
+          "summary": "Mock review for abbreviations.",
+          "ready_for_next_stage": true,
+          "issues": [],
+          "strengths": [
+            "Structure preserved for local validation."
+          ]
+        },
+        {
+          "summary": "Mock review for abbreviations.",
+          "ready_for_next_stage": true,
+          "issues": [],
+          "strengths": [
+            "Structure preserved for local validation."
+          ]
+        }
+      ]
+    ]
+  },
+  "5": {
+    "title": "DANH MỤC BẢNG BIỂU",
+    "role": "list_of_tables",
+    "reviews": [
+      [
+        {
+          "summary": "Mock review for list_of_tables.",
+          "ready_for_next_stage": true,
+          "issues": [],
+          "strengths": [
+            "Structure preserved for local validation."
+          ]
+        },
+        {
+          "summary": "Mock review for list_of_tables.",
+          "ready_for_next_stage": true,
+          "issues": [],
+          "strengths": [
+            "Structure preserved for local validation."
+          ]
+        }
+      ]
+    ]
+  },
+  "6": {
+    "title": "DANH MỤC HÌNH ẢNH",
+    "role": "list_of_figures",
+    "reviews": [
+      [
+        {
+          "summary": "Mock review for list_of_figures.",
+          "ready_for_next_stage": true,
+          "issues": [],
+          "strengths": [
+            "Structure preserved for local validation."
+          ]
+        },
+        {
+          "summary": "Mock review for list_of_figures.",
+          "ready_for_next_stage": true,
+          "issues": [],
+          "strengths": [
+            "Structure preserved for local validation."
+          ]
+        }
+      ]
+    ]
+  },
+  "7": {
+    "title": "MỞ ĐẦU",
+    "role": "introduction",
+    "reviews": [
+      [
+        {
+          "summary": "Mock review for introduction.",
+          "ready_for_next_stage": true,
+          "issues": [],
+          "strengths": [
+            "Structure preserved for local validation."
+          ]
+        },
+        {
+          "summary": "Mock review for introduction.",
+          "ready_for_next_stage": true,
+          "issues": [],
+          "strengths": [
+            "Structure preserved for local validation."
+          ]
+        }
+      ]
+    ]
+  },
+  "8": {
+    "title": "TỔNG QUAN TÌNH HÌNH NGHIÊN CỨU",
+    "role": "related_work",
+    "reviews": [
+      [
+        {
+          "summary": "Mock review for related_work.",
+          "ready_for_next_stage": true,
+          "issues": [],
+          "strengths": [
+            "Structure preserved for local validation."
+          ]
+        },
+        {
+          "summary": "Mock review for related_work.",
+          "ready_for_next_stage": true,
+          "issues": [],
+          "strengths": [
+            "Structure preserved for local validation."
+          ]
+        }
+      ],
+      [
+        {
+          "summary": "Mock review for related_work.",
+          "ready_for_next_stage": true,
+          "issues": [],
+          "strengths": [
+            "Structure preserved for local validation."
+          ]
+        },
+        {
+          "summary": "Mock review for related_work.",
+          "ready_for_next_stage": true,
+          "issues": [],
+          "strengths": [
+            "Structure preserved for local validation."
+          ]
+        }
+      ]
+    ]
+  },
+  "9": {
+    "title": "CƠ SỞ LÝ THUYẾT",
+    "role": "body",
+    "reviews": [
+      [
+        {
+          "summary": "Mock review for body.",
+          "ready_for_next_stage": true,
+          "issues": [],
+          "strengths": [
+            "Structure preserved for local validation."
+          ]
+        },
+        {
+          "summary": "Mock review for body.",
+          "ready_for_next_stage": true,
+          "issues": [],
+          "strengths": [
+            "Structure preserved for local validation."
+          ]
+        }
+      ],
+      [
+        {
+          "summary": "Mock review for body.",
+          "ready_for_next_stage": true,
+          "issues": [],
+          "strengths": [
+            "Structure preserved for local validation."
+          ]
+        },
+        {
+          "summary": "Mock review for body.",
+          "ready_for_next_stage": true,
+          "issues": [],
+          "strengths": [
+            "Structure preserved for local validation."
+          ]
+        }
+      ],
+      [
+        {
+          "summary": "Mock review for body.",
+          "ready_for_next_stage": true,
+          "issues": [],
+          "strengths": [
+            "Structure preserved for local validation."
+          ]
+        },
+        {
+          "summary": "Mock review for body.",
+          "ready_for_next_stage": true,
+          "issues": [],
+          "strengths": [
+            "Structure preserved for local validation."
+          ]
+        }
+      ]
+    ]
+  },
+  "10": {
+    "title": "XỬ LÝ DỮ LIỆU",
+    "role": "body",
+    "reviews": [
+      [
+        {
+          "summary": "Mock review for body.",
+          "ready_for_next_stage": true,
+          "issues": [],
+          "strengths": [
+            "Structure preserved for local validation."
+          ]
+        },
+        {
+          "summary": "Mock review for body.",
+          "ready_for_next_stage": true,
+          "issues": [],
+          "strengths": [
+            "Structure preserved for local validation."
+          ]
+        }
+      ],
+      [
+        {
+          "summary": "Mock review for body.",
+          "ready_for_next_stage": true,
+          "issues": [],
+          "strengths": [
+            "Structure preserved for local validation."
+          ]
+        },
+        {
+          "summary": "Mock review for body.",
+          "ready_for_next_stage": true,
+          "issues": [],
+          "strengths": [
+            "Structure preserved for local validation."
+          ]
+        }
+      ],
+      [
+        {
+          "summary": "Mock review for body.",
+          "ready_for_next_stage": true,
+          "issues": [],
+          "strengths": [
+            "Structure preserved for local validation."
+          ]
+        },
+        {
+          "summary": "Mock review for body.",
+          "ready_for_next_stage": true,
+          "issues": [],
+          "strengths": [
+            "Structure preserved for local validation."
+          ]
+        }
+      ],
+      [
+        {
+          "summary": "Mock review for body.",
+          "ready_for_next_stage": true,
+          "issues": [],
+          "strengths": [
+            "Structure preserved for local validation."
+          ]
+        },
+        {
+          "summary": "Mock review for body.",
+          "ready_for_next_stage": true,
+          "issues": [],
+          "strengths": [
+            "Structure preserved for local validation."
+          ]
+        }
+      ]
+    ]
+  },
+  "11": {
+    "title": "PHƯƠNG PHÁP ĐỀ XUẤT TAM-GCM",
+    "role": "method",
+    "reviews": [
+      [
+        {
+          "summary": "Mock review for method.",
+          "ready_for_next_stage": true,
+          "issues": [],
+          "strengths": [
+            "Structure preserved for local validation."
+          ]
+        },
+        {
+          "summary": "Mock review for method.",
+          "ready_for_next_stage": true,
+          "issues": [],
+          "strengths": [
+            "Structure preserved for local validation."
+          ]
+        }
+      ],
+      [
+        {
+          "summary": "Mock review for method.",
+          "ready_for_next_stage": true,
+          "issues": [],
+          "strengths": [
+            "Structure preserved for local validation."
+          ]
+        },
+        {
+          "summary": "Mock review for method.",
+          "ready_for_next_stage": true,
+          "issues": [],
+          "strengths": [
+            "Structure preserved for local validation."
+          ]
+        }
+      ],
+      [
+        {
+          "summary": "Mock review for method.",
+          "ready_for_next_stage": true,
+          "issues": [],
+          "strengths": [
+            "Structure preserved for local validation."
+          ]
+        },
+        {
+          "summary": "Mock review for method.",
+          "ready_for_next_stage": true,
+          "issues": [],
+          "strengths": [
+            "Structure preserved for local validation."
+          ]
+        }
+      ]
+    ]
+  },
+  "12": {
+    "title": "THỰC NGHIỆM VÀ ĐÁNH GIÁ",
+    "role": "experiments",
+    "reviews": [
+      [
+        {
+          "summary": "Mock review for experiments.",
+          "ready_for_next_stage": true,
+          "issues": [],
+          "strengths": [
+            "Structure preserved for local validation."
+          ]
+        },
+        {
+          "summary": "Mock review for experiments.",
+          "ready_for_next_stage": true,
+          "issues": [],
+          "strengths": [
+            "Structure preserved for local validation."
+          ]
+        }
+      ],
+      [
+        {
+          "summary": "Mock review for experiments.",
+          "ready_for_next_stage": true,
+          "issues": [],
+          "strengths": [
+            "Structure preserved for local validation."
+          ]
+        },
+        {
+          "summary": "Mock review for experiments.",
+          "ready_for_next_stage": true,
+          "issues": [],
+          "strengths": [
+            "Structure preserved for local validation."
+          ]
+        }
+      ],
+      [
+        {
+          "summary": "Mock review for experiments.",
+          "ready_for_next_stage": true,
+          "issues": [],
+          "strengths": [
+            "Structure preserved for local validation."
+          ]
+        },
+        {
+          "summary": "Mock review for experiments.",
+          "ready_for_next_stage": true,
+          "issues": [],
+          "strengths": [
+            "Structure preserved for local validation."
+          ]
+        }
+      ],
+      [
+        {
+          "summary": "Mock review for experiments.",
+          "ready_for_next_stage": true,
+          "issues": [],
+          "strengths": [
+            "Structure preserved for local validation."
+          ]
+        },
+        {
+          "summary": "Mock review for experiments.",
+          "ready_for_next_stage": true,
+          "issues": [],
+          "strengths": [
+            "Structure preserved for local validation."
+          ]
+        }
+      ]
+    ]
+  },
+  "13": {
+    "title": "\\texorpdfstring{KẾT LUẬN VÀ HƯỚNG PHÁT TRIỂN }{KẾT LUẬN VÀ HƯỚNG PHÁT TRIỂN }",
+    "role": "conclusion",
+    "reviews": [
+      [
+        {
+          "summary": "Mock review for conclusion.",
+          "ready_for_next_stage": true,
+          "issues": [],
+          "strengths": [
+            "Structure preserved for local validation."
+          ]
+        },
+        {
+          "summary": "Mock review for conclusion.",
+          "ready_for_next_stage": true,
+          "issues": [],
+          "strengths": [
+            "Structure preserved for local validation."
+          ]
+        }
+      ]
+    ]
+  },
+  "14": {
+    "title": "TÀI LIỆU THAM KHẢO",
+    "role": "references",
+    "reviews": [
+      [
+        {
+          "summary": "Mock review for references.",
+          "ready_for_next_stage": true,
+          "issues": [],
+          "strengths": [
+            "Structure preserved for local validation."
+          ]
+        },
+        {
+          "summary": "Mock review for references.",
+          "ready_for_next_stage": true,
+          "issues": [],
+          "strengths": [
+            "Structure preserved for local validation."
+          ]
+        }
+      ]
+    ]
+  }
+}

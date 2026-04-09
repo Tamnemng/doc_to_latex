@@ -1,0 +1,115 @@
+{
+  "source_file": "C:\\Users\\nguyn\\Downloads\\latex\\latex_academic_rewriter_skill\\examples\\sample_input.tex",
+  "output_file": "C:\\Users\\nguyn\\Downloads\\latex\\latex_academic_rewriter_skill\\examples\\sample_output_generated.tex",
+  "provider": "mock",
+  "model": "mock",
+  "title": "Skeleton-Guided Video Understanding",
+  "dropped_sections": [],
+  "manifest": [
+    {
+      "section_index": 0,
+      "title": "Introduction",
+      "normalized_role": "introduction",
+      "drop_from_ieee_body": false,
+      "token_estimate": 106
+    },
+    {
+      "section_index": 1,
+      "title": "Method",
+      "normalized_role": "method",
+      "drop_from_ieee_body": false,
+      "token_estimate": 121
+    },
+    {
+      "section_index": 2,
+      "title": "Experiments",
+      "normalized_role": "experiments",
+      "drop_from_ieee_body": false,
+      "token_estimate": 61
+    }
+  ],
+  "sanity": {
+    "ok": true,
+    "issues": []
+  },
+  "compile_check": {
+    "ran": false,
+    "ok": false,
+    "reason": "compile check not requested"
+  },
+  "section_reviews": {
+    "0": {
+      "title": "Introduction",
+      "role": "introduction",
+      "reviews": [
+        [
+          {
+            "summary": "Mock review for introduction.",
+            "ready_for_next_stage": true,
+            "issues": [],
+            "strengths": [
+              "Structure preserved for local validation."
+            ]
+          },
+          {
+            "summary": "Mock review for introduction.",
+            "ready_for_next_stage": true,
+            "issues": [],
+            "strengths": [
+              "Structure preserved for local validation."
+            ]
+          }
+        ]
+      ]
+    },
+    "1": {
+      "title": "Method",
+      "role": "method",
+      "reviews": [
+        [
+          {
+            "summary": "Mock review for method.",
+            "ready_for_next_stage": true,
+            "issues": [],
+            "strengths": [
+              "Structure preserved for local validation."
+            ]
+          },
+          {
+            "summary": "Mock review for method.",
+            "ready_for_next_stage": true,
+            "issues": [],
+            "strengths": [
+              "Structure preserved for local validation."
+            ]
+          }
+        ]
+      ]
+    },
+    "2": {
+      "title": "Experiments",
+      "role": "experiments",
+      "reviews": [
+        [
+          {
+            "summary": "Mock review for experiments.",
+            "ready_for_next_stage": true,
+            "issues": [],
+            "strengths": [
+              "Structure preserved for local validation."
+            ]
+          },
+          {
+            "summary": "Mock review for experiments.",
+            "ready_for_next_stage": true,
+            "issues": [],
+            "strengths": [
+              "Structure preserved for local validation."
+            ]
+          }
+        ]
+      ]
+    }
+  },
+  "paperdebugger_note": "This bundle is suitable for PaperDebugger-style critique ingestion or a custom webhook, but it is not a native XtraMCP API implementation."
+}

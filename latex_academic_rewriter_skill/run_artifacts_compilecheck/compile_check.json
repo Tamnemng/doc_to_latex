@@ -1,0 +1,5 @@
+{
+  "ran": false,
+  "ok": false,
+  "reason": "latexmk not found"
+}

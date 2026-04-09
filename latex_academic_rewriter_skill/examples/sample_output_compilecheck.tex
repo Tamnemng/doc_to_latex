@@ -1,0 +1,59 @@
+\documentclass[conference]{IEEEtran}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{array}
+\usepackage{cite}
+\usepackage{url}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\hypersetup{
+  colorlinks=true,
+  linkcolor=black,
+  citecolor=black,
+  urlcolor=blue
+}
+
+\usepackage{amsmath}
+\usepackage{graphicx}
+
+\title{Skeleton-Guided Video Understanding}
+\author{
+Jane Doe
+}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+Abstract to be completed.
+\end{abstract}
+
+\section{Introduction}
+Human action recognition remains challenging because appearance and motion cues may disagree under occlusion or viewpoint shifts. Our draft currently mixes motivation, method, and results in one long passage. We propose a skeleton-guided multimodal fusion model that combines RGB features and graph-based pose features. The contribution list is still informal and needs to be rewritten in a paper style.
+
+\section{Method}
+We encode the RGB stream with a CNN backbone and the skeleton stream with a graph convolutional network. Let the fused representation be
+\begin{equation}
+z = \alpha f_{rgb}(x) + (1-\alpha) f_{skel}(s).
+\end{equation}
+Then a confidence gate predicts whether the RGB stream or the skeleton stream should dominate.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.8\linewidth]{images/media/image1.png}
+\caption{Old caption text.}
+\label{fig:pipeline}
+\end{figure}
+
+\section{Experiments}
+We evaluate on two benchmark datasets and compare against strong baselines. Table values and exact metrics are omitted in this short example, but the real system must preserve them whenever they exist.
+
+\bibliography{refs}
+
+\end{document}

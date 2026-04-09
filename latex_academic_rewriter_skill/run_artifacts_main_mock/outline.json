@@ -1,0 +1,137 @@
+[
+  {
+    "section_index": 0,
+    "title": "Front Matter",
+    "command": "frontmatter",
+    "heuristic_role": "front_matter",
+    "token_estimate": 131,
+    "label": null,
+    "preview": "TRƯỜNG ĐẠI HỌC SƯ PHẠM TPHCM KHOA CÔNG NGHỆ THÔNG TIN NGUYỄN ĐỨC TÂM HỌC ĐẶC TRƯNG KHÔNG GIAN, THỜI GIAN HƯỚNG DẪN BỞI SKELETON ĐỂ NHẬN DẠNG HÀNH VI KHÓA LUẬN TỐT NGHIỆP TP. HỒ CHÍ MINH -- NĂM 2025 TRƯỜNG ĐẠI HỌC SƯ P..."
+  },
+  {
+    "section_index": 1,
+    "title": "LỜI CẢM ƠN",
+    "command": "section",
+    "heuristic_role": "acknowledgment",
+    "token_estimate": 276,
+    "label": "lux1eddi-cux1ea3m-ux1a1n",
+    "preview": "LỜI CẢM ƠN lux1eddi-cux1ea3m-ux1a1n Lời đầu tiên, tôi xin gửi lời cảm ơn chân thành và sâu sắc nhất đến ThS. Trần Thanh Nhã và ThS. Trương Thị Thanh Tuyền. Thầy và cô đã trực tiếp hướng dẫn, định hướng khoa học, cung..."
+  },
+  {
+    "section_index": 2,
+    "title": "LỜI CAM ĐOAN",
+    "command": "section",
+    "heuristic_role": "declaration",
+    "token_estimate": 184,
+    "label": "lux1eddi-cam-ux111oan",
+    "preview": "LỜI CAM ĐOAN lux1eddi-cam-ux111oan Tôi xin cam đoan khoá luận tốt nghiệp với đề tài học đặc trưng không gian, thời gian hướng dẫn bởi Skeleton để nhận dạng hành vi là công trình nghiên cứu của tôi, được thực hiện dưới..."
+  },
+  {
+    "section_index": 3,
+    "title": "MỤC LỤC",
+    "command": "section",
+    "heuristic_role": "toc",
+    "token_estimate": 1344,
+    "label": "mux1ee5c-lux1ee5c",
+    "preview": "MỤC LỤC mux1ee5c-lux1ee5c [_Toc226062876] LỜI CẢM ƠN [_Toc226062876] 1 [lux1eddi-cam-ux111oan] LỜI CAM ĐOAN [lux1eddi-cam-ux111oan] 2 [mux1ee5c-lux1ee5c] MỤC LỤC [mux1ee5c-lux1ee5c] 3 [danh-mux1ee5c-cuxe1c-tux1eeb-viu..."
+  },
+  {
+    "section_index": 4,
+    "title": "DANH MỤC CÁC TỪ VIẾT TẮT",
+    "command": "section",
+    "heuristic_role": "abbreviations",
+    "token_estimate": 330,
+    "label": "danh-mux1ee5c-cuxe1c-tux1eeb-viux1ebft-tux1eaft",
+    "preview": "DANH MỤC CÁC TỪ VIẾT TẮT danh-mux1ee5c-cuxe1c-tux1eeb-viux1ebft-tux1eaft none longtable [] @ > p ( - 2 ) * 0.2420 > p ( - 2 ) * 0.7580 @ minipage [b] Từ viết tắt minipage & minipage [b] Tên đầy đủ tiếng Anh minipage \\..."
+  },
+  {
+    "section_index": 5,
+    "title": "DANH MỤC BẢNG BIỂU",
+    "command": "section",
+    "heuristic_role": "list_of_tables",
+    "token_estimate": 551,
+    "label": "danh-mux1ee5c-bux1ea3ng-biux1ec3u",
+    "preview": "DANH MỤC BẢNG BIỂU danh-mux1ee5c-bux1ea3ng-biux1ec3u [_Toc226139457] Bảng 1‑1: So sánh các mô hình [_Toc226139457] 17 [_Toc226139458] Bảng 1‑2: Các bộ dữ liệu được sử dụng trong lĩnh vực HAR [_Toc226139458] 18 [_Toc..."
+  },
+  {
+    "section_index": 6,
+    "title": "DANH MỤC HÌNH ẢNH",
+    "command": "section",
+    "heuristic_role": "list_of_figures",
+    "token_estimate": 859,
+    "label": "danh-mux1ee5c-huxecnh-ux1ea3nh",
+    "preview": "DANH MỤC HÌNH ẢNH danh-mux1ee5c-huxecnh-ux1ea3nh [_Toc226303400] Hình 1‑1: Sự tương đồng của hình ảnh và góc nhìn của dữ liệu NTU RGB+D 60 [ 13 ] [_Toc226303400] 12 [_Toc226303401] Hình 1‑2: Minh họa biểu diễn skele..."
+  },
+  {
+    "section_index": 7,
+    "title": "MỞ ĐẦU",
+    "command": "section",
+    "heuristic_role": "introduction",
+    "token_estimate": 1440,
+    "label": "mux1edf-ux111ux1ea7u",
+    "preview": "MỞ ĐẦU mux1edf-ux111ux1ea7u Lý do chọn đề tài luxfd-do-chux1ecdn-ux111ux1ec1-tuxe0i Nhận dạng hành vi người (Human Activity Recognition) từ video là một bài toán quan trọng trong lĩnh vực thị giác máy tính, là nền tản..."
+  },
+  {
+    "section_index": 8,
+    "title": "TỔNG QUAN TÌNH HÌNH NGHIÊN CỨU",
+    "command": "section",
+    "heuristic_role": "related_work",
+    "token_estimate": 4042,
+    "label": "tux1ed5ng-quan-tuxecnh-huxecnh-nghiuxean-cux1ee9u",
+    "preview": "TỔNG QUAN TÌNH HÌNH NGHIÊN CỨU tux1ed5ng-quan-tuxecnh-huxecnh-nghiuxean-cux1ee9u Chương này trình bày tổng quan các công trình nghiên cứu liên quan đến bài toán nhận dạng hành vi người từ video, từ các phương pháp đầu..."
+  },
+  {
+    "section_index": 9,
+    "title": "CƠ SỞ LÝ THUYẾT",
+    "command": "section",
+    "heuristic_role": "body",
+    "token_estimate": 5315,
+    "label": "cux1a1-sux1edf-luxfd-thuyux1ebft",
+    "preview": "CƠ SỞ LÝ THUYẾT cux1a1-sux1edf-luxfd-thuyux1ebft Chương này trình bày các cơ sở lý thuyết nền tảng phục vụ cho việc xây dựng mô hình đề xuất. Nội dung bao gồm các kiến trúc mạng học sâu phổ biến trong thị giác máy tín..."
+  },
+  {
+    "section_index": 10,
+    "title": "XỬ LÝ DỮ LIỆU",
+    "command": "section",
+    "heuristic_role": "body",
+    "token_estimate": 7196,
+    "label": "xux1eed-luxfd-dux1eef-liux1ec7u",
+    "preview": "XỬ LÝ DỮ LIỆU xux1eed-luxfd-dux1eef-liux1ec7u Chương này trình bày quy trình xử lý và chuẩn bị dữ liệu phục vụ cho quá trình huấn luyện và đánh giá mô hình. Nội dung bao gồm mô tả các bộ dữ liệu sử dụng, phương pháp x..."
+  },
+  {
+    "section_index": 11,
+    "title": "PHƯƠNG PHÁP ĐỀ XUẤT TAM-GCM",
+    "command": "section",
+    "heuristic_role": "method",
+    "token_estimate": 6898,
+    "label": "phux1b0ux1a1ng-phuxe1p-ux111ux1ec1-xuux1ea5t-tam-gcm",
+    "preview": "PHƯƠNG PHÁP ĐỀ XUẤT TAM-GCM phux1b0ux1a1ng-phuxe1p-ux111ux1ec1-xuux1ea5t-tam-gcm Chương này trình bày chi tiết kiến trúc mô hình đề xuất cho bài toán nhận dạng hành vi. Mô hình được xây dựng theo hướng đa phương thức,..."
+  },
+  {
+    "section_index": 12,
+    "title": "THỰC NGHIỆM VÀ ĐÁNH GIÁ",
+    "command": "section",
+    "heuristic_role": "experiments",
+    "token_estimate": 8912,
+    "label": "thux1ef1c-nghiux1ec7m-vuxe0-ux111uxe1nh-giuxe1",
+    "preview": "THỰC NGHIỆM VÀ ĐÁNH GIÁ thux1ef1c-nghiux1ec7m-vuxe0-ux111uxe1nh-giuxe1 Chương này trình bày các thiết lập thực nghiệm, bao gồm môi trường huấn luyện, tham số mô hình và các tiêu chí đánh giá. Kết quả thực nghiệm được..."
+  },
+  {
+    "section_index": 13,
+    "title": "\\texorpdfstring{KẾT LUẬN VÀ HƯỚNG PHÁT TRIỂN }{KẾT LUẬN VÀ HƯỚNG PHÁT TRIỂN }",
+    "command": "section",
+    "heuristic_role": "conclusion",
+    "token_estimate": 1974,
+    "label": "kux1ebft-luux1eadn-vuxe0-hux1b0ux1edbng-phuxe1t-triux1ec3n",
+    "preview": "KẾT LUẬN VÀ HƯỚNG PHÁT TRIỂN KẾT LUẬN VÀ HƯỚNG PHÁT TRIỂN kux1ebft-luux1eadn-vuxe0-hux1b0ux1edbng-phuxe1t-triux1ec3n Chương này tổng kết các kết quả đạt được của khóa luận, nhấn mạnh những đóng góp chính của mô hình đ..."
+  },
+  {
+    "section_index": 14,
+    "title": "TÀI LIỆU THAM KHẢO",
+    "command": "section",
+    "heuristic_role": "references",
+    "token_estimate": 2302,
+    "label": "tuxe0i-liux1ec7u-tham-khux1ea3o",
+    "preview": "TÀI LIỆU THAM KHẢO tuxe0i-liux1ec7u-tham-khux1ea3o none longtable [] @ > p ( - 2 ) * 0.0472 > p ( - 2 ) * 0.9528 @ minipage [b] [ 1 ] minipage & minipage [b] B. e. al., ``Vision-based human activity recognition: a sur..."
+  }
+]

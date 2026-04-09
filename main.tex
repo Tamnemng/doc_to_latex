@@ -1,0 +1,3921 @@
+TRƯỜNG ĐẠI HỌC SƯ PHẠM TPHCM
+
+\textbf{KHOA CÔNG NGHỆ THÔNG TIN}
+
+\textbf{NGUYỄN ĐỨC TÂM}
+
+\textbf{HỌC ĐẶC TRƯNG KHÔNG GIAN, THỜI GIAN HƯỚNG DẪN BỞI SKELETON ĐỂ
+NHẬN DẠNG HÀNH VI}
+
+\textbf{KHÓA LUẬN TỐT NGHIỆP}
+
+TP. HỒ CHÍ MINH -- NĂM 2025
+
+TRƯỜNG ĐẠI HỌC SƯ PHẠM TPHCM
+
+\textbf{KHOA CÔNG NGHỆ THÔNG TIN}
+
+\textbf{NGUYỄN ĐỨC TÂM}
+
+\textbf{HỌC ĐẶC TRƯNG KHÔNG GIAN, THỜI GIAN HƯỚNG DẪN BỞI SKELETON ĐỂ
+NHẬN DẠNG HÀNH VI}
+
+\textbf{KHÓA LUẬN TỐT NGHIỆP}
+
+TP. HỒ CHÍ MINH -- NĂM
+2025\protect\phantomsection\label{_Toc226062876}{}
+
+\section{LỜI CẢM ƠN}\label{lux1eddi-cux1ea3m-ux1a1n}
+
+Lời đầu tiên, tôi xin gửi lời cảm ơn chân thành và sâu sắc nhất đến ThS.
+Trần Thanh Nhã và ThS. Trương Thị Thanh Tuyền. Thầy và cô đã trực tiếp
+hướng dẫn, định hướng khoa học, cung cấp những góc nhìn chuyên sâu và
+luôn kiên nhẫn động viên tôi trong suốt quá trình thực hiện đề tài học
+đặc trưng không gian, thời gian hướng dẫn bởi Skeleton để nhận dạng hành
+vi. Sự tâm huyết và những lời khuyên của hai người chính là kim chỉ nam
+giúp tôi hoàn thành tốt khoá luận này.
+
+Tôi cũng xin gửi lời cảm ơn đặc biệt đến tất cả các anh chị, bạn bè và
+những tình nguyện viên đã không quản ngại khó khăn, nhiệt tình tham gia.
+Đóng góp của mọi người là một phần không thể thiếu, đóng vai trò cốt lõi
+làm nên tính thực tiễn và sự thành công của nghiên cứu.
+
+Mặc dù đã nỗ lực hết sức, nhưng do những hạn chế về mặt kinh nghiệm và
+thời gian, khoá luận chắc chắn vẫn còn những thiếu sót nhất định. Tôi
+rất mong sẽ nhận được sự lượng thứ cũng như những ý kiến đóng góp quý
+báu từ Hội đồng bảo vệ và quý thầy cô để đề tài được hoàn thiện hơn.
+
+Tôi xin chân thành cảm ơn!
+
+\section{LỜI CAM ĐOAN}\label{lux1eddi-cam-ux111oan}
+
+Tôi xin cam đoan khoá luận tốt nghiệp với đề tài học đặc trưng không
+gian, thời gian hướng dẫn bởi Skeleton để nhận dạng hành vi là công
+trình nghiên cứu của tôi, được thực hiện dưới sự hướng dẫn của ThS. Trần
+Thanh Nhã và ThS. Trương Thị Thanh Tuyền. Các kết quả nêu trong luận văn
+này là trung thực và nội dung khoá luận tốt nghiệp không có sự sao chép
+từ các tài liệu hay công trình nghiên cứu khác mà không ghi rõ nguồn
+trong phần tài liệu tham khảo. Toàn bộ những người tham gia vào quá
+trình xây bộ dữ liệu phục vụ khoá luận tốt nghiệp này đều đã ký tên đồng
+ý cho phép tôi sử dụng dữ liệu, đảm bảo tính liêm chính khoa học.
+
+Tôi chịu trách nhiệm về lời cam đoan này.
+
+\section{MỤC LỤC}\label{mux1ee5c-lux1ee5c}
+
+\hyperref[_Toc226062876]{LỜI CẢM ƠN \hyperref[_Toc226062876]{1}}
+
+\hyperref[lux1eddi-cam-ux111oan]{LỜI CAM ĐOAN
+\hyperref[lux1eddi-cam-ux111oan]{2}}
+
+\hyperref[mux1ee5c-lux1ee5c]{MỤC LỤC \hyperref[mux1ee5c-lux1ee5c]{3}}
+
+\hyperref[danh-mux1ee5c-cuxe1c-tux1eeb-viux1ebft-tux1eaft]{DANH MỤC CÁC
+TỪ VIẾT TẮT
+\hyperref[danh-mux1ee5c-cuxe1c-tux1eeb-viux1ebft-tux1eaft]{6}}
+
+\hyperref[danh-mux1ee5c-bux1ea3ng-biux1ec3u]{DANH MỤC BẢNG BIỂU
+\hyperref[danh-mux1ee5c-bux1ea3ng-biux1ec3u]{7}}
+
+\hyperref[danh-mux1ee5c-huxecnh-ux1ea3nh]{DANH MỤC HÌNH ẢNH
+\hyperref[danh-mux1ee5c-huxecnh-ux1ea3nh]{8}}
+
+\hyperref[mux1edf-ux111ux1ea7u]{MỞ ĐẦU
+\hyperref[mux1edf-ux111ux1ea7u]{10}}
+
+\hyperref[luxfd-do-chux1ecdn-ux111ux1ec1-tuxe0i]{1. Lý do chọn đề tài
+\hyperref[luxfd-do-chux1ecdn-ux111ux1ec1-tuxe0i]{10}}
+
+\hyperref[mux1ee5c-tiuxeau-nghiuxean-cux1ee9u]{2. Mục tiêu nghiên cứu
+\hyperref[mux1ee5c-tiuxeau-nghiuxean-cux1ee9u]{11}}
+
+\hyperref[ux111ux1ed1i-tux1b0ux1ee3ng-nghiuxean-cux1ee9u]{3. Đối tượng
+nghiên cứu
+\hyperref[ux111ux1ed1i-tux1b0ux1ee3ng-nghiuxean-cux1ee9u]{11}}
+
+\hyperref[phux1ea1m-vi-nghiuxean-cux1ee9u]{4. Phạm vi nghiên cứu
+\hyperref[phux1ea1m-vi-nghiuxean-cux1ee9u]{12}}
+
+\hyperref[nux1ed9i-dung-nghiuxean-cux1ee9u]{5. Nội dung nghiên cứu
+\hyperref[nux1ed9i-dung-nghiuxean-cux1ee9u]{12}}
+
+\hyperref[tux1ed5ng-quan-tuxecnh-huxecnh-nghiuxean-cux1ee9u]{CHƯƠNG 1.
+TỔNG QUAN TÌNH HÌNH NGHIÊN CỨU
+\hyperref[tux1ed5ng-quan-tuxecnh-huxecnh-nghiuxean-cux1ee9u]{13}}
+
+\hyperref[_Toc226062889]{1.1. Bài toán nhận dạng hành vi con người
+\hyperref[_Toc226062889]{13}}
+
+\hyperref[_Toc226062890]{1.2. Các bộ dữ liệu phục vụ cho việc nhận diện
+hành vi \hyperref[_Toc226062890]{17}}
+
+\hyperref[cux1a1-sux1edf-luxfd-thuyux1ebft]{CHƯƠNG 2. CƠ SỞ LÝ THUYẾT
+\hyperref[cux1a1-sux1edf-luxfd-thuyux1ebft]{20}}
+
+\hyperref[_Toc226062892]{2.1. Định nghĩa hành vi con người
+\hyperref[_Toc226062892]{20}}
+
+\hyperref[_Toc226062893]{2.2. Mạng tích chập
+\hyperref[_Toc226062893]{21}}
+
+\hyperref[_Toc226062894]{2.2.1. Mạng tích chập trên ảnh
+\hyperref[_Toc226062894]{21}}
+
+\hyperref[_Toc226062895]{2.2.2. Mạng tích chập đồ thị
+\hyperref[_Toc226062895]{23}}
+
+\hyperref[_Toc226062896]{2.2.3. Mạng CTR-GCN và cơ chế tinh chỉnh cấu
+trúc đồ thị \hyperref[_Toc226062896]{25}}
+
+\hyperref[_Toc226062897]{2.3. Phương pháp Spatiotemporal Region of
+Interest \hyperref[_Toc226062897]{26}}
+
+\hyperref[_Toc226062898]{2.4. Phương pháp cơ chế chú ý
+\hyperref[_Toc226062898]{28}}
+
+\hyperref[_Toc226062899]{2.4.1. Channel Attention
+\hyperref[_Toc226062899]{28}}
+
+\hyperref[_Toc226062900]{2.4.2. Cross-Modal Attention
+\hyperref[_Toc226062900]{29}}
+
+\hyperref[xux1eed-luxfd-dux1eef-liux1ec7u]{CHƯƠNG 3. XỬ LÝ DỮ LIỆU
+\hyperref[xux1eed-luxfd-dux1eef-liux1ec7u]{30}}
+
+\hyperref[_Toc226062902]{3.1. Tổng quan bộ dữ liệu thực nghiệm
+\hyperref[_Toc226062902]{30}}
+
+\hyperref[_Toc226062903]{3.1.1. Bộ dữ liệu NW-UCLA
+\hyperref[_Toc226062903]{30}}
+
+\hyperref[_Toc226062904]{3.1.2. Bộ dữ liệu NTU RGB+D 60
+\hyperref[_Toc226062904]{32}}
+
+\hyperref[_Toc226062905]{3.2. Xử lý dữ liệu skeleton
+\hyperref[_Toc226062905]{35}}
+
+\hyperref[_Toc226062906]{3.2.1. Xử lý skeleton NW-UCLA
+\hyperref[_Toc226062906]{35}}
+
+\hyperref[_Toc226062907]{3.2.2. Xử lý skeleton NTU RGB+D 60
+\hyperref[_Toc226062907]{38}}
+
+\hyperref[_Toc226062908]{3.3. Trích xuất ảnh STROI cho NW-UCLA và NTU
+RGB+D 60 \hyperref[_Toc226062908]{40}}
+
+\hyperref[phux1b0ux1a1ng-phuxe1p-ux111ux1ec1-xuux1ea5t-tam-gcm]{CHƯƠNG
+4. PHƯƠNG PHÁP ĐỀ XUẤT TAM-GCM
+\hyperref[phux1b0ux1a1ng-phuxe1p-ux111ux1ec1-xuux1ea5t-tam-gcm]{44}}
+
+\hyperref[_Toc226062910]{4.1. Tổng quan kiến trúc TAM-GCM
+\hyperref[_Toc226062910]{44}}
+
+\hyperref[_Toc226062911]{4.2. Luồng Skeleton
+\hyperref[_Toc226062911]{45}}
+
+\hyperref[_Toc226062912]{4.2.1. Tích chập đồ thị với hiệu chỉnh offset
+\hyperref[_Toc226062912]{45}}
+
+\hyperref[_Toc226062913]{4.2.2. Skeleton Grid
+\hyperref[_Toc226062913]{47}}
+
+\hyperref[_Toc226062914]{4.3. Luồng xử lý RGB
+\hyperref[_Toc226062914]{49}}
+
+\hyperref[_Toc226062915]{4.4. Cross-Modal Attention Gate
+\hyperref[_Toc226062915]{51}}
+
+\hyperref[_Toc226062916]{4.4.1. Channel attention hướng dẫn bởi skeleton
+\hyperref[_Toc226062916]{51}}
+
+\hyperref[_Toc226062917]{4.4.2. Confidence gate
+\hyperref[_Toc226062917]{53}}
+
+\hyperref[_Toc226062918]{4.4.3. Consistency loss
+\hyperref[_Toc226062918]{55}}
+
+\hyperref[_Toc226062919]{4.4.4. Fusion \hyperref[_Toc226062919]{57}}
+
+\hyperref[thux1ef1c-nghiux1ec7m-vuxe0-ux111uxe1nh-giuxe1]{CHƯƠNG 5. THỰC
+NGHIỆM VÀ ĐÁNH GIÁ
+\hyperref[thux1ef1c-nghiux1ec7m-vuxe0-ux111uxe1nh-giuxe1]{58}}
+
+\hyperref[_Toc226062921]{5.1. Môi trường thực nghiệm
+\hyperref[_Toc226062921]{58}}
+
+\hyperref[_Toc226062922]{5.2. Kết quả thực nghiệm trên NW-UCLA
+\hyperref[_Toc226062922]{59}}
+
+\hyperref[_Toc226062923]{5.3. Kết quả thực nghiệm trên NTU RGB+D
+\hyperref[_Toc226062923]{62}}
+
+\hyperref[kux1ebft-luux1eadn-vuxe0-hux1b0ux1edbng-phuxe1t-triux1ec3n]{CHƯƠNG
+6. KẾT LUẬN VÀ HƯỚNG PHÁT TRIỂN
+\hyperref[kux1ebft-luux1eadn-vuxe0-hux1b0ux1edbng-phuxe1t-triux1ec3n]{72}}
+
+\hyperref[_Toc226062925]{6.1. Kết luận \hyperref[_Toc226062925]{72}}
+
+\hyperref[_Toc226062926]{6.2. Hạn chế \hyperref[_Toc226062926]{73}}
+
+\hyperref[_Toc226062927]{6.3. Hướng phát triển
+\hyperref[_Toc226062927]{74}}
+
+\hyperref[_Toc226062928]{TÀI LIỆU THAM KHẢO
+\hyperref[_Toc226062928]{75}}
+
+\subsection{\texorpdfstring{\hfill\break
+}{ }}\label{section}
+
+\section{DANH MỤC CÁC TỪ VIẾT
+TẮT}\label{danh-mux1ee5c-cuxe1c-tux1eeb-viux1ebft-tux1eaft}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\centering\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.2420}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.7580}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\centering
+Từ viết tắt
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Tên đầy đủ tiếng Anh
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+NW-UCLA & Northwestern University of California, Los Angeles \\
+2s-AGCN & Two-Stream Adaptive Graph Convolutional Network \\
+CBAM & Convolutional Block Attention Module \\
+CNN & Convolutional Neural Networks \\
+CTRGCN & Channel-wise Topology Refinement Graph Convolutional Network \\
+HAR & Human Action Recognition \\
+HCI & Human-Computer Interaction \\
+MS-TCN & Multi-Scale Temporal Convolution \\
+SE-Net & Squeeze-and-Excitation Networks \\
+STGCN & Spatial Temporal Graph Convolutional Network \\
+TP & True Positive \\
+VPN & Video-Pose Network \\
+OGC & Offset Graph Convolution \\
+2S & 2 Streams(Joint + Bone) \\
+4S & 4 Stream( Joint + Bone + Joint Motion + Bone Motion) \\
+TAM-GCM & Topology-Aware Multi-modal Graph Cross-attention Model \\
+\end{longtable}
+}
+
+\section{DANH MỤC BẢNG BIỂU}\label{danh-mux1ee5c-bux1ea3ng-biux1ec3u}
+
+\hyperref[_Toc226139457]{Bảng 1‑1: So sánh các mô hình
+\hyperref[_Toc226139457]{17}}
+
+\hyperref[_Toc226139458]{Bảng 1‑2: Các bộ dữ liệu được sử dụng trong
+lĩnh vực HAR \hyperref[_Toc226139458]{18}}
+
+\hyperref[_Toc226139459]{Bảng 3‑1: Danh sách các hành động của NW-UCLA
+\hyperref[_Toc226139459]{31}}
+
+\hyperref[_Toc226139460]{Bảng 3‑2: LABEL hành động trong bộ dữ liệu NTU
+RGB+D 60 \hyperref[_Toc226139460]{33}}
+
+\hyperref[_Toc226139461]{Bảng 3‑3: Tham số pipeline ST-ROI theo bộ dữ
+liệu {[}7{]} \hyperref[_Toc226139461]{43}}
+
+\hyperref[_Toc226139462]{Bảng 4‑1: So sánh kiến trúc TAM-GCM với
+baseline {[}7{]} \hyperref[_Toc226139462]{46}}
+
+\hyperref[_Toc226139463]{Bảng 4‑2: Phân nhóm joint thành 5 vùng cơ thể
+theo bộ dữ liệu NTU RGB+D 60 và NWUCLA \hyperref[_Toc226139463]{49}}
+
+\hyperref[_Toc226139464]{Bảng 4‑3: Quy tắc gán nhãn cho Confidence Gate
+\hyperref[_Toc226139464]{57}}
+
+\hyperref[_Toc226139465]{Bảng 5‑1: Thông số để train trên bộ dữ liệu
+NWUCLA \hyperref[_Toc226139465]{59}}
+
+\hyperref[_Toc226139466]{Bảng 5‑2: Thông số để train trên bộ dữ liệu NTU
+RGB+D 60 \hyperref[_Toc226139466]{60}}
+
+\hyperref[_Toc226139467]{Bảng 5‑3: Kết quả thực nghiệm CTROGC-GC trên
+NWUCLA \hyperref[_Toc226139467]{60}}
+
+\hyperref[_Toc226139468]{Bảng 5‑4: So sánh mô hình đề xuất với các mô
+hình lân cận \hyperref[_Toc226139468]{62}}
+
+\hyperref[_Toc226139469]{Bảng 5‑5: Thực nghiệm CTROGC-GC trên Crossview
+NTU RGB+D 60 \hyperref[_Toc226139469]{64}}
+
+\hyperref[_Toc226139470]{Bảng 5‑6: So sánh với các phương pháp khác trên
+NTU RGB+D 60 \hyperref[_Toc226139470]{66}}
+
+\hyperref[_Toc226139471]{Bảng 5‑7: Sáu hành động mô hình nhận diện tốt
+hơn trong tập CrossView của NTU RGB+D 60 \hyperref[_Toc226139471]{67}}
+
+\hyperref[_Toc226139472]{Bảng 5‑8: Hai hành động nhận diện không tốt
+trong tập CrossView của NTU RGB+D 60 \hyperref[_Toc226139472]{69}}
+
+\hyperref[_Toc226139473]{Bảng 5‑9: Sáu hành động mô hình nhận diện tốt
+hơn trong tập CrossSub của NTU RGB+D 60 \hyperref[_Toc226139473]{71}}
+
+\hyperref[_Toc226139474]{Bảng 5‑10: Hai hành động nhận diện không tốt
+trong tập X-Sub của NTU RGB+D 60 \hyperref[_Toc226139474]{72}}
+
+\section{DANH MỤC HÌNH ẢNH}\label{danh-mux1ee5c-huxecnh-ux1ea3nh}
+
+\hyperref[_Toc226303400]{Hình 1‑1: Sự tương đồng của hình ảnh và góc
+nhìn của dữ liệu NTU RGB+D 60 {[}13{]} \hyperref[_Toc226303400]{12}}
+
+\hyperref[_Toc226303401]{Hình 1‑2: Minh họa biểu diễn skeleton dưới dạng
+đồ thị 25 joints NTU RGB+D 60 {[}13{]} \hyperref[_Toc226303401]{14}}
+
+\hyperref[_Toc226303402]{Hình 2‑1: Kiến trúc mô hình Resnet {[}12{]}
+\hyperref[_Toc226303402]{21}}
+
+\hyperref[_Toc226303403]{Hình 2‑2: Khối phần dư (Residual Block)
+{[}12{]} \hyperref[_Toc226303403]{21}}
+
+\hyperref[_Toc226303404]{Hình 2‑3: Ảnh STROI {[}7{]}
+\hyperref[_Toc226303404]{26}}
+
+\hyperref[_Toc226303405]{Hình 3‑1: Sample nhặt đồ vật trong NW-UCLA
+\hyperref[_Toc226303405]{30}}
+
+\hyperref[_Toc226303406]{Hình 3‑2: Sample ngồi uống nước trong bộ dữ
+liệu NTU RGB+60 \hyperref[_Toc226303406]{32}}
+
+\hyperref[_Toc226303407]{Hình 3‑3: Maping từ openpose sang STROI
+\hyperref[_Toc226303407]{40}}
+
+\hyperref[_Toc226303408]{Hình 4‑1: Kiến trúc mô hình đề xuất
+\hyperref[_Toc226303408]{44}}
+
+\hyperref[_Toc226303409]{Hình 4‑2: Kiến trúc OGC trong TAM-GCM
+\hyperref[_Toc226303409]{46}}
+
+\hyperref[_Toc226303410]{Hình 4‑3: Kiến trúc Skeleton Grid
+\hyperref[_Toc226303410]{47}}
+
+\hyperref[_Toc226303411]{Hình 4‑4: Mô tả vị trí fusion
+\hyperref[_Toc226303411]{49}}
+
+\hyperref[_Toc226303412]{Hình 4‑5: Kiến trúc Cross-Attention
+\hyperref[_Toc226303412]{51}}
+
+\hyperref[_Toc226303413]{Hình 4‑6: Khối Channel Attention
+\hyperref[_Toc226303413]{52}}
+
+\hyperref[_Toc226303414]{Hình 4‑7: Kiến trúc confidence gate
+\hyperref[_Toc226303414]{54}}
+
+\hyperref[_Toc226303415]{Hình 5‑1: Ma trận nhầm lẫn của CTROGC-GC
+\hyperref[_Toc226303415]{60}}
+
+\hyperref[_Toc226303416]{Hình 5‑2: Ma trận nhầm lẫn của CTR-GC
+\hyperref[_Toc226303416]{61}}
+
+\hyperref[_Toc226303417]{Hình 5‑3: Biểu đồ của \% của TAM-GCM trên
+NWUCLA \hyperref[_Toc226303417]{63}}
+
+\hyperref[_Toc226303418]{Hình 5‑4: Phần trăm các class ở bộ dữ liệu NTU
+RGB+D 60 trên CTR-GC joint \hyperref[_Toc226303418]{64}}
+
+\hyperref[_Toc226303419]{Hình 5‑5: Phần trăm các class ở bộ dữ liệu NTU
+RGB+D 60 của mô hình CTROGC-GC joint \hyperref[_Toc226303419]{64}}
+
+\hyperref[_Toc226303420]{Hình 5‑6: Ảnh STROI và đặc trưng từ Skeleton
+Grid của hành động viết (A12 - writing) \hyperref[_Toc226303420]{67}}
+
+\hyperref[_Toc226303421]{Hình 5‑7: GradCAM sau khi đi qua Layer2 của
+ResNet-50 và đặc trưng Channel Attention của hành động viết (A12 -
+writing) \hyperref[_Toc226303421]{67}}
+
+\hyperref[_Toc226303422]{Hình 5‑8: Ảnh STROI và đặc trưng từ Skeleton
+Grid của hành động gõ phím (A30 - type on a keyboard~)
+\hyperref[_Toc226303422]{68}}
+
+\hyperref[_Toc226303423]{Hình 5‑9: GradCAM sau khi đi qua Layer2 và
+Layer2 và đặc trưng Channel Attention của hành động gõ phím (A30 - type
+on a keyboard~) \hyperref[_Toc226303423]{68}}
+
+\hyperref[_Toc226303424]{Hình 5‑10: Skeleton Grid và heat map đặc trưng
+sau khi đi qua Cross-Attention của hành động hắt xì (A40 - sneeze)
+\hyperref[_Toc226303424]{69}}
+
+\hyperref[_Toc226303425]{Hình 5‑11: GradCAM của Layer4 và 512 đặc trưng
+attention của hành động hắt xì (A40 - sneeze)
+\hyperref[_Toc226303425]{70}}
+
+\hyperref[_Toc226303426]{Hình 5‑12: Ảnh STROI và đặc trưng từ Skeleton
+Grid của hành động ngã \hyperref[_Toc226303426]{72}}
+
+\hyperref[_Toc226303427]{Hình 5‑13: GradCAM sau khi đi qua Layer2 và
+Layer2 và đặc trưng Channel Attention của hành động ngã
+\hyperref[_Toc226303427]{72}}
+
+\section{MỞ ĐẦU}\label{mux1edf-ux111ux1ea7u}
+
+\subsection{Lý do chọn đề
+tài}\label{luxfd-do-chux1ecdn-ux111ux1ec1-tuxe0i}
+
+Nhận dạng hành vi người (Human Activity Recognition) từ video là một bài
+toán quan trọng trong lĩnh vực thị giác máy tính, là nền tảng cốt lõi
+cho nhiều ứng dụng thực tiễn bao gồm giám sát an ninh (phát hiện bạo
+lực, hành vi đáng ngờ), chăm sóc sức khỏe (theo dõi và phát hiện té ngã
+ở người cao tuổi), tương tác người máy và lái xe tự hành {[}1{]}. Sự
+phát triển của lĩnh vực này được thúc đẩy bởi những tiến bộ vượt bậc
+trong công nghệ cảm biến độ sâu, thuật toán ước tính tư thế người và sức
+mạnh tính toán của phần cứng {[}1{]} {[}2{]}.
+
+Các phương pháp dựa trên dữ liệu skeleton mang lại những lợi thế đáng kể
+so với các phương pháp dựa trên RGB truyền thống. Dữ liệu skeleton biểu
+diễn cấu trúc cơ thể người dưới dạng tập hợp các tọa độ khớp xương, hoàn
+toàn bất biến với ánh sáng, màu sắc quần áo và nền phức tạp {[}3{]}. Với
+kích thước dữ liệu nhỏ gọn, các mô hình skeleton-based có chi phí tính
+toán thấp hơn nhiều so với các mô hình xử lý video thô {[}4{]}. Tuy
+nhiên, việc chỉ sử dụng dữ liệu skeleton tạo ra một nút thắt cổ chai
+thông tin, bỏ qua các ngữ cảnh thị giác quan trọng. Ví dụ, hành động
+uống nước và đưa tay lên miệng có thể có chuỗi skeleton gần như giống
+hệt nhau; sự khác biệt chỉ có thể được nhận ra thông qua sự tương tác
+với vật thể, một thông tin chỉ có trong dữ liệu hình ảnh {[}5{]}.
+
+Các nghiên cứu gần đây đã chứng minh rằng việc kết hợp nhiều phương thức
+dữ liệu có thể khắc phục hạn chế của từng phương thức riêng lẻ {[}6{]}
+{[}7{]}. Mặc dù các phương pháp kết hợp đa phương thức đã cho thấy hiệu
+quả vượt trội so với các phương pháp đơn phương thức, phần lớn các
+nghiên cứu hiện tại vẫn sử dụng các chiến lược kết hợp đơn giản như
+early fusion hoặc late fusion. Các phương pháp này chưa cho phép hai
+luồng dữ liệu trao đổi thông tin một cách linh hoạt trong quá trình học
+đặc trưng, dẫn đến việc chưa khai thác triệt để tính bổ sung giữa
+skeleton và RGB.
+
+Một số nghiên cứu gần đây đã bắt đầu sử dụng cơ chế chú ý để tích hợp
+hai phương thức, tiêu biểu như SGM-Net {[}8{]}, trong đó skeleton được
+sử dụng để tạo bản đồ chú ý hướng dẫn luồng RGB. Tuy nhiên, các phương
+pháp này vẫn tồn tại nhiều hạn chế như là cơ chế chú ý còn thô, chưa đạt
+độ phân giải cao theo từng pixe, có thông tin skeleton chưa được khai
+thác đầy đủ và chưa có cơ chế thích ứng động với chất lượng skeleton
+trong từng mẫu.
+
+Do đó, bài toán gần đây đặt ra là xây dựng một mô hình đa phương thức có
+khả năng tích hợp sâu hai luồng skeleton và RGB thông qua cơ chế chú ý
+chéo hiệu quả hơn, đồng thời có khả năng điều chỉnh linh hoạt mức độ
+đóng góp của từng phương thức theo từng trường hợp cụ thể.
+
+Với những lý do trên, khóa luận này chọn đề tài là "Học đặc trưng không
+gian thời gian hướng dẫn bởi Skeleton để nhận dạng hành vi", hướng tới
+xây dựng một mô hình đa phương thức kết hợp skeleton 3D và RGB thông qua
+cơ chế chú ý chéo, nhằm cải thiện độ chính nhận dạng hành vi.
+
+\subsection{Mục tiêu nghiên
+cứu}\label{mux1ee5c-tiuxeau-nghiuxean-cux1ee9u}
+
+\begin{itemize}
+\item
+  Phân tích các công trình nghiên cứu liên quan đến nhận dạng hành vi sử
+  dụng dữ liệu RGB, skeleton và các phương pháp kết hợp đa phương thức.
+\item
+  Xây dựng một kiến trúc học sâu đa phương thức skeleton RGB với cơ chế
+  chú ý chéo (cross-modal attention), trong đó luồng skeleton hướng dẫn
+  luồng RGB tập trung vào các vùng không gian quan trọng, đồng thời tích
+  hợp cơ chế cổng tin cậy (confidence gating) để thích ứng với chất
+  lượng skeleton không đồng đều.
+\item
+  Cải tiến backbone CTR-GCN cho luồng skeleton nhằm tối đa hóa chất
+  lượng thông tin hướng dẫn trích xuất từ dữ liệu skeleton.
+\end{itemize}
+
+\subsection{Đối tượng nghiên
+cứu}\label{ux111ux1ed1i-tux1b0ux1ee3ng-nghiuxean-cux1ee9u}
+
+\begin{itemize}
+\item
+  Bài toán nhận dạng hành vi của con người trong môi trường trong nhà,
+  bao gồm các hành vi sinh hoạt thường ngày (ăn uống, ngồi, đứng, viết,
+  gõ phím, ...)
+\item
+  Mô hình học sâu đa phương thức kết hợp dữ liệu skeleton 3D và ảnh RGB
+  trích xuất từ video.
+\item
+  Cơ chế chú ý chéo đa phương thức giữa luồng skeleton và luồng RGB.
+\item
+  Cơ chế cổng tin cậy (confidence gating) nhằm điều chỉnh mức độ đóng
+  góp của skeleton theo từng mẫu dữ liệu.
+\end{itemize}
+
+\subsection{Phạm vi nghiên cứu}\label{phux1ea1m-vi-nghiuxean-cux1ee9u}
+
+\begin{itemize}
+\item
+  Dữ liệu đầu vào gồm:
+
+  \begin{enumerate}
+  \item
+    Chuỗi ảnh RGB được trích xuất từ video.
+  \item
+    Dữ liệu skeleton 3D tương ứng, biểu diễn dưới dạng chuỗi tọa độ các
+    khớp xương theo thời gian (25 khớp × 3 tọa độ), được trích xuất từ
+    video.
+  \end{enumerate}
+\item
+  Không sử dụng các dữ liệu bổ sung như optical flow, depth map hay cảm
+  biến khác.
+\item
+  Thực nghiệm trên hai bộ dữ liệu công khai NW-UCLA và NTU RGB+D 60.
+\item
+  Bài toán được xét trong kịch bản offline, không xử lý thời gian thực.
+\end{itemize}
+
+\subsection{Nội dung nghiên cứu}\label{nux1ed9i-dung-nghiuxean-cux1ee9u}
+
+\begin{itemize}
+\item
+  Tổng quan tình hình nghiên cứu về nhận dạng hành vi dựa trên skeleton,
+  nhận dạng hành vi dựa trên RGB, các phương pháp kết hợp đa phương thức
+  và các cơ chế chú ý.
+\item
+  Cơ sở lý thuyết về mạng tích chập đồ thị (GCN), Resnet, các chiến lược
+  kết hợp đa phương thức và cơ chế chú ý (channel attention, spatial
+  attention).
+\item
+  Thiết kế kiến trúc mô hình đề xuất gồm luồng skeleton cải tiến
+  (CTR-GCN với Offset Convolution, Channel Attention), luồng RGB, cơ chế
+  chú ý chéo (Cross-Attention) và cổng tin cậy (Confidence Gating).
+\item
+  Thực nghiệm và đánh giá các mô hình trên bộ dữ liệu NW-UCLA và NTU
+  RGB+D 60, thực hiện ablation study cho từng thành phần và so sánh với
+  các phương pháp hiện có.
+\end{itemize}
+
+\section{TỔNG QUAN TÌNH HÌNH NGHIÊN
+CỨU}\label{tux1ed5ng-quan-tuxecnh-huxecnh-nghiuxean-cux1ee9u}
+
+\emph{Chương này trình bày tổng quan các công trình nghiên cứu liên quan
+đến bài toán nhận dạng hành vi người từ video, từ các phương pháp đầu
+tiên xử lý ảnh RGB đơn thuần, qua các mô hình khai thác dữ liệu khung
+xương, cho đến các kiến trúc kết hợp đa phương thức. Các công trình được
+trình bày theo trục thời gian phát triển, làm rõ vấn đề mỗi phương pháp
+giải quyết, kết quả đạt được và hạn chế còn tồn tại, từ đó đặt tiền đề
+cho phương pháp đề xuất của khóa luận.}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\item
+  \protect\phantomsection\label{_Toc226062889}{}\textbf{Bài toán nhận
+  dạng hành vi con người}
+\end{enumerate}
+
+Nhận dạng hành vi con người từ video ban đầu được tiếp cận bằng cách áp
+dụng trực tiếp các mạng tích chập hai chiều (CNN 2D) {[}9{]} vốn đã
+thành công trong nhận dạng ảnh tĩnh vào từng khung hình video một cách
+độc lập. Đặc trưng không gian của từng khung được trích xuất bằng các
+kiến trúc như AlexNet {[}10{]}, VGG {[}11{]} hay ResNet {[}12{]}, sau đó
+được kết hợp theo chiều thời gian thông qua phép gộp (temporal pooling)
+hoặc mạng hồi tiếp (LSTM).
+
+\begin{figure}
+\centering
+\includegraphics[width=6.16078in,height=3.20551in]{images/media/image1.png}
+\caption{\protect\phantomsection\label{_Toc226303400}{}Hình 1‑1: Sự
+tương đồng của hình ảnh và góc nhìn của dữ liệu NTU RGB+D 60 {[}13{]}}
+\end{figure}
+
+Tuy nhiên, ví dụ hành động hình 1-1 trên với hành vi là đứng lên và ngồi
+xuống trên thì trong CNN 2D xử lý mỗi khung hình như một ảnh tĩnh hoàn
+toàn độc lập, bỏ qua thông tin động học theo thời gian, khiến mô hình
+không thể phân biệt hai chuỗi hình ảnh này vì chúng có nội dung khung
+tương tự nhưng chiều chuyển động ngược nhau ví dụ hành động đứng dậy so
+với ngồi xuống.
+
+Để mô hình hóa trực tiếp động học thời gian, Tran et al. (2015) đề xuất
+C3D {[}14{]} mạng tích chập ba chiều xử lý đồng thời khối video theo cả
+không gian lẫn thời gian bằng kernel 3D kích thước 3×3×3. Tuy nhiên, chi
+phí tính toán lớn và yêu cầu dữ liệu huấn luyện đủ lớn là những rào cản
+đáng kể. Carreira và Zisserman (2017) đề xuất I3D {[}15{]} với ý tưởng
+mở rộng kernel 2D pretrained trên ImageNet thành kernel 3D, nhờ đó kế
+thừa biểu diễn thị giác phong phú đồng thời thích ứng với dữ liệu video,
+đạt 84.0\% Cross-Subject trên NTU RGB+D 60. Gần đây hơn, sự thành công
+của Transformer {[}16{]} đã được chuyển sang lĩnh vực video TimeSformer
+{[}17{]} tách self-attention thành spatial và temporal attention tuần
+tự, trong khi Video Swin Transformer {[}18{]} sử dụng shifted window
+attention trong không gian 3D, đạt 88.8\% Cross-Subject trên NTU RGB+D
+60. Tuy nhiên, tất cả các phương pháp dựa trên RGB từ CNN đến
+Transformer đều chung một nhược điểm cốt lõi nhạy cảm với nhiễu nền,
+thay đổi ánh sáng và biến đổi góc nhìn, đồng thời đòi hỏi tài nguyên
+tính toán lớn. Đặc biệt, Transformer cần pre-training trên bộ dữ liệu
+rất lớn, không phù hợp cho các tập nhỏ như NW-UCLA.
+
+Nhận thấy những hạn chế trên, một hướng tiếp cận khác tập trung vào dữ
+liệu khung xương biểu diễn cơ thể người dưới dạng tập hợp tọa độ các
+khớp xương, vốn bất biến với ánh sáng, quần áo và nền phức tạp. Tiếp cận
+đầu tiên là mô hình hóa chuỗi tọa độ khớp theo thời gian bằng mạng hồi
+là Du et al. (2015) {[}19{]} đề xuất Hierarchical RNN chia 20 khớp thành
+5 nhóm giải phẫu, mỗi nhóm xử lý bởi một LSTM riêng biệt, Shahroudy et
+al. (2016) {[}13{]} đề xuất Part-Aware LSTM đồng thời giới thiệu bộ dữ
+liệu NTU RGB+D trở thành chuẩn mực cho lĩnh vực. Tuy nhiên, LSTM hoặc
+RNN xử lý các khớp theo chuỗi tuyến tính bất kể mối quan hệ cấu trúc
+giữa chúng, khó nắm bắt đồng thời các mối quan hệ không gian như phối
+hợp giữa tay trái và chân phải khi đi bộ.
+
+\begin{figure}
+\centering
+\includegraphics[width=2.12534in,height=2.19271in]{images/media/image2.png}
+\caption{\protect\phantomsection\label{_Toc226303401}{}Hình 1‑2: Minh
+họa biểu diễn skeleton dưới dạng đồ thị 25 joints NTU RGB+D 60 {[}13{]}}
+\end{figure}
+
+Hình trên là biểu diễn skeleton trên thời gian và 25 khớp của bộ dữ liệu
+NTU RGB+D 60, của Yan et al. (2018) được thiết kế cho mô hình ST-GCN
+{[}20{]} đây là một bước đột phá khi đề xuất ra các biểu diễn skeleton
+dưới dạng đồ thị không gian thời gian và áp dụng tích chập đồ thị để học
+đặc trưng. Mỗi khớp xương là một nút, cạnh không gian kết nối các khớp
+liền kề theo giải phẫu, cạnh thời gian kết nối cùng một khớp qua các
+khung hình liên tiếp. ST-GCN đạt 81.5\% Cross-Subject và 88.3\%
+Cross-View trên NTU RGB+D 60 {[}21{]}, nhưng ma trận kề cố định là hạn
+chế lớn mô hình không thể học các quan hệ xa (non-local) giữa các khớp
+không kết nối trực tiếp. Shi et al. (2019) đề xuất 2s-AGCN {[}22{]} với
+ma trận kề trở thành tham số học được và đồng thời khai thác hai luồng
+skeleton bổ sung nhau (joint và bone), đạt 88.5\% Cross-Subject trên NTU
+RGB+D 60 {[}21{]}. Chen et al. (2021) đề xuất CTR-GCN {[}23{]} tạo ra ma
+trận topology riêng biệt cho mỗi kênh đặc trưng thay vì dùng chung một
+ma trận kề, kết hợp Multi-Scale Temporal Convolution với 6 nhánh song
+song, đạt 92.4\% Cross-Subject và 96.8\% Cross-View trên NTU RGB+D 60,
+trên NW-UCLA đạt 96.5\% khi ensemble 4 luồng {[}23{]}.
+
+Mặc dù các phương pháp skeleton-based đạt độ chính xác ngày càng cao,
+chúng vẫn tồn tại hạn chế cơ bản skeleton chỉ mã hóa chuyển động khớp
+xương mà không mang thông tin về đối tượng tương tác hay môi trường ví
+dụ hành động uống nước và đưa tay lên miệng có skeleton gần như giống
+hệt nhau, sự khác biệt chỉ có thể nhận ra qua vật thể tương tác trong
+ảnh RGB. Từ đó, cộng đồng nghiên cứu hướng đến các phương pháp kết hợp
+đa phương thức để tận dụng sự bổ sung tự nhiên giữa skeleton và RGB.
+
+Chiến lược kết hợp đơn giản nhất là early fusion nối ảnh RGB với bản đồ
+nhiệt skeleton dọc theo chiều kênh ở mức đầu vào. Cách này dễ triển khai
+nhưng cấu trúc ngữ nghĩa riêng của từng phương thức dễ bị hòa tan khi
+ghép ở mức thô {[}24{]}. Late fusion huấn luyện hai mô hình hoàn toàn
+độc lập rồi kết hợp đầu ra ở tầng quyết định bằng tổng có trọng số mỗi
+mô hình được tối ưu riêng nhưng hai phương thức không bao giờ trao đổi
+thông tin trong quá trình học đặc trưng {[}24{]}. Intermediate fusion
+cho phép hai phương thức trao đổi thông tin ở mức đặc trưng ngữ nghĩa
+cao: Feichtenhofer et al. (2016) chứng minh fusion ở mức feature trung
+gian tốt hơn đáng kể so với ở đầu vào hoặc đầu ra. PoseConv3D (Duan et
+al., 2022) {[}25{]} chuyển skeleton thành bản đồ nhiệt 3D rồi kết hợp
+với RGB qua 3D CNN, đạt 93.7\% Cross-Subject trên NTU RGB+D 60, nhưng
+mất thông tin topology đồ thị và đòi hỏi tính toán nặng. VPN (Das et
+al., 2020) {[}26{]} học pose embedding từ skeleton rồi dùng nó hướng dẫn
+trích xuất đặc trưng video qua cơ chế attention khiến cho mô hình có
+được nhiều ngữ cảnh hơn.
+
+Kế thừa từ VPN thì có công trình Skeleton-guided fusion (Yu et al.,
+2020) {[}7{]} là mô hình dùng ST-GCN trích xuất đặc trưng skeleton, tính
+bản đồ cường độ phản ánh mức hoạt động từng khớp, sau đó chọn 5 khớp cố
+định đại diện 5 vùng cơ thể rồi tô vùng 45×45 pixel tương ứng trên ảnh
+RGB. Ảnh có trọng số được đưa qua ResNet-18 để phân loại, đạt 91.6\%
+trên NW-UCLA và 91.5\% Cross-Subject trên NTU RGB+D 60. Phân tích kiến
+trúc cho thấy một số hạn chế đáng kể. Thứ nhất, bản đồ trọng số được xây
+dựng với độ phân giải thô (các khối vuông 45×45 pixel), khiến mô hình
+không thể định vị chính xác các vùng quan trọng, làm giảm khả năng tập
+trung vào chi tiết hành động. Thứ hai, việc chỉ sử dụng 5 khớp cố định
+bỏ qua phần lớn thông tin từ các khớp còn lại, dẫn đến mất mát thông tin
+chuyển động quan trọng. Thứ ba, backbone ResNet-18 có năng lực biểu diễn
+hạn chế, khó học được các đặc trưng phức tạp trong dữ liệu video. Cuối
+cùng, quá trình tạo bản đồ trọng số dựa trên NumPy nằm ngoài pipeline
+học sâu, làm gián đoạn quá trình huấn luyện end-to-end, dẫn đến mô hình
+không thể tối ưu toàn cục.
+
+Những hạn chế này làm giảm khả năng khai thác thông tin skeleton một
+cách hiệu quả và hạn chế tiềm năng cải thiện hiệu suất của mô hình đa
+phương thức.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2499}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2499}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2576}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2425}}@{}}
+\caption{\protect\phantomsection\label{_Toc226139457}{}Bảng ‑: So sánh
+các mô hình}\tabularnewline
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Phương pháp
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Phương thức
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Fusion
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+NTU60 X-Sub
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Phương pháp
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Phương thức
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Fusion
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+NTU60 X-Sub
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+ST-GCN {[}20{]} & Skeleton & --- & 81.5\% \\
+2s-AGCN {[}22{]} & Skeleton (J+B) & Late ensemble & 88.5\% \\
+CTR-GCN {[}23{]} & Skeleton (J+B+V) & Late ensemble & 92.4\% \\
+I3D {[}15{]} & RGB + Flow & Late & 84.0\% \\
+Video Swin {[}20{]} & RGB & --- & 88.8\% \\
+VPN {[}27{]} & Skeleton + RGB & Feature-level & 48.4\% \\
+PoseConv3D {[}25{]} & Skeleton + RGB & Early & 94.1\% \\
+Baseline {[}7{]} & Skeleton + RGB & Pixel-level & 89.8\% \\
+\end{longtable}
+
+Qua phân tích các công trình và bảng trên, ba lỗ hổng nghiên cứu chính
+được xác định. Thứ nhất, chưa có phương pháp nào tạo ra pixel-level
+spatial attention map cho luồng RGB dựa trên tọa độ tường minh của
+skeleton baseline {[}7{]} chỉ tô đậm khối vuông 45×45 pixel cố định, mất
+hoàn toàn thông tin vị trí chính xác giữa các khớp. Thứ hai, tất cả
+phương pháp fusion hiện tại đều áp dụng trọng số kết hợp cố định hoặc
+toàn cục cho mọi mẫu chưa có phương pháp nào học confidence gate động
+riêng cho từng mẫu, có khả năng tự giảm mức tin tưởng vào skeleton khi
+tín hiệu bị nhiễu. Thứ ba, CTR-GCN {[}23{]} với cơ chế topology
+per-channel đạt kết quả vượt trội (92.4\% so với 81.5\% của ST-GCN)
+nhưng chưa được khai thác trong ngữ cảnh cross-modal fusion đặc trưng
+phong phú hơn từ CTR-GCN có tiềm năng hướng dẫn luồng RGB hiệu quả hơn
+so với ST-GCN trong baseline.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\setcounter{enumi}{1}
+\item
+  \protect\phantomsection\label{_Toc226062890}{}\textbf{Các bộ dữ liệu
+  phục vụ cho việc nhận diện hành vi}
+\end{enumerate}
+
+Để đánh giá khách quan, các mô hình nhận diện hành động cần được kiểm
+chứng trên những bộ dữ liệu chuẩn có quy mô đủ lớn, phong phú về chủ
+thể, góc quay lẫn điều kiện ghi hình. Bảng 1.1 liệt kê các bộ dữ liệu
+được sử dụng trong lĩnh vực này.
+
+\begin{longtable}[]{@{}
+  >{\centering\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2723}}
+  >{\centering\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.0759}}
+  >{\centering\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1062}}
+  >{\centering\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1668}}
+  >{\centering\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.3789}}@{}}
+\caption{\protect\phantomsection\label{_Toc226139458}{}Bảng 1‑2: Các bộ
+dữ liệu được sử dụng trong lĩnh vực HAR}\tabularnewline
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\centering
+Bộ dữ liệu
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+Năm
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+Số lớp
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+Số mẫu
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+Phương thức
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\centering
+Bộ dữ liệu
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+Năm
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+Số lớp
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+Số mẫu
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+Phương thức
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+UCF-101 {[}28{]} & 2012 & 101 & 13.320 clip & RGB \\
+HMDB-51 {[}29{]} & 2011 & 51 & 6.849 clip & RGB \\
+Kinetics-400 {[}30{]} & 2017 & 400 & \textasciitilde240.000 clip &
+RGB \\
+MSR-DailyActivity3D {[}31{]} & 2012 & 16 & 320 clip & RGB, Depth,
+Skeleton (20 khớp) \\
+NW-UCLA {[}32{]} & 2014 & 10 & 1.494 clip & RGB, Depth, Skeleton
+(21~khớp) \\
+UTD-MHAD {[}33{]} & 2015 & 27 & 861 clip & RGB, Depth, Skeleton,
+Inertial \\
+NTU RGB+D 60 {[}13{]} & 2016 & 60 & 56.880 clip & RGB, Depth, IR,
+Skeleton (25 khớp) \\
+PKU-MMD {[}34{]} & 2017 & 51 & 1.076 video dài & RGB, Depth, IR,
+Skeleton \\
+NTU RGB+D 120 {[}13{]} & 2019 & 120 & 114.480 clip & RGB, Depth, IR,
+Skeleton (25 khớp) \\
+\end{longtable}
+
+Bắt đầu từ bộ dữ liệu RGB đơn phương thức trong bảng trên có thể nhắc
+đến UCF-101 {[}28{]} gồm 13.320 clip từ YouTube, phân bố trên 101 lớp
+hành động bao phủ nhiều chủ đề thể thao, chơi nhạc cụ, sinh hoạt thường
+nhật. Giao thức đánh giá theo ba lần kiểm tra chéo; trong thời gian dài
+đây là chuẩn đối sánh chính cho bài toán nhận diện hành động từ video.
+HMDB-51 {[}29{]} thu thập 6.849 clip thuộc 51 lớp hành động từ phim
+truyện, YouTube và Google Videos, cũng dùng giao thức ba lần kiểm tra
+chéo. Sự dao động lớn về chất lượng hình ảnh, ánh sáng và phông nền
+khiến HMDB-51 trở thành bài kiểm tra sát thực tế hơn cho các mô hình.
+Kinetics-400 {[}30{]} do nhóm Google DeepMind công bố, chứa khoảng
+240.000 clip thuộc 400 lớp hành động người, tất cả lấy từ YouTube. Nhờ
+quy mô và tính đa dạng vượt trội, bộ dữ liệu này chủ yếu phục vụ tiền
+huấn luyện các mô hình video trước khi tinh chỉnh trên tập dữ liệu đích
+nhỏ hơn.
+
+Tiếp theo là nhóm dữ liệu đa phương thức thì có thể bắt đầu từ
+MSR-DailyActivity3D {[}31{]} đây là bộ dữ liệu ghi nhận 320 clip thuộc
+16 hoạt động sinh hoạt (ăn uống, đọc sách, dùng laptop\ldots) bằng cảm
+biến Kinect. Đây nằm trong số những tập dữ liệu RGB-D đa phương thức đầu
+tiên được giới thiệu, đóng vai trò chuẩn đối sánh quan trọng ở giai đoạn
+sơ khai của nhận diện hành vi dựa trên cảm biến chiều sâu. NW-UCLA
+{[}32{]} gồm 1.494 clip thuộc 10 lớp hành động, thu từ ba camera Kinect
+đặt ở ba vị trí khác nhau, đồng thời cung cấp video RGB, ảnh chiều sâu
+và toạ độ 20 khớp xương. Giao thức chuẩn lấy hai góc quay làm tập huấn
+luyện, góc còn lại làm tập kiểm thử, nhằm đo lường trực tiếp khả năng
+bất biến theo góc nhìn. UTD-MHAD {[}33{]} chứa 861 clip thuộc 27 lớp
+hành động do 8 người thực hiện, mỗi người bốn lần. Nét khác biệt nổi bật
+là ngoài RGB, depth và khung xương (Kinect v1, 20 khớp), bộ dữ liệu còn
+bao gồm tín hiệu từ cảm biến quán tính, tạo điều kiện nghiên cứu tích
+hợp nhiều loại cảm biến.
+
+Tiếp đến là một trong những bộ dữ liệu lớn có tiếng trong lĩnh vực HAR
+là NTU RGB+D 60 {[}13{]} đây là bộ dữ liệu do nhóm nghiên cứu tại Đại
+học Công nghệ Nanyang (Singapore) xây dựng, bao gồm 56.880 clip thuộc 60
+lớp hành động, được 40 người thực hiện trước ba camera đồng thời. Dữ
+liệu cung cấp đủ bốn kênh RGB, depth, hồng ngoại (infrared) và toạ độ 3D
+của 25 khớp xương. Hai giao thức đánh giá phổ biến là Cross-Subject phân
+chia theo đối tượng và Cross-View phân chia theo góc camera. Khi ra mắt,
+đây là tập đa phương thức lớn nhất trong lĩnh vực và cho đến nay vẫn
+được dùng rộng rãi nhất. PKU-MMD {[}34{]} gồm 1.076 video liên tục dài
+(không cắt sẵn thành clip ngắn) với 51 lớp hành động, kèm nhãn thời gian
+cho từng hành động trong mỗi video. Cấu trúc này hướng tới bài toán phát
+hiện và định vị hành động theo trục thời gian (temporal action
+detection), khác biệt rõ rệt so với phân loại clip đơn lẻ. NTU RGB+D 120
+{[}13{]} mở rộng phiên bản 60 lớp lên 114.480 clip thuộc 120 lớp, do 106
+người thực hiện trong 32 cấu hình ghi hình khác nhau. Giao thức bổ sung
+Cross-Setup kiểm tra tính tổng quát theo thiết lập thu thập, hiện tại
+đây là chuẩn đối sánh đa phương thức trong nhà có quy mô lớn nhất và
+được sử dụng phổ biến nhất.
+
+\hl{\hfill\break
+}
+
+\section{CƠ SỞ LÝ THUYẾT}\label{cux1a1-sux1edf-luxfd-thuyux1ebft}
+
+\emph{Chương này trình bày các cơ sở lý thuyết nền tảng phục vụ cho việc
+xây dựng mô hình đề xuất. Nội dung bao gồm các kiến trúc mạng học sâu
+phổ biến trong thị giác máy tính như CNN và GCN, các phương pháp biểu
+diễn dữ liệu skeleton dưới dạng đồ thị không gian thời gian, cũng như
+các cơ chế chú ý được sử dụng trong bài toán học đa phương thức. Những
+kiến thức này đóng vai trò làm nền tảng cho việc thiết kế kiến trúc mô
+hình trong các chương tiếp theo.}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\item
+  \protect\phantomsection\label{_Toc226062892}{}\textbf{Định nghĩa hành
+  vi con người}
+\end{enumerate}
+
+Trong lĩnh vực thị giác máy tính, hành vi con người được định nghĩa là
+sự biến đổi trạng thái, tư thế hoặc vị trí của một người trong không
+gian theo một chuỗi thời gian nhất định nhằm thực hiện một mục đích cụ
+thể {[}35{]}.
+
+Dựa trên mức độ phức tạp về mặt không gian và thời gian, các nhà nghiên
+cứu thường phân cấp chuyển động của con người thành ba mức độ cơ bản
+{[}36{]}. Mức thứ nhất là chuyển động cơ bản, cấp độ đơn giản nhất, đại
+diện cho chuyển động ở cấp độ nguyên tử của các bộ phận cơ thể riêng lẻ,
+ví dụ nhắm mắt, gật đầu, vung tay hoặc uốn cong một khớp xương; những
+chuyển động này thường diễn ra trong khoảng thời gian rất ngắn chỉ vài
+khung hình {[}36{]}. Mức thứ hai là hành động, sự kết hợp có thứ tự của
+nhiều chuyển động cơ bản để thực hiện một thao tác có ý nghĩa duy nhất;
+hành động thường do một người thực hiện và không kéo dài quá lâu, ví dụ
+đi bộ, ngồi xuống, vẫy tay hoặc đứng lên {[}36{]}. Mức thứ ba là hành
+vi, cấp độ phức tạp nhất, bao gồm một chuỗi các hành động liên tiếp hoặc
+đồng thời, thường gắn liền với sự tương tác giữa người với môi trường,
+đồ vật hoặc với những người khác trong một ngữ cảnh cụ thể; hơn nữa,
+hành vi thường mang ý nghĩa về mặt ngữ nghĩa, tâm lý hoặc trạng thái
+sinh lý kéo dài {[}36{]}.
+
+Trong phạm vi của đề tài nghiên cứu này, hành vi được tập trung phân
+tích là hành vi trong nhà. Đây là một trạng thái hành vi phức tạp, không
+chỉ được đặc trưng bởi các chuyển động tức thời mà còn được biểu diễn
+qua việc duy trì một tư thế tĩnh bất thường (ngồi uống nước) trong một
+khoảng thời gian đủ để làm khó mô hình.
+
+Việc phân định rõ đặc tính không gian và thời gian của hành vi đóng vai
+trò nền tảng. Nó quyết định trực tiếp đến cách hệ thống biểu diễn dữ
+liệu đầu vào (khai thác hình ảnh RGB toàn cảnh hay tập trung vào khung
+xương bộ phận) cũng như việc lựa chọn các kiến trúc mạng học sâu có khả
+năng nắm bắt được sự phụ thuộc thời gian kéo dài, vốn sẽ được trình bày
+chi tiết trong các phần tiếp theo.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\setcounter{enumi}{1}
+\item
+  \protect\phantomsection\label{_Toc226062893}{}\textbf{Mạng tích chập}
+
+  \begin{enumerate}
+  \def\labelenumii{\arabic{enumii}.}
+  \item
+    \protect\phantomsection\label{_Toc226062894}{}\emph{Mạng tích chập
+    trên ảnh}
+  \end{enumerate}
+\end{enumerate}
+
+Mạng nơ-ron tích chập (CNN) {[}37{]} là kiến trúc nền tảng của thị giác
+máy tính hiện đại, được thiết kế để khai thác cấu trúc lưới đều đặn của
+ảnh số. Ý tưởng cốt lõi của CNN là sử dụng các bộ lọc trượt trên toàn bộ
+ảnh đầu vào, tại mỗi vị trí thực hiện phép nhân tích chập giữa kernel và
+vùng lân cận cục bộ để tạo ra bản đồ đặc trưng. Nhờ cơ chế chia sẻ trọng
+số, một bộ lọc được áp dụng nhất quán ở mọi vị trí không gian, giúp CNN
+bất biến với phép dịch chuyển và giảm đáng kể số lượng tham số so với
+mạng kết nối đầy đủ.
+
+Một mạng CNN điển hình gồm ba loại tầng xếp chồng. Tầng tích chập áp
+dụng nhiều bộ lọc song song để trích xuất các đặc trưng cục bộ ở nhiều
+mức độ trừu tượng khác nhau, từ cạnh và góc ở tầng nông đến cấu trúc ngữ
+nghĩa ở tầng sâu. Tầng gộp giảm kích thước không gian của feature map
+nhằm tăng vùng tiếp nhận và giảm chi phí tính toán. Tầng kết nối đầy đủ
+ở cuối mạng tổng hợp đặc trưng toàn cục để đưa ra quyết định phân loại.
+
+Các kiến trúc CNN đã phát triển nhanh chóng qua nhiều thế hệ. AlexNet
+{[}38{]} (2012) chứng minh hiệu quả của mạng CNN sâu trên bộ dữ liệu
+ImageNet quy mô lớn, sử dụng hàm kích hoạt ReLU và kỹ thuật dropout để
+huấn luyện mạng 8 tầng. VGGNet {[}39{]} (2014) đơn giản hóa thiết kế
+bằng cách sử dụng nhất quán kernel 3×3 xếp chồng lên nhau, chứng minh
+rằng tăng độ sâu mạng giúp cải thiện hiệu suất, với các phiên bản phổ
+biến là VGG-16 và VGG-19. Tuy nhiên, khi mạng sâu hơn nữa (vượt quá 20
+tầng), hiện tượng suy thoái gradient và suy giảm hiệu suất xuất hiện,
+khiến mạng sâu hơn lại cho kết quả kém hơn mạng nông, dù về lý thuyết
+không gian biểu diễn của mạng sâu bao trùm mạng nông.
+
+ResNet {[}12{]} (2015) được He và cộng sự tại Microsoft Research đề xuất
+nhằm giải quyết đúng hai vấn đề này bằng cách giới thiệu khái niệm khối
+phần dư. Trong mỗi khối phần dư, cho x là đầu vào, các tầng tích chập
+bên trong học ánh xạ F(x), và đầu ra của khối là F(x) + x. Thay vì buộc
+mạng học trực tiếp ánh xạ mong muốn H(x) = F(x) + x, các tầng chỉ cần
+học phần dư F(x) = H(x) − x. Nếu ánh xạ tối ưu gần với ánh xạ đồng nhất
+(H(x) ≈ x), thì F(x) ≈ 0 và trọng số chỉ cần đặt về gần 0, điều này dễ
+hơn nhiều so với việc học toàn bộ ánh xạ từ đầu. Kết nối tắt đưa x thẳng
+đến đầu ra, tạo đường truyền gradient trực tiếp xuyên suốt mạng, giải
+quyết triệt để hiện tượng vanishing gradient ngay cả khi mạng có hàng
+trăm tầng. Bài báo giới thiệu ResNet đã giành giải nhất trong cuộc thi
+ImageNet Large Scale Visual Recognition Challenge (ILSVRC) 2015.
+
+\begin{figure}
+\centering
+\includegraphics[width=6.5in,height=2.62569in]{images/media/image3.png}
+\caption{\protect\phantomsection\label{_Toc226303402}{}Hình 2‑1: Kiến
+trúc mô hình Resnet {[}12{]}}
+\end{figure}
+
+\begin{figure}
+\centering
+\includegraphics[width=2.64688in,height=1.58084in]{images/media/image4.png}
+\caption{\protect\phantomsection\label{_Toc226303403}{}Hình 2‑2: Khối
+phần dư (Residual Block) {[}12{]}}
+\end{figure}
+
+Trong mỗi khối phần dư bao gồm các lớp tích chập và hàm kích hoạt ReLU,
+tuỳ theo số lượng lớp mà cấu trúc các khối khác nhau. Đối với mỗi khối
+phần dư, cho 𝑥 là đầu vào của khối và các lớp trong khối thực hiện ánh
+xạ 𝐹(𝑥), ta có đầu ra của khối phần dư là 𝐹(𝑥) + 𝑥 . Nhưng thay vì học
+trực tiếp đầu ra của khối phần dư, các lớp trong khối phần dư chỉ cần
+học phần dư của nó là 𝐹(𝑥), vì nếu như 𝐹(𝑥) + 𝑥 = 𝑥 ⟺ 𝐹(𝑥) = 0 (ánh xạ
+đồng nhất), thì trọng số trong các lớp chỉ cần đặt về 0, còn nếu gần với
+ánh xạ tối ưu thì việc học phần dư sẽ dễ dàng hơn so với việc học toàn
+bộ ánh xạ. Còn 𝑥 thì sẽ được đưa thẳng đến đầu ra của khối phần dư, như
+vậy trong cấu trúc của khối phần dư, ta có thể thấy có kết nối tắt giữa
+đầu vào liên kết đến đầu ra của khối phần dư.
+
+Họ ResNet có nhiều biến thể theo số lượng tầng gồm ResNet-18, ResNet-34,
+ResNet-50, ResNet-101 và ResNet-152. Từ ResNet-50 trở đi, các khối phần
+dư áp dụng cấu trúc nghẽn cổ chai (bottleneck) ba tầng gồm Conv 1×1 giảm
+chiều, Conv 3×3 xử lý không gian và Conv 1×1 tăng chiều, nhằm giảm số
+lượng tham số và chi phí tính toán trong khi vẫn duy trì năng lực biểu
+diễn. Đối với các bài toán không quá phức tạp về chi tiết đặc trưng,
+ResNet-18 hoặc ResNet-34 là đủ; với yêu cầu cao hơn về độ phân giải đặc
+trưng, ResNet-50 đến ResNet-152 được sử dụng. Trong khóa luận này,
+ResNet-50 được chọn cho luồng RGB vì cân bằng tốt giữa năng lực biểu
+diễn và chi phí tính toán.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\setcounter{enumi}{1}
+\item
+  \protect\phantomsection\label{_Toc226062895}{}\emph{Mạng tích chập đồ
+  thị}
+\end{enumerate}
+
+Phép tích chập CNN chuẩn {[}37{]} dựa trên tính chất lưới đều đặn của
+ảnh số, mỗi pixel có đúng k × k lân cận và khái niệm trái, phải, trên,
+dưới được xác định nhất quán ở mọi vị trí. Dữ liệu đồ thị không có tính
+chất này vì mỗi đỉnh có số lân cận khác nhau và không tồn tại thứ tự
+không gian cố định giữa các lân cận. Do đó hai hướng tiếp cận chính đã
+được phát triển để tổng quát hóa phép tích chập lên cấu trúc đồ thị tổng
+quát.
+
+Biểu diễn đồ thị cho dữ liệu skeleton. Một đồ thị G = (V, E) gồm tập
+đỉnh V và tập cạnh E. Trong biểu diễn skeleton cho nhận dạng hành vi,
+mỗi khớp xương là một đỉnh v ∈ V và mỗi xương nối giữa hai khớp là một
+cạnh (Vᵢ, Vⱼ) ∈ E. Bộ dữ liệu NTU RGB+D 60 có \textbar V\textbar{} = 25
+khớp bao gồm các khớp từ SpineBase đến ngón tay và ngón chân, trong khi
+NW-UCLA có \textbar V\textbar{} = 20 khớp thu bằng cảm biến Kinect thế
+hệ đầu.
+
+Ma trận kề A ∈ \(R^{V \times V}\) mã hóa cấu trúc kết nối của đồ thị,
+với \(A_{ij}\) = 1 khi tồn tại cạnh xương giữa khớp i và khớp j, bằng 0
+trong trường hợp ngược lại. Ma trận bậc D là ma trận đường chéo với
+\(D_{ii} = \sum_{}^{}jAij\), bằng bậc của đỉnh i, tức số khớp kết nối
+trực tiếp với khớp đó. Ma trận kề chuẩn hóa đối xứng được định nghĩa
+theo phương trình:
+
+\(Ã = D\tilde{}^{- 1\text{/}2}(A + I)D\tilde{}^{- 1\text{/}2}\) ()
+
+Trong đó I là ma trận đơn vị thêm tự kết nối cho mỗi đỉnh và D̃ là ma
+trận bậc tương ứng của A + I. Chuẩn hóa này đảm bảo giá trị kích hoạt
+không bị khuếch đại hay suy giảm quá mức khi truyền qua nhiều tầng GCN
+liên tiếp.
+
+Phương pháp phổ và xấp xỉ bậc nhất. Phương pháp phổ tiếp cận bài toán
+qua lý thuyết phổ tín hiệu trên đồ thị. Phép tích chập trong miền không
+gian tương đương phép nhân trong miền phổ; do đó phép tích chập đồ thị
+có thể được định nghĩa thông qua phân tích phổ của ma trận Laplacian đồ
+thị L = D − A. Tuy nhiên, phương pháp này đòi hỏi phân tích giá trị
+riêng của L với chi phí tính toán O(V³) và bộ lọc phụ thuộc vào cấu trúc
+đồ thị cụ thể nên không khả thi trực tiếp cho đồ thị lớn. Kipf và
+Welling {[}12{]} đề xuất xấp xỉ bậc nhất của bộ lọc phổ dẫn đến công
+thức cập nhật đặc trưng gọn và hiệu quả:
+
+\(H^{l + 1} = \sigma\left( ÃH^{l}W^{l} \right)\) ()
+
+Trong đó \(H^{l + 1} \in R^{V \times d_{l}}\) là ma trận đặc trưng tại
+tầng l với \(d_{l}\) chiều trên mỗi đỉnh, \(W^{l}\) là ma trận trọng số
+học được và σ là hàm kích hoạt phi tuyến. Phương trình này về bản chất
+là cơ chế tổng hợp thông tin láng giềng đặc trưng mới của mỗi đỉnh được
+tính bằng trung bình có trọng số đặc trưng của chính nó và các đỉnh lân
+cận, sau đó biến đổi tuyến tính qua \(W^{l}\).
+
+Phương pháp không gian và đồ thị không gian thời gian. Phương pháp không
+gian bỏ qua phân tích phổ và định nghĩa trực tiếp cách tổng hợp thông
+tin từ lân cận trong miền không gian đồ thị. Để mô hình hóa đồng thời
+quan hệ không gian giữa các khớp và động học thời gian của từng khớp,
+Yan và cộng sự {[}20{]} giới thiệu khái niệm đồ thị không gian thời gian
+trong mô hình ST-GCN. Trong cấu trúc này, mỗi khớp j tại thời điểm t là
+một đỉnh riêng biệt (j, t), với hai loại cạnh bổ sung cho nhau, cạnh
+không gian nối các khớp lân cận trong cùng một khung hình theo cấu trúc
+xương vật lý, cạnh thời gian nối cùng một khớp qua các khung hình liên
+tiếp để mã hóa sự thay đổi vị trí theo thời gian.
+
+ST-GCN {[}20{]} đề xuất chiến lược phân vùng chia tập lân cận của mỗi
+đỉnh thành ba phần riêng biệt: tập chứa bản thân đỉnh đó biểu diễn qua
+ma trận đơn vị, tập các đỉnh gần trung tâm cơ thể hơn phản ánh hướng
+truyền thông tin từ ngoại vi vào trung tâm, và tập các đỉnh xa trung tâm
+hơn phản ánh hướng ngược lại. Mỗi phần có một ma trận trọng số học độc
+lập, cho phép mạng học các mẫu phân cực không gian khác nhau theo từng
+hướng truyền thông tin. Phép tích chập đồ thị không gian thời gian trong
+ST-GCN được triển khai thành hai bước tuần tự, tích chập đồ thị không
+gian thực hiện tổng hợp thông tin từ các khớp lân cận trong cùng một
+khung hình với ba ma trận trọng số riêng biệt cho ba phần phân vùng, sau
+đó tích chập thời gian thực hiện bằng Conv 1D với kernel size = 9 dọc
+theo chiều thời gian tại mỗi khớp cố định.
+
+Dữ liệu skeleton đầu vào của mạng có chiều (B, C, T, V, M), trong đó B
+là kích thước batch, C = 3 là số chiều tọa độ (x, y, z), T là số khung
+hình thời gian, V là số khớp xương và M là số người trong cảnh (M = 2
+với NTU RGB+D, M = 1 với NW-UCLA).
+
+Tuy nhiên, ST-GCN sử dụng ma trận kề cố định, không thể học các quan hệ
+xa giữa các khớp không kết nối trực tiếp. Các biến thể được đề xuất để
+khắc phục hạn chế này đã được trình bày trong Chương 1, bao gồm 2s-AGCN
+{[}22{]}với ma trận kề trở thành tham số học được, và CTR-GCN {[}23{]}
+tạo ra ma trận topology riêng biệt cho mỗi kênh đặc trưng.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\setcounter{enumi}{2}
+\item
+  \protect\phantomsection\label{_Toc226062896}{}\emph{Mạng CTR-GCN và cơ
+  chế tinh chỉnh cấu trúc đồ thị}
+\end{enumerate}
+
+Mạng tích chập đồ thị tinh chỉnh theo kênh (CTR-GCN), được Chen và cộng
+sự đề xuất (2021) {[}23{]}, giải quyết một hạn chế lớn của các mạng GCN
+truyền thống: việc sử dụng chung một cấu trúc đồ thị (topology) cho mọi
+kênh đặc trưng. Nhóm tác giả lập luận rằng, các kênh đặc trưng khác nhau
+mã hóa các thông tin khác nhau (ví dụ: một kênh mã hóa vị trí tĩnh, kênh
+khác mã hóa vận tốc chuyển động). Do đó, việc áp đặt một ma trận kề duy
+nhất sẽ làm hạn chế năng lực biểu diễn của mô hình.Điểm đột phá của
+CTR-GCN là đề xuất module tinh chỉnh cấu trúc đồ thị (CTRGC), cho phép
+học một ma trận lân cận động cho từng kênh riêng biệt. Thay vì tính toán
+các ma trận kề hoàn toàn mới tốn kém, CTR-GCN học một ma trận tương quan
+\(\Delta A_{c}\) cho mỗi kênh dựa trên đặc trưng đầu vào, sau đó kết hợp
+nó với ma trận kề cơ sở \(A_{shared}\) theo cơ chế cộng.
+
+\(A_{c} = A_{shared} + \alpha \cdot \Delta A_{c}\) ()
+
+Trong đó, \(\alpha\) là một tham số học được (learnable) giúp kiểm soát
+mức độ tinh chỉnh.
+
+\begin{itemize}
+\item
+  Khi \(\alpha\) tiệm cận 0, cấu trúc đồ thị quay về dạng bộ xương vật
+  lý tĩnh (tương tự ST-GCN {[}20{]}).
+\item
+  Khi \(\alpha\) lớn hơn, mô hình có khả năng tự động khám phá các mối
+  quan hệ phi cục bộ giữa các khớp xương không nối trực tiếp với nhau
+  (ví dụ sự phối hợp giữa tay trái và chân phải khi chạy).
+\end{itemize}
+
+Nhờ cơ chế này, phép tích chập đồ thị trên CTR-GCN có thể tổng hợp thông
+tin từ các lân cận một cách linh hoạt và độc lập cho từng chiều ngữ
+nghĩa, giúp mạng đạt được độ chính xác vượt trội trên các tập dữ liệu
+hành vi phức tạp trong khi vẫn duy trì được hiệu quả tính toán.
+
+CTR-GCN được Chen và cộng sự đề xuất tại ICCV 2021 {[}23{]} với ý tưởng
+cốt lõi rằng mỗi kênh đặc trưng nên có một topology đồ thị riêng thay vì
+dùng chung một ma trận kề cho tất cả kênh. Động lực xuất phát từ quan
+sát rằng kênh đặc trưng biểu diễn vận tốc chuyển động cần phản ánh các
+mối quan hệ không gian khác với kênh biểu diễn vị trí tuyệt đối; ràng
+buộc chúng dùng chung một đồ thị là quá cứng và hạn chế năng lực biểu
+diễn của mạng.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\item
+  \protect\phantomsection\label{_Toc226062897}{}\textbf{Phương pháp
+  Spatiotemporal Region of Interest}
+\end{enumerate}
+
+Trong bài toán nhận dạng hành vi con người, việc xử lý trực tiếp toàn bộ
+khung hình video RGB gặp nhiều thách thức. Đưa video vào các mạng 3D CNN
+như I3D {[}15{]} hay Video Swin Transformer {[}18{]} đòi hỏi tài nguyên
+tính toán khổng lồ về RAM và bộ nhớ GPU, đồng thời mất rất nhiều thời
+gian để hội tụ. Ngoài ra, video hành vi thường có bối cảnh nền rất đa
+dạng và phức tạp; khi dữ liệu có độ nhiễu nền cao, các mô hình học sâu
+rất dễ bị overfitting với nhiễu thay vì học đặc trưng thực sự của hành
+vi. Mặc dù các bộ dữ liệu như NTU RGB+D có kích thước lớn, chúng vẫn
+chưa đủ để đáp ứng yêu cầu dữ liệu của các mô hình 3D CNN khổng lồ được
+thiết kế cho hàng triệu mẫu, khiến việc dùng toàn bộ ảnh RGB dễ làm mô
+hình học vẹt bối cảnh {[}7{]}.
+
+Trong bài toán nhận dạng hành vi con người, việc xử lý trực tiếp video
+RGB mang lại nhiều thách thức lớn. Để giải quyết vấn đề này, phương pháp
+biểu diễn ST-ROI {[}7{]} đã được đề xuất nhằm mô hình hóa đồng thời
+thông tin không gian và thời gian của hành vi thành một cấu trúc dữ liệu
+duy nhất.
+
+\begin{figure}
+\centering
+\includegraphics[width=2.92949in,height=2.92949in]{images/media/image5.png}
+\caption{\protect\phantomsection\label{_Toc226303404}{}Hình 2‑3: Ảnh
+STROI {[}7{]}}
+\end{figure}
+
+Phương pháp biểu diễn ST-ROI {[}7{]} được đề xuất nhằm giải quyết đồng
+thời các vấn đề trên bằng cách mô hình hóa thông tin không gian và thời
+gian của hành vi thành một cấu trúc dữ liệu duy nhất. Ý tưởng cốt lõi là
+trích xuất các vùng không gian xung quanh các khớp xương quan trọng tại
+nhiều thời điểm khác nhau, sau đó ghép nối chúng lại thành một ảnh lưới
+tĩnh. Quá trình này chuyển đổi một video đa chiều phức tạp thành biểu
+diễn hình ảnh 2D, cho phép áp dụng trực tiếp các mạng CNN phổ biến như
+ResNet để trích xuất đặc trưng, đồng thời giảm đáng kể dung lượng dữ
+liệu so với video gốc trong khi vẫn giữ lại thông tin về đối tượng tương
+tác {[}7{]}.
+
+Về lựa chọn không gian, thay vì chọn toàn bộ khớp xương hoặc chỉ tập
+trung vào hai bàn tay như một số nghiên cứu trước, phương pháp này trích
+xuất vùng quan tâm từ K = 5 bộ phận gồm đầu, hai bàn tay và hai bàn
+chân. Lý do là hoạt động của con người thường liên quan đến tương tác
+với các đối tượng vật lý, và thông tin ngoại hình của các đối tượng này
+thường xuất hiện ở các khu vực đầu, tay và chân {[}7{]}. So với các
+phương pháp chỉ dùng hai bàn tay, việc bỏ qua phần thân dưới có thể
+khiến hệ thống thất bại khi nhận diện các hành vi tương tác bằng chân
+như mang giày hoặc cởi giày; mở rộng ra 5 vùng đảm bảo mô hình hóa trọn
+vẹn không gian hành vi của cơ thể người {[}7{]}.
+
+Về lựa chọn thời gian, sự thay đổi mối quan hệ giữa đối tượng và người
+thực hiện hành vi diễn ra liên tục trong suốt video. Thay vì lấy toàn bộ
+khung hình, phương pháp thực hiện lấy mẫu đều với L = 5 khung hình đại
+diện, chia đều khoảng thời gian video thành 5 giai đoạn tương ứng bắt
+đầu, diễn biến và kết thúc của hành vi . Việc chọn L = 5 còn xuất phát
+từ lý do kỹ thuật: khi K = L = 5, phép ghép K vùng không gian theo chiều
+cao và L thời điểm theo chiều rộng tạo ra ảnh lưới vuông 5×5 với kích
+thước 5P × 5P pixel. Với P = 96 pixel cho NW-UCLA hoặc P = 48 pixel cho
+NTU RGB+D 60, ảnh đầu ra lần lượt là 480×480 hoặc 240×240 pixel, sau đó
+được resize về 224×224 pixel và chuẩn hóa theo mean/std của ImageNet
+trước khi đưa vào ResNet. Nếu chọn số khung hình lớn hơn như 7, 8 hoặc
+9, ma trận hình ảnh mất tính cân đối, đồng thời tăng kích thước đầu vào
+mà không mang lại hiệu quả khác biệt rõ rệt {[}7{]}.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\setcounter{enumi}{1}
+\item
+  \protect\phantomsection\label{_Toc226062898}{}\textbf{Phương pháp cơ
+  chế chú ý}
+\end{enumerate}
+
+Cơ chế chú ý cho phép mạng nơ-ron tập trung có chọn lọc vào các phần
+thông tin liên quan nhất của đầu vào thay vì xử lý đồng đều toàn bộ.
+Trong bài toán nhận dạng hành vi đa phương thức, cơ chế chú ý đóng vai
+trò cầu nối cho phép skeleton hướng dẫn quá trình trích xuất đặc trưng
+RGB theo cả chiều kênh lẫn chiều không gian.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\item
+  \protect\phantomsection\label{_Toc226062899}{}\emph{Channel Attention}
+\end{enumerate}
+
+SE-Net {[}40{]} giới thiệu cơ chế chú ý kênh cho phép mạng học trọng số
+quan trọng riêng biệt cho từng kênh đặc trưng. Ý tưởng cốt lõi là không
+phải mọi kênh đặc trưng đều quan trọng như nhau cho một tác vụ cụ thể,
+do đó cần một cơ chế tự động phân bổ lại trọng số giữa các kênh dựa trên
+nội dung toàn cục của feature map.
+
+Cơ chế SE-Net triển khai qua hai giai đoạn liên tiếp. Giai đoạn Squeeze
+thu gọn thông tin không gian của feature map (B, C, H, W) thành vector
+toàn cục (B, C) bằng Global Average Pooling, mỗi scalar trong vector đại
+diện cho phân phối kích hoạt trung bình của một kênh trên toàn bộ không
+gian. Giai đoạn Excitation dùng một mạng MLP hai tầng để học trọng số
+tái cân bằng từ vector toàn cục đó rồi nhân element-wise trở lại vào
+feature map gốc. Toàn bộ quá trình được biểu diễn theo phương trình.
+
+\(z = \text{GAP}(x),\quad s = \sigma\text{!}\left( W_{2} \cdot \text{ReLU}\text{!}\left( W_{1} \cdot z \right) \right),\quad y = x \odot s\)
+()
+
+Trong đó
+\(W_{1} \in \mathbb{R}^{\frac{\mathbb{C}}{\mathbb{r}} \times \mathbb{C}}\)là
+ma trận giảm chiều với tỉ lệ nén r,
+\(W_{2} \in \mathbb{R}^{\mathbb{C} \times \frac{\mathbb{C}}{\mathbb{r}}}\)
+là ma trận tăng chiều, σ là hàm Sigmoid tạo ra trọng số trong khoảng
+{[}0, 1{]} cho từng kênh và ⊙ ký hiệu phép nhân element-wise. Tầng
+Linear trung gian có kích thước \(C\text{/}r\) nhỏ hơn tạo ra cổ chai
+thông tin buộc mạng học một biểu diễn nén phản ánh mối quan hệ quan
+trọng giữa các kênh.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\setcounter{enumi}{1}
+\item
+  \protect\phantomsection\label{_Toc226062900}{}\emph{Cross-Modal
+  Attention}
+\end{enumerate}
+
+Chú ý chéo đa phương thức mở rộng cơ chế chú ý tự thân sang kịch bản hai
+phương thức khác nguồn gốc, cho phép một phương thức hướng dẫn trích
+xuất đặc trưng của phương thức kia. Vaswani và cộng sự {[}16{]} đề xuất
+cơ chế Query-Key-Value là nền tảng lý thuyết cho các kiến trúc attention
+hiện đại.
+
+\(\text{Attention}(Q,K,V) = \text{softmax!}\left( \frac{QK^{\mathsf{T}}}{\sqrt{d_{k}}} \right)\, V\)
+()
+
+Trong đó Q (query), K (key) và V (value) là các phép chiếu tuyến tính
+của đặc trưng đầu vào, còn d\_k là chiều của không gian key dùng để ổn
+định độ lớn dot-product. Trong self-attention, Q, K, V đều xuất phát từ
+cùng một chuỗi đầu vào. Trong cross-modal attention, Q đến từ phương
+thức đích trong khi K và V đến từ phương thức nguồn, tạo ra cơ chế
+skeleton hướng dẫn trích xuất đặc trưng RGB.
+
+\section{XỬ LÝ DỮ LIỆU}\label{xux1eed-luxfd-dux1eef-liux1ec7u}
+
+\emph{Chương này trình bày quy trình xử lý và chuẩn bị dữ liệu phục vụ
+cho quá trình huấn luyện và đánh giá mô hình. Nội dung bao gồm mô tả các
+bộ dữ liệu sử dụng, phương pháp xử lý dữ liệu skeleton và trích xuất
+biểu diễn ảnh từ video (STROI). Đồng thời, chương này cũng làm rõ cách
+chuẩn hóa dữ liệu đầu vào nhằm đảm bảo tính nhất quán và hiệu quả trong
+quá trình huấn luyện mô hình học sâu.}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\item
+  \protect\phantomsection\label{_Toc226062902}{}\textbf{Tổng quan bộ dữ
+  liệu thực nghiệm}
+\end{enumerate}
+
+Để đánh giá hiệu quả của mô hình một cách toàn diện, chúng tôi thực
+nghiệm trên hai bộ dữ liệu chuẩn được cộng đồng nghiên cứu nhận dạng
+hành vi sử dụng rộng rãi là NW-UCLA {[}32{]} và NTU RGB+D 60. Hai bộ dữ
+liệu này bổ sung cho nhau trên nhiều phương diện, tạo nên một bộ thực
+nghiệm toàn diện để đánh giá mô hình đề xuất.
+
+NW-UCLA là bộ dữ liệu quy mô nhỏ với 1.494 video, được thiết kế để đánh
+giá chuyên biệt khả năng tổng quát hóa qua các góc nhìn khác nhau. Đây
+là thách thức đặc trưng mà mô hình đa phương thức skeleton-RGB cần vượt
+qua, vì mô hình phải nhận dạng hành vi từ một góc nhìn chưa từng thấy
+trong huấn luyện trong khi vẫn tận dụng được ngữ cảnh hình ảnh từ RGB.
+Ngược lại, NTU RGB+D 60 với 56.880 video và 60 lớp hành vi được xem là
+chuẩn mực quốc tế để đánh giá tính mở rộng và khả năng tổng quát hóa qua
+cả góc nhìn lẫn đối tượng thực hiện. Nếu có kết quả tốt trên NTU RGB+D
+60 thì điều đó chứng minh là mô hình không chỉ hoạt động hiệu quả trên
+tập dữ liệu nhỏ mà còn có tiềm năng ứng dụng ở quy mô lớn hơn. Cả hai bộ
+dữ liệu đều cung cấp đồng thời skeleton 3D từ cảm biến Kinect và các
+khung hình RGB từ camera, phù hợp với các kiến trúc đa phương thức.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\item
+  \protect\phantomsection\label{_Toc226062903}{}\emph{Bộ dữ liệu
+  NW-UCLA}
+\end{enumerate}
+
+NW-UCLA được công bố bởi Wang và cộng sự năm 2014 tại hội nghị CVPR
+{[}32{]}, với mục tiêu nghiên cứu nhận dạng hành vi dưới điều kiện quan
+sát đa góc nhìn. Bộ dữ liệu gồm 1.494 video ghi lại 10 lớp hành vi, được
+thu thập đồng thời bằng ba camera Microsoft Kinect đặt ở các góc nhìn
+khác nhau trong cùng một căn phòng có kiểm soát ánh sáng.
+
+\begin{figure}
+\centering
+\includegraphics[width=4.5641in,height=3.09438in]{images/media/image6.jpeg}
+\caption{\protect\phantomsection\label{_Toc226303405}{}Hình 3‑1: Sample
+nhặt đồ vật trong NW-UCLA}
+\end{figure}
+
+Hình 3-1 trên là hành động nhặt đồ, đây là một trong mười lớp hành vi
+trong NW-UCLA bao phủ các hoạt động sinh hoạt thường ngày gồm nhặt vật
+bằng một tay, nhặt vật bằng hai tay, vứt rác, đi vòng quanh, ngồi xuống,
+đứng dậy, mặc quần áo, cởi quần áo, ném đồ vật và mang vật. Các lớp hành
+vi này đặt ra yêu cầu phân biệt các chuyển động tinh tế về tay, chân và
+thân trên, đồng thời phải bất biến với thay đổi về góc nhìn quan sát.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3334}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3334}}@{}}
+\caption{\protect\phantomsection\label{_Toc226139459}{}Bảng 3‑1: Danh
+sách các hành động của NW-UCLA}\tabularnewline
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Label}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Action ID}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Mô tả}
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Label}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Action ID}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Mô tả}
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+0 & a01 & Pick up with one hand \\
+1 & a02 & Pick up with two hands \\
+2 & a03 & Drop trash \\
+3 & a04 & Walk around \\
+4 & a05 & Sit down \\
+5 & a06 & Stand up \\
+6 & a08 & Donning \\
+7 & a09 & Doffing \\
+8 & a11 & Throw \\
+9 & a12 & Carry \\
+\end{longtable}
+
+Mỗi khung hình trong NW-UCLA được trang bị thông tin skeleton gồm 20
+khớp xương thu thập bởi cảm biến Kinect v1, trong đó mỗi khớp được biểu
+diễn bằng tọa độ ba chiều (x, y, z) trong hệ tọa độ camera. Dữ liệu
+skeleton được lưu ở định dạng text với các giá trị khớp phân tách bằng
+dấu phẩy, khác với định dạng dấu cách của NTU RGB+D {[}13{]}. Mỗi cảnh
+trong NW-UCLA chỉ chứa một người duy nhất và chiều dài chuỗi thời gian
+tối đa được giới hạn ở 192 frame.
+
+Giao thức đánh giá được cộng đồng chấp nhận rộng rãi cho NW-UCLA là
+cross-view protocol, trong đó mô hình được huấn luyện trên các video từ
+camera thứ nhất và thứ hai, rồi được đánh giá trên các video từ camera
+thứ ba. Giao thức này, đảm bảo rằng mô hình không nhìn thấy góc nhìn
+kiểm tra trong quá trình huấn luyện. Đây là lý do khiến NW-UCLA trở
+thành thách thức đặc trưng cho bài toán tổng quát hóa qua góc nhìn, ngay
+cả khi quy mô tổng thể không lớn. Chúng tôi tuân thủ nghiêm ngặt giao
+thức này trong toàn bộ thực nghiệm để đảm bảo tính so sánh công bằng với
+tất cả baseline.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\setcounter{enumi}{1}
+\item
+  \protect\phantomsection\label{_Toc226062904}{}\emph{Bộ dữ liệu NTU
+  RGB+D 60}
+\end{enumerate}
+
+NTU RGB+D 60 được công bố bởi Shahroudy và cộng sự năm 2016 {[}13{]} tại
+hội nghị CVPR, với mục tiêu tạo ra bộ dữ liệu quy mô lớn và đa dạng nhất
+thời điểm đó cho nhận dạng hành vi người. Bộ dữ liệu bao gồm 56.880
+video được thu thập từ 40 chủ thể khác nhau với độ tuổi từ 10 đến 35 và
+đa dạng về quốc tịch, thực hiện hành vi tại 17 vị trí thiết lập quay
+khác nhau với 32 cấu hình góc camera. Thiết bị thu thập là ba camera
+Microsoft Kinect v2 được đặt đồng thời ở vị trí bên trái, chính diện và
+bên phải của người thực hiện, cùng một độ cao.
+
+\begin{figure}
+\centering
+\includegraphics[width=5.68102in,height=3.13367in]{images/media/image7.png}
+\caption{\protect\phantomsection\label{_Toc226303406}{}Hình 3‑2: Sample
+ngồi uống nước trong bộ dữ liệu NTU RGB+60}
+\end{figure}
+
+Hình 3-2 là ví dụ về hành động uống nước đây là một trong 60 lớp hành
+động được định nghĩa trong bộ dữ liệu NTU RGB+D 60. Các hành động trong
+bộ dữ liệu này được tổ chức thành ba nhóm theo tính chất. Nhóm hành vi
+cá nhân thường ngày gồm 40 lớp bao phủ các hoạt động như uống nước, ăn,
+đánh răng, mặc và cởi áo jacket, đọc sách, gọi điện thoại, đánh máy
+tính, ngồi xuống và đứng lên. Nhóm hành vi liên quan đến sức khỏe gồm 9
+lớp như ho, hắt hơi, nôn mửa, ngất và ngã. Nhóm hành vi tương tác giữa
+hai người gồm 11 lớp như đấm nhau, đá nhau, đẩy nhau, vỗ vai, bắt tay và
+ôm nhau. Sự đa dạng về thể loại này đặt ra yêu cầu cao hơn nhiều so với
+NW-UCLA, đòi hỏi mô hình phải có khả năng phân biệt cả hành vi cá nhân
+tinh tế lẫn tương tác đa người phức tạp.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.0973}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1965}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1031}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.2795}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.0972}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.2265}}@{}}
+\caption{\protect\phantomsection\label{_Toc226139460}{}Bảng 3‑2: LABEL
+hành động trong bộ dữ liệu NTU RGB+D 60}\tabularnewline
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+ID~
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Hành động~
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+ID~
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Hành động~
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+ID~
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Hành động~
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+ID~
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Hành động~
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+ID~
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Hành động~
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+ID~
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Hành động~
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+A1~ & drink water~ & A21~ & take off a hat/cap~ & A41~ &
+sneeze/cough~ \\
+A2~ & eat meal~ & A22~ & cheer up~ & A42~ & staggering~ \\
+A3~ & brush teeth~ & A23~ & hand waving~ & A43~ & falling down~ \\
+A4~ & brush hair~ & A24~ & kicking something~ & A44~ & headache~ \\
+A5~ & drop~ & A25~ & reach into pocket~ & A45~ & chest pain~ \\
+A6~ & pick up~ & A26~ & hopping~ & A46~ & back pain~ \\
+A7~ & throw~ & A27~ & jump up~ & A47~ & neck pain~ \\
+A8~ & sit down~ & A28~ & phone call~ & A48~ & nausea/vomiting~ \\
+A9~ & stand up~ & A29~ & play with phone/tablet~ & A49~ & fan self~ \\
+A10~ & clapping~ & A30~ & type on a keyboard~ & A50~ & punch/slap~ \\
+A11~ & reading~ & A31~ & point to something~ & A51~ & kicking~ \\
+A12~ & writing~ & A32~ & taking a selfie~ & A52~ & pushing~ \\
+A13~ & tear up paper~ & A33~ & check time & A53~ & pat on back~ \\
+A14~ & put on jacket~ & A34~ & rub two hands~ & A54~ & point finger~ \\
+A15~ & take off jacket~ & A35~ & nod head/bow~ & A55~ & hugging~ \\
+A16~ & put on a shoe~ & A36~ & shake head~ & A56~ & giving object~ \\
+A17~ & take off a shoe~ & A37~ & wipe face~ & A57~ & touch pocket~ \\
+A18~ & put on glasses~ & A38~ & salute~ & A58~ & shaking hands~ \\
+A19~ & take off glasses~ & A39~ & put palms together~ & A59~ & walking
+towards~ \\
+A20~ & put on a hat~ & A40~ & cross hands in front~ & A60~ & walking
+apart~ \\
+\end{longtable}
+
+Skeleton trong NTU RGB+D 60 gồm 25 khớp xương thu thập bởi Kinect v2,
+cung cấp độ phân giải và độ chính xác cao hơn so với Kinect v1 trong
+NW-UCLA. Mỗi file text gốc lưu 12 trường thông tin cho mỗi khớp, bao gồm
+tọa độ 3D (x, y, z), tọa độ màu, tọa độ depth và thông tin định hướng.
+Trong quá trình xử lý, chúng tôi chỉ sử dụng tọa độ (x, y, z) và trường
+trackingState. Mỗi cảnh có thể chứa tối đa hai người và chiều dài chuỗi
+tối đa là 300 frame.
+
+NTU RGB+D 60 định nghĩa hai giao thức đánh giá chính thức được cộng đồng
+nghiên cứu chấp thuận nhất quán. Giao thức Cross-Subject chia 40 chủ thể
+thành hai tập bằng nhau, trong đó 20 chủ thể dùng cho huấn luyện và 20
+chủ thể còn lại dùng cho kiểm tra. Giao thức này đánh giá khả năng tổng
+quát hóa của mô hình qua các người khác nhau với biến đổi về hình thể và
+phong cách thực hiện. Giao thức Cross-View sử dụng video từ camera thứ
+hai và thứ ba cho huấn luyện, còn video từ camera thứ nhất cho kiểm tra,
+tập trung đánh giá tổng quát hóa qua góc nhìn trên quy mô dữ liệu lớn.
+Chúng tôi thực nghiệm trên cả hai giao thức CS và CV để cung cấp kết quả
+toàn diện có thể so sánh trực tiếp với các công trình trong tài liệu.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\setcounter{enumi}{1}
+\item
+  \protect\phantomsection\label{_Toc226062905}{}\textbf{Xử lý dữ liệu
+  skeleton}
+
+  \begin{enumerate}
+  \def\labelenumii{\arabic{enumii}.}
+  \item
+    \protect\phantomsection\label{_Toc226062906}{}\emph{Xử lý skeleton
+    NW-UCLA}
+  \end{enumerate}
+\end{enumerate}
+
+Bước đầu tiên là đọc và phân tích cú pháp file thô. Mỗi file chứa chuỗi
+thời gian của V = 20 khớp xương, trong đó mỗi dòng ghi lại tọa độ và
+trạng thái theo dõi của một khớp tại một frame. Định dạng file NW-UCLA
+sử dụng dấu phẩy để phân tách các trường và chỉ lưu bốn giá trị mỗi khớp
+gồm x, y, z và \(trackingState\), khác với 12 trường mỗi khớp của NTU
+RGB+D. Kết quả sau khi đọc là tensor
+\(X \in \mathbb{R}^{\mathbb{T} \times \mathbb{V} \times \mathbb{3}}\),
+trong đó T là số frame gốc của chuỗi.
+
+Bước thứ hai là xử lý frame rỗng. Do cảm biến Kinect đôi khi không theo
+dõi được người trong một số frame ngắn, các frame rỗng được lấp đầy bằng
+cách sao chép giá trị của frame liền trước. Gọi
+\(X_{t} \in \mathbb{R}^{\mathbb{V} \times \mathbb{3}}\) là ma trận tọa
+độ tất cả các khớp tại frame t, phép xử lý được định nghĩa.
+
+\(X_{t} \leftarrow X_{t - 1}\quad\text{nếu }\left\| X_{t} \right\|_{F} = 0,\quad t = 2,\ldots,T\)
+(6)
+
+Bước thứ ba là chuẩn hóa hệ trục tọa độ. Bước này gồm ba thao tác thực
+hiện theo thứ tự.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\item
+  Dịch chuyển về gốc tọa độ.
+\end{enumerate}
+
+Gọi \(c = p_{1}^{0} \in \mathbb{R}^{\mathbb{3}}\) là tọa độ của khớp
+Spine (khớp thứ hai trong bộ 20 khớp Kinect v1, chỉ số 1 theo 0-based)
+tại frame đầu tiên. Toàn bộ chuỗi được dịch chuyển để đặt gốc tọa độ tại
+khớp này
+
+\(\widetilde{p_{j}^{t}} = p_{j}^{t} - c,\,\forall j \in \text{\{}0,\ldots,19\text{\}},\,\forall t \in \text{\{}0,\ldots,T - 1\text{\}}\)
+(7)
+
+Thao tác này loại bỏ ảnh hưởng của vị trí tuyệt đối của người trong
+không gian phòng.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\setcounter{enumi}{1}
+\item
+  Biến đổi góc nhìn ngẫu nhiên.
+\end{enumerate}
+
+Để tăng cường tính đa dạng của dữ liệu huấn luyện, một phép xoay ngẫu
+nhiên quanh trục x và trục y cùng với tỉ lệ ngẫu nhiên được áp dụng. Gọi
+\(\widetilde{P} \in \mathbb{R}^{\left( \mathbb{T} \cdot \mathbb{V} \right) \times \mathbb{3}}\)
+là ma trận các vector tọa độ xếp theo hàng. Biến đổi được thực hiện theo
+quy ước vector hàng.
+
+\(\widehat{P} = \widetilde{P} \cdot \left( R_{y}(\beta),\, R_{x}(\alpha),\, S(s) \right)\)
+(8)
+
+Trong đó các ma trận thành phần được định nghĩa là:
+
+\[R_{x}(\alpha) = \begin{pmatrix}
+1 & 0 & 0 \\
+0 & \cos\alpha & \sin\alpha \\
+0 & - \sin\alpha & \cos\alpha
+\end{pmatrix},\,\]
+
+\[R_{y}(\beta) = \begin{pmatrix}
+\cos\beta & 0 & - \sin\beta \\
+0 & 1 & 0 \\
+\sin\beta & 0 & \cos\beta
+\end{pmatrix},\,\]
+
+\[S(s) = sI_{3}\]
+
+Trong đó các tham số được lấy mẫu ngẫu nhiên trong quá trình huấn luyện
+và cố định khi kiểm tra
+
+\[\alpha \sim \mathcal{U}( - 60{^\circ},,60{^\circ}),\quad\beta \sim \mathcal{U}( - 60{^\circ},,60{^\circ}),\quad s \sim \mathcal{U}(0.5,,1.5)\quad\text{(train)}\]
+
+\[\alpha = 0,\quad\beta = 0,\quad s = 1\quad\text{(test)}\]
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\setcounter{enumi}{2}
+\item
+  Chuẩn hóa min-max về {[}-1, 1{]}
+\end{enumerate}
+
+Sau biến đổi góc nhìn, toàn bộ tọa độ được chuẩn hóa về khoảng {[}-1,
+1{]} theo từng chiều \(d\  \in \text{\{}x,y,z\text{\}}\) độc lập.
+
+\(\overline{p_{j,d}^{t}} = 2 \cdot \frac{\widehat{p_{j,d}^{t}} - \min_{j,t}\widehat{p_{j,d}^{t}}}{\max_{j,t}\widehat{p_{j,d}^{t}} - \min_{j,t}\widehat{p_{j,d}^{t}}} - 1\)
+(9)
+
+Trong đó có
+
+\begin{itemize}
+\item
+  \(\widehat{p_{j,d}^{t}}\) là tọa độ theo chiều d của khớp j tại frame
+  t sau bước biến đổi góc nhìn
+\item
+  \(\overline{p_{j,d}^{t}}\) là tọa độ sau chuẩn hóa (đầu ra, nằm trong
+  {[}-1, 1{]})
+\item
+  \(j\  \in \text{\{}0,\ldots,19\text{\}}\) chỉ số khớp (20 khớp)
+\item
+  \(t\  \in \text{\{}0,\ldots,T - 1\text{\}}\) chỉ số frame
+\item
+  \(d\  \in \text{\{}x,y,z\text{\}}\) chỉ chiều tọa độ không gian
+\item
+  \(\min_{j,t}\widehat{p_{j,d}^{\, t}}\) chỉ giá trị nhỏ nhất của chiều
+  d trên toàn bộ khớp và toàn bộ frame của một mẫu
+\item
+  \(\max_{j,t}\widehat{p_{j,d}^{\, t}}\) chỉ giá trị lớn nhất tương ứng
+\end{itemize}
+
+Phép chuẩn hóa được thực hiện độc lập theo từng chiều d, nghĩa là
+min/max của chiều x không ảnh hưởng đến chiều y hay z. Điều này đảm bảo
+mỗi chiều tọa độ được co giãn về cùng một khoảng {[}-1, 1{]}, giúp mô
+hình hội tụ ổn định hơn và không bị ảnh hưởng bởi sự chênh lệch tỉ lệ
+giữa các chiều do đặc điểm của cảm biến Kinect.
+
+Bước thứ tư là lấy mẫu frame và định hình tensor. Vì các chuỗi có độ dài
+T khác nhau, tất cả được đồng nhất về \(T_{\max}\) = 52 frames. Trong
+giai đoạn huấn luyện, \(T_{\max}\) chỉ số frame được lấy mẫu ngẫu nhiên
+có hoàn lại từ \(\text{\{}0,\ldots,T - 1\text{\}}\) rồi sắp xếp tăng dần
+theo quy cách.
+
+\[train = {sort}\left( \left( \text{\{}0,\ldots,T - 1\text{\}},\, T_{\text{max}} \right) \right)\]
+
+Trong giai đoạn kiểm tra, \(T_{\max}\) chỉ số được nội suy đều tuyến
+tính
+
+\(i_{k} = \left\lfloor \frac{k}{T_{\max} - 1}(T - 1) \right\rceil,\quad k = 0,1,\ldots,T_{\max} - 1\)
+( ‑)
+
+Trong đó:
+
+\begin{itemize}
+\item
+  \(i_{k}\) là chỉ số frame gốc được chọn tại vị trí thứ k trong chuỗi
+  đầu ra
+\item
+  \(k\  \in \text{\{}0,1,\ldots,T_{\max} - 1\text{\}}\) là chỉ số vị trí
+  trong chuỗi đầu ra sau nội suy, với \(T_{\max}\) = 52
+\item
+  T là số frame thực tế của chuỗi gốc
+\item
+  \(\lfloor \cdot \rceil\) là phép làm tròn đến số nguyên gần nhất
+\end{itemize}
+
+Công thức này chia đều \(T_{\max}\) điểm lấy mẫu trên toàn bộ chiều dài
+chuỗi gốc. Khi k = 0 thì \(i_{0}\) = 0 (frame đầu tiên), khi k =
+\(T_{\max}\)- 1 thì \(i_{T_{\text{max}} - 1}\) = T - 1 (frame cuối
+cùng), các vị trí còn lại phân bố đều ở giữa.
+
+Ví dụ: nếu chuỗi gốc có T = 96 frame và \(T_{\max}\)= 52, mỗi frame gốc
+sẽ được lấy mẫu 2 lần. Ngược lại nếu T = 384, cứ 2 frame gốc thì lấy 1
+frame. Cách này đảm bảo mọi chuỗi đều có cùng độ dài mà vẫn giữ được
+phân bố thời gian đồng đều, thay vì cắt bỏ hoặc lặp lại cứng nhắc.
+
+Cuối cùng, tensor được hoán vị trục từ (\(T_{\max}\), V, C) sang (C,
+\(T_{\max}\), V) và thêm chiều người, tạo tensor đầu ra có kích thước
+(3; 52; 20; 1) cho mỗi mẫu. Toàn bộ tập dữ liệu được chuyển thành dạng
+ma trận với kích thước (N; 3; 192; 20; 1), trong đó N là tổng số mẫu rồi
+được huấn luyện luôn.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\item
+  \protect\phantomsection\label{_Toc226062907}{}\emph{Xử lý skeleton NTU
+  RGB+D 60}
+\end{enumerate}
+
+Bước 1 là đọc và phân tích cú pháp file thô, mỗi file .skeleton lưu dữ
+liệu theo cấu trúc phân cấp từ dòng đầu là số frame T, mỗi frame bắt đầu
+bằng số người B xuất hiện, tiếp theo là thông tin từng người gồm mã định
+danh, số khớp V = 25 và tọa độ từng khớp. Định dạng NTU RGB+D dùng
+khoảng trắng để phân tách và lưu 12 trường trên mỗi khớp, trong đó chỉ
+ba trường đầu (x, y, z) là tọa độ không gian ba chiều được sử dụng. Kết
+quả sau khi đọc là tập hợp các body, mỗi body là tensor:
+
+\[X^{(b)} \in \mathbb{R}^{\mathbb{T}_{\mathbb{b}} \times \mathbb{V} \times \mathbb{3}}\]
+
+Trong đó \(T_{b}\) là số frame mà body \(b\) xuất hiện và
+\(V\  = \ 25\).
+
+Bước 2 là khử nhiễu và chọn người, do cảm biến Kinect v2 đôi khi phát
+hiện nhầm đối tượng không phải người hoặc mất dấu một phần chuyển động,
+bước khử nhiễu loại bỏ các body không đáng tin cậy theo ba tiêu chí thực
+hiện tuần tự.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\item
+  Lọc theo độ dài xuất hiện. Body \(b\) bị loại nếu số frame xuất hiện
+  của nó không vượt quá ngưỡng \(\tau_{l} = 11\) theo công
+  thức\(\ \left| I_{b} \right| \leq \tau_{l} \Rightarrow \text{loại body }b\).
+  Trong đó có
+  \(I_{b} = t\ là\ \text{body }b\text{ xuất hiện tại frame }t\).
+\item
+  Lọc theo tỉ lệ frame nhiễu theo không gian. Tại mỗi frame \(t\), body
+  \(b\) được coi là frame nhiễu nếu biên độ theo chiều ngang vượt quá
+  \(\tau_{s1} = 0.8\) lần biên độ theo chiều dọc:
+\end{enumerate}
+
+\(\max_{j}x_{j}^{t} - \min_{j}x_{j}^{t} > \tau_{s1} \cdot \left( \max_{j}y_{j}^{t} - \min_{j}y_{j}^{t} \right)\)
+(10)
+
+Trong đó tỉ lệ frame nhiễu của body b được tính là:
+
+\(r_{b} = \frac{\left| \left\{ t \in I_{b}:t\text{ là frame nhiễu} \right\} \right|}{\left| I_{b} \right|}\)
+(11)
+
+Nếu \(r_{b} \geq \tau_{s2} = 0.69754\), body \(b\) bị loại bỏ hoàn toàn.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\setcounter{enumi}{2}
+\item
+  Sắp xếp theo mức độ chuyển động và gán vai trò. Các body còn lại được
+  sắp xếp giảm dần theo điểm chuyển động:
+\end{enumerate}
+
+\(M_{b} = \sum_{d \in x,y,z}^{}{{Var}{ij}!\left( pj,d^{(b)} \right)}\)
+(12)
+
+Hai body có \(M_{b}\) cao nhất được gán lần lượt là Actor 1 và Actor 2.
+Các frame hoàn toàn rỗng (tổng tọa độ bằng 0 trên toàn bộ khớp) bị loại
+bỏ, không điền giá trị thay thế. Chuỗi skeleton cuối cùng có dạng
+\(X \in \mathbb{R}^{\mathbb{T}' \times \mathbb{150}}\), trong đó \(T'\)
+là số frame còn lại sau khi loại bỏ và 150 tương ứng với
+\(2\  \times 25\  \times 3\) (tối đa 2 người, 25 khớp, 3 chiều).
+
+Bước 3 là dịch chuyển các tọa độ về gốc tọa độ
+
+Gọi \(i^{*}\) là chỉ số frame hợp lệ đầu tiên của Actor 1, tức frame đầu
+tiên mà Actor 1 có tọa độ khác không:
+
+\(i^{*} = min!\left\{ t:\sum_{j}^{}\left| p_{j}^{(t,1)} \right| \neq 0 \right\}\)
+(1)
+
+Lấy tọa độ khớp SpineMid (khớp chỉ số 1 theo thứ tự 0-based trong bộ 25
+khớp Kinect v2) tại frame \(i^{*}\) làm gốc:
+
+\[c = p_{1}^{\left( i^{*},1 \right)} \in \mathbb{R}^{\mathbb{3}}\]
+
+Toàn bộ chuỗi được dịch chuyển:
+
+\(\widetilde{p_{j}^{(t,m)}} = p_{j}^{(t,m)} - c,\quad\forall j \in 0,\ldots,24,\,\forall t,\,\forall m \in 1,2\)
+(14)
+
+Thao tác này loại bỏ ảnh hưởng của vị trí tuyệt đối của người trong
+không gian phòng. Đặt về 0 sau dịch chuyển áp dụng cho cả Actor 1, không
+chỉ Actor 2.
+
+Bước 4 là căn chỉnh độ dài và lưu kết quả. Vì các chuỗi có độ dài \(T'\)
+khác nhau, tất cả được đồng nhất về \(T_{\max}\)ng cách đệm không
+(zero-padding) vào cuối:
+
+\(\widehat{X} = \ \begin{bmatrix}
+\widetilde{\mathbf{X}} \\
+0_{(T_{\max} - \ T') \times 150}
+\end{bmatrix} \in \mathbb{R}^{T_{\max}\  \times 150}\) (15)
+
+Trong đó \(T_{\max} = \max_{n}{T'n}\) nên toàn bộ tập dữ liệu. Toàn bộ
+tập được lưu dưới dạng file .npz với tensor kích thước \((N,Tmax,150)\)
+khi feeder load lên, tensor được reshape và hoán vị trục thành
+\(\left( N,3,T_{\max},25,2 \right)\) tương ứng với \((N,C,T,V,M)\).
+
+Bước 5 là cắt và nội suy frame tại mỗi iteration huấn luyện thì số frame
+hợp lệ \(T_{v}\) (frame có ít nhất một khớp khác không) được xác định.
+Một đoạn liên tục có độ dài ngẫu nhiên được cắt ra.
+
+\(T_{c} = \left\lfloor T_{v} \cdot p \right\rfloor,\quad p \sim \mathcal{U}(0.5,;1.0),\quad T_{c} \geq 64\)
+( 16)
+
+Với vị trí bắt đầu
+\(b \sim \mathcal{U}\left( 0,;T_{v} - T_{c} \right)\). Trong giai đoạn
+kiểm tra, \(p\) cố định tại \(0.95\) và \(b\) được chọn để cắt phần
+trung tâm. Đoạn đã cắt sau đó được nội suy song tuyến tính (bilinear
+interpolation) về độ dài cố định \(W\):
+
+\[\widehat{X} = {Interp}\text{bilinear}!\left( X\left\lbrack b:,b + T_{c} \right\rbrack,;W \right)\]
+
+Trong đó \(W\  = \ 64\) là độ dài chuỗi đầu vào của mô hình CTR-GCN.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\item
+  \protect\phantomsection\label{_Toc226062908}{}\textbf{Trích xuất ảnh
+  STROI cho NW-UCLA và NTU RGB+D 60}
+\end{enumerate}
+
+Xây dựng cách trích xuất ST-ROI theo đúng phương pháp của baseline
+{[}7{]}, áp dụng thống nhất cho cả NW-UCLA {[}32{]} và NTU RGB+D
+{[}13{]} 60. Đặt
+\(V^{(i)} = \left\lbrack f_{1}^{(i)},\ldots,f_{T}^{(i)} \right\rbrack\)
+là video thứ \(i\) gồm \(T\) frame RGB, trong đó \(f_{t}^{(i)}\) là
+frame tại thời điểm \(t\).
+
+\begin{figure}
+\centering
+\includegraphics[width=6.5in,height=2.11181in]{images/media/image8.png}
+\caption{\protect\phantomsection\label{_Toc226303407}{}Hình 3‑3: Maping
+từ openpose sang STROI}
+\end{figure}
+
+Từ mỗi frame, skeleton được trích xuất bằng OpenPose {[}41{]} để thu
+được tọa độ 2D của \(M\) khớp cơ thể. Trong số \(M\) khớp \(K\  \leq M\)
+khớp được chọn làm tâm crop, baseline và chúng tôi đều đặt
+\(K\  = \ 5\), tương ứng với đầu, cổ tay trái, cổ tay phải, cổ chân trái
+và cổ chân phải. Hàm cắt ảnh không gian với khớp \(j\) tại thời điểm
+\(t\), vùng spatial ROI được định nghĩa là
+
+\(R_{tj}^{(i)} = g\text{!}\left( f_{t}^{(i)},\, o_{tj}^{(i)} \right),\quad j \in \text{\{}1,2,\ldots,K\text{\}},\ K \leq M\)
+(17)
+
+Trong đó
+
+\begin{itemize}
+\item
+  \(R_{tj}^{(i)}\) là patch ảnh \(P\  \times P\) pixel trích ra từ frame
+  \(\mathbf{f}_{\mathbf{t}}^{\left( \mathbf{i} \right)}\) tại vị trí
+  khớp j
+\item
+  \(\mathbf{o}_{\mathbf{tj}}^{\left( \mathbf{i} \right)} = \left( x_{tj},y_{tj} \right)\)
+  là tọa độ pixel của khớp j do OpenPose phát hiện tại thời điểm t
+\item
+  \(g( \cdot )\) là hàm crop hình vuông có tâm tại
+  \(\mathbf{o}_{\mathbf{tj}}^{\left( \mathbf{i} \right)}\) với cạnh P
+  pixel
+\item
+  K = 5 là số lượng bộ phận được chọn, M là tổng số khớp OpenPose (M =
+  25)
+\end{itemize}
+
+Cụ thể, vùng crop của khớp j là hình vuông \(P\  \times P\) pixel có tâm
+tại tọa độ keypoint
+
+\(\mathcal{R}_{\mathcal{tj}} = \left\lbrack x_{tj} - \frac{P}{2},\ x_{tj} + \frac{P}{2} \right) \times \left\lbrack y_{tj} - \frac{P}{2},\ y_{tj} + \frac{P}{2} \right)\)
+(18)
+
+Nếu \(\mathcal{R}_{\mathcal{tj}}\) vượt ra ngoài biên ảnh gốc kích thước
+\(W\  \times H\), phần thiếu được lấp đầy bằng màu đen. Kết quả là patch
+\(R_{tj}^{(i)} \in \mathbb{R}^{\mathbb{3} \times \mathbb{P} \times \mathbb{P}}\)
+cho mỗi cặp \((t,j)\). Tiếp theo ngoài việc cắt ảnh ra thì cắt thời gian
+rất quan trọng đó là lấy mẫu thời gian đều từ video T frame, với L thời
+điểm đại diện được chọn đều theo công thức
+
+\(\tau_{k} = \left\lfloor \frac{k \cdot T}{L} \right\rfloor,\quad k = 0,1,\ldots,L - 1\)
+(19)
+
+Trong đó có:
+
+\begin{itemize}
+\item
+  \(\tau_{k}\) là chỉ số frame gốc được chọn tại vị trí thứ \$k\$ trong
+  chuỗi đầu ra
+\item
+  \(k\  \in \text{\{}0,\ 1,\ \ldots,\ L - 1\text{\}}\) là chỉ số vị trí
+  trong chuỗi đầu ra sau lấy mẫu
+\item
+  T là tổng số frame của video gốc
+\item
+  L = 5 là số lượng frame được lấy mẫu (baseline {[}7{]} đặt L = 5)
+\item
+  \(\lfloor \cdot \rfloor\) là phép làm tròn xuống
+\end{itemize}
+
+Công thức này chia đều khoảng \(\lbrack 0,T)\) thành L đoạn bằng nhau,
+mỗi đoạn có độ dài \(T\text{/}L\), và lấy frame đầu tiên của mỗi đoạn.
+Khi k = 0 thì \(\tau_{0} = 0\), và khi \(k = L - 1\) thì
+\(\tau_{L - 1} = \lfloor(L - 1)T\text{/}L\ \rfloor\), tức là frame ở vị
+trí \((L - 1)\text{/}L\) chiều dài video, còn các vị trí còn lại phân bố
+đều ở giữa. Chiến lược này đảm bảo mỗi trong L frame đại diện cho một
+giai đoạn \(1\text{/}L\) của hành vi, bất kể độ dài tổng thể của video.
+
+Cuối cùng là lắp ghép ảnh ST-ROI. Tại mỗi thời điểm \(\tau_{k}\), \(K\)
+patch bộ phận cơ thể được ghép dọc (theo chiều cao) tạo thành một dải
+ảnh.
+
+\(S_{k} = \ \begin{bmatrix}
+R_{\tau_{k},1}^{(i)} \\
+R_{\tau_{k},2}^{(i)} \\
+\begin{matrix}
+\cdots \\
+R_{\tau_{k},k}^{(i)}
+\end{matrix}
+\end{bmatrix}\  \in \mathbb{R}^{\mathbb{3} \times K \times \mathbb{P}},\ \ k\  = \ 0,1,\ldots,L\  - \ 1\)
+(20)
+
+Trong đó
+\(R_{\tau_{k},j}^{(i)} \in \mathbb{R}^{\mathbb{3} \times \mathbb{P} \times \mathbb{P}}\)
+là patch bộ phận j tại thời điểm \(\tau_{k}\), dải \(s_{k}\) có kích
+thước \(P\  \times KP\) pixel (rộng × cao). Cuối cùng, L dải ứng với L
+thời điểm được ghép ngang (theo chiều rộng) tạo thành ảnh ST-ROI hoàn
+chỉnh.
+
+\(\mathbf{I}_{STROI}^{(i)} = \left\lbrack S_{0} \right.\ \left| S_{1} \right|\left. \ \ldots \right|\left. \ S_{L - 1} \right\rbrack \in \mathbb{R}^{\mathbb{3} \times K\mathbb{P} \times L\mathbb{P}}\)
+(21)
+
+Trong đó:
+
+\begin{itemize}
+\item
+  \(\mathbf{s}_{\mathbf{k}} \in \mathbb{R}^{\mathbb{3} \times \mathbb{KP} \times \mathbb{P}}\)
+  là dải ảnh tại thời điểm thứ k
+\item
+  \(\left\lbrack \cdot \mid \cdot \right\rbrack\) là phép nối theo chiều
+  rộng (chiều thứ ba của tensor)
+\item
+  \(\mathbf{I}_{STROI}^{(i)} \in \mathbb{R}^{\mathbb{3} \times K\mathbb{P} \times L\mathbb{P}}\ \)là
+  ảnh ST-ROI hoàn chỉnh kích thước \(LP\  \times KP\) pixel
+\end{itemize}
+
+Vì \(K\  = \ L\  = \ 5\) với cả hai bộ dữ liệu, ảnh đầu ra luôn là hình
+vuông \(5P\  \times 5P\) pixel. Ảnh sau đó được resize về
+\(224\  \times 224\) pixel và chuẩn hóa theo mean/std của ImageNet trước
+khi đưa vào ResNet.
+
+Tham số theo bộ dữ liệu theo baseline {[}7{]} sử dụng kích thước crop P
+khác nhau cho hai bộ dữ liệu.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3968}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.2648}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3384}}@{}}
+\caption{\protect\phantomsection\label{_Toc226139461}{}Bảng ‑: Tham số
+pipeline ST-ROI theo bộ dữ liệu {[}7{]}}\tabularnewline
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Tham số
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+NW-UCLA {[}32{]}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+NTU RGB+D 60 {[}13{]}
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Tham số
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+NW-UCLA {[}32{]}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+NTU RGB+D 60 {[}13{]}
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Keypoint detector & OpenPose 25 điểm & OpenPose 25 điểm \\
+Kích thước crop P & 96 px & 48 px \\
+Số bộ phận K & 5 & 5 \\
+Số frame L & 5 & 5 \\
+Kích thước ảnh STROI (5P x 5P) & 480 × 480 px & 240 × 240 px \\
+Kích thước sau resize & 224 × 224 px & 224 × 224 px \\
+\end{longtable}
+
+Đối với NTU RGB+D 60, khi cảnh chứa nhiều người, người gần camera nhất
+được chọn làm đối tượng chính thông qua depth map, theo đúng cách xử lý
+của baseline {[}20{]}.
+
+\section{PHƯƠNG PHÁP ĐỀ XUẤT
+TAM-GCM}\label{phux1b0ux1a1ng-phuxe1p-ux111ux1ec1-xuux1ea5t-tam-gcm}
+
+\emph{Chương này trình bày chi tiết kiến trúc mô hình đề xuất cho bài
+toán nhận dạng hành vi. Mô hình được xây dựng theo hướng đa phương thức,
+kết hợp dữ liệu skeleton và RGB thông qua cơ chế chú ý chéo. Nội dung
+chương bao gồm mô tả từng thành phần trong mô hình như luồng skeleton,
+luồng RGB, cơ chế attention và cơ chế cổng tin cậy, đồng thời phân tích
+vai trò của từng thành phần trong việc nâng cao hiệu quả nhận dạng.}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\item
+  \protect\phantomsection\label{_Toc226062910}{}\textbf{Tổng quan kiến
+  trúc TAM-GCM}
+\end{enumerate}
+
+Bài toán nhận dạng hành vi đa phương thức đặt ra câu hỏi then chốt là
+làm thế nào để hai luồng thông tin tọa độ skeleton có cấu trúc hình học
+rõ ràng và ảnh RGB giàu ngữ cảnh thị giác có thể bổ sung cho nhau một
+cách hiệu quả thay vì chỉ cung cấp cho mô hình các ảnh pixel được mờ
+nhạt theo thông tin của skeleton {[}7{]}. Phương pháp đề xuất trong khóa
+luận, TAM-GCM(Topology-Aware Multi-modal Graph Cross-attention Model),
+trả lời câu hỏi này bằng một nguyên tắc thiết kế bất đối xứng skeleton
+đóng vai trò là người hướng dẫn cho luồng RGB thông qua cơ chế
+cross-modal attention, thay vì hai luồng bình đẳng như trong kiến trúc
+two-stream truyền thống {[}42{]}.
+
+\begin{figure}
+\centering
+\includegraphics[width=6.49402in,height=3.82356in]{images/media/image9.png}
+\caption{\protect\phantomsection\label{_Toc226303408}{}Hình 4‑1: Kiến
+trúc mô hình đề xuất}
+\end{figure}
+
+Kiến trúc TAM-GCM bao gồm hai luồng xử lý chính. Luồng Skeleton trích
+xuất đặc trưng từ tọa độ khớp xương thông qua CTR-GCN {[}23{]} được cải
+tiến với cơ chế giữ đặc trưng đề xuất ở mục 4.2.1 nhằm tránh hiện tượng
+mất đặc trưng và giảm chi phí tính toán trong giai đoạn huấn luyện
+fusion. Luồng RGB xử lý ảnh tổng hợp STROI {[}7{]} thông qua ResNet-50
+{[}12{]} được khởi tạo từ trọng số pretrained ImageNet. Tại điểm tiêm
+giữa Layer2 và Layer3 của ResNet-50 nơi đặc trưng đã đạt độ phân giải
+không gian 28×28 với 512 kênh ngữ nghĩa Cross-Modal Attention Gate tích
+hợp thông tin từ Skeleton Grid vào đặc trưng RGB thông qua hai cơ chế là
+channel attention tái cân bằng trọng số kênh đặc trưng RGB theo thông
+tin skeleton, và confidence gate quyết định mức độ tin cậy của skeleton
+dựa trên chỉ số nhiễu chuyển động.
+
+So sánh trực tiếp với baseline của TAM-GCM cho thấy những cải tiến nhánh
+Skeleton và phương pháp fusion bằng bảng dưới dây.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.2574}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.2228}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.4706}}@{}}
+\caption{\protect\phantomsection\label{_Toc226139462}{}Bảng ‑: So sánh
+kiến trúc TAM-GCM với baseline {[}7{]}}\tabularnewline
+\toprule\noalign{}
+\endfirsthead
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\textbf{Khía cạnh} & \textbf{Baseline} {[}7{]} & \textbf{TAM-GCM} \\
+Skeleton backbone & ST-GCN {[}20{]} & CTR-GCN {[}23{]} + Offset Conv \\
+RGB backbone & ResNet-18 & ResNet-50 \\
+Mức fusion & Pixel-level & Feature-level \\
+Channel attention & Không có & 512 channel weights \\
+Confidence gate & Không có & α ∈ {[}0,1{]} per-sample \\
+\end{longtable}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\setcounter{enumi}{1}
+\item
+  \protect\phantomsection\label{_Toc226062911}{}\textbf{Luồng Skeleton}
+
+  \begin{enumerate}
+  \def\labelenumii{\arabic{enumii}.}
+  \item
+    \protect\phantomsection\label{_Toc226062912}{}\emph{Tích chập đồ thị
+    với hiệu chỉnh offset}
+  \end{enumerate}
+\end{enumerate}
+
+CTR-GCN {[}23{]} sử dụng kết nối tắt theo công thức chuẩn là:
+
+\(H_{o}ut = GCN\left( H_{in} \right) + down\left( H_{in} \right)\) (22)
+
+Trong đó \(GCN\left( H_{in} \right)\) là đặc trưng sau khi đi qua module
+tích chập đồ thị CTRGC, còn \(down\left( H_{in} \right)\) là phép chiếu
+kênh khi số kênh đầu vào khác đầu ra (hoặc hàm đồng nhất khi kênh giữ
+nguyên). Cách kết hợp trực tiếp bằng phép cộng này tồn tại một vấn đề
+tiềm ẩn khi mạng trở nên sâu hơn hiện tượng over-smoothing {[}35{]}.
+
+Over-smoothing xảy ra khi chồng nhiều lớp GCN, các đặc trưng của các
+khớp trong cùng một đồ thị dần hội tụ về cùng một giá trị. Bản chất của
+mỗi lớp tích chập đồ thị là phép tổng hợp tuyến tính từ đặc trưng lân
+cận, hoạt động tương tự một bộ lọc thông thấp. Qua 10 khối GCN liên tiếp
+trong CTR-GCN, đặc trưng của các khớp có xu hướng bị làm mờ, mất đi tính
+sắc nét cần thiết để phân biệt các hành động tinh tế như nhặt đồ bằng
+một tay so với nhặt đồ bằng hai tay. Ngoài ra, để nắm bắt mối quan hệ xa
+(ví dụ sự phối hợp giữa cổ tay và đầu trong một chuỗi hành động dài),
+thông tin phải đi qua nhiều nút trung gian, dẫn đến bị nén lại và hòa
+lẫn với nhiễu.
+
+\begin{figure}
+\centering
+\includegraphics[width=5.01777in,height=1.62702in]{images/media/image10.png}
+\caption{\protect\phantomsection\label{_Toc226303409}{}Hình 4‑2: Kiến
+trúc OGC trong TAM-GCM}
+\end{figure}
+
+TAM-GCM đề xuất cải tiến kết nối tắt bằng OGC, lấy cảm hứng từ công
+trình của Zhang et al. {[}35{]} trong bài toán phân loại ảnh siêu phổ. Ý
+tưởng cốt lõi là thay vì cộng thẳng đặc trưng residual vào đầu ra GCN,
+mô hình tính hiệu giữa hai thành phần này, rồi học một hàm bù trừ từ
+phần hiệu đó. Công thức cải tiến có dạng:
+
+\(H_{out} = ReLU\left( GCN\left( H_{in} \right) + f_{\delta}\left( down\left( H_{in} \right) - GCN\left( H_{in} \right) \right) + down\left( H_{in} \right) \right)\)
+(23)
+
+Trong đó \(f_{\delta}\) là hàm bù trừ được tham số hóa bởi một khối gồm
+Conv2d 1×1, BatchNorm và Tanh. Phần hiệu
+\(down\left( H_{in} \right) - GCN\left( H_{in} \right)\) đại diện cho
+thông tin mà phép tổng hợp đồ thị không truyền tải được đó sẽ là phần
+residual giữa đặc trưng gốc và đặc trưng đã qua lọc. Hàm \(f_{\delta}\)
+học cách chắt lọc từ phần thiếu hụt này những gì thực sự cần thiết cho
+phân loại hành vi.
+
+Về mặt triển khai, \(f_{\delta}\) được khởi tạo với toàn bộ trọng số
+bằng 0, nghĩa là tại thời điểm bắt đầu huấn luyện, \(f_{\delta}\)(·) ≡ 0
+và mô hình hoạt động y hệt CTR-GCN. Điều này đảm bảo OGC là mở rộng
+thuần của baseline không bao giờ làm giảm khả năng biểu diễn, và chỉ
+thêm số lượng tham số cỡ O(C²) mỗi khối, rất nhỏ so với toàn bộ mô hình.
+Lý do chọn Tanh thay vì ReLU là vì Tanh giới hạn offset trong khoảng
+{[}−1, 1{]}, ngăn hàm bù trừ khuếch đại đặc trưng vô hạn tại các tầng
+sâu (256 kênh) nơi feature map có phân phối giá trị rộng hơn đáng kể.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\setcounter{enumi}{1}
+\item
+  \protect\phantomsection\label{_Toc226062913}{}\emph{Skeleton Grid}
+\end{enumerate}
+
+Đặc trưng thô từ CTR-GCN sau khi trích xuất có kích thước
+\(\left( B;256;T';V;M \right)\),trong đó B là kích thước batch (số mẫu
+được xử lý đồng thời), 256 là số kênh đặc trưng biểu diễn các pattern
+động học khác nhau, T′ là số bước thời gian sau khi đã qua các tầng tích
+chập theo thời gian, V là số khớp xương trong skeleton (ví dụ V=25 với
+NTU RGB+D 60), và M là số người trong mỗi mẫu (thường M=1 hoặc 2), tuy
+chứa thông tin đầy đủ về cấu trúc không gian -- thời gian -- động lực
+học của chuyển động nhưng tensor này có kích thước rất lớn và dư thừa để
+trực tiếp tích hợp vào luồng RGB. TAM-GCM do đó đề xuất một pipeline bốn
+bước nhằm nén biểu diễn này thành Skeleton Grid kích thước (B,K,5,5) với
+𝐾=8, tương đương chỉ 200 scalar mỗi mẫu, trong khi vẫn bảo toàn ba chiều
+ngữ nghĩa quan trọng bao gồm kênh động lực, vùng cơ thể và khoảng thời
+gian.
+
+\begin{figure}
+\centering
+\includegraphics[width=5.11667in,height=1.75694in]{images/media/image11.png}
+\caption{\protect\phantomsection\label{_Toc226303410}{}Hình 4‑3: Kiến
+trúc Skeleton Grid}
+\end{figure}
+
+\emph{Bước 1 là trung bình hóa theo người và trải phẳng.} Nếu dữ liệu có
+M \textgreater{} 1 người, lấy trung bình theo chiều người còn nếu M = 1
+là chỉ có 1 người, đơn giản loại bỏ chiều đó. Sau đó reshape chiều thời
+gian và khớp thành một chiều duy nhất theo công thức là:
+
+\(F = mean_{M}\left( feature_{s} \right) \rightarrow reshape \rightarrow F \in R^{B \times 256 \times \left( T' \cdot V \right)}\)
+(24)
+
+Trong đó T\textquotesingle{} là số frame sau hai lần stride-2 trong
+CTR-GCN (T\textquotesingle{} = \(T_{\max}\text{/}4\), ví dụ
+T\textquotesingle{} = 13 khi \(T_{\max} = 52\) trên NW-UCLA).
+
+\emph{Bước 2 là chiếu kênh về K kênh đại diện}. Một Conv1d học được
+chiếu 256 kênh đặc trưng GCN xuống K = 8 kênh đại diện, theo sau bởi
+BatchNorm và ReLU, nén thông tin về các dạng động lực chính của chuyển
+động:
+
+\(P = ReLU\left( BN\left( Conv1d_{256 \rightarrow 8}(F) \right) \right) \rightarrow reshape \rightarrow P \in R^{B \times 8 \times T' \times V}\)
+(25)
+
+Giá trị K = 8 được xác định qua ablation study đủ để mã hóa các dynamics
+skeleton đa dạng trong khi vẫn nhỏ gọn để tránh overfitting trên tập dữ
+liệu nhỏ.
+
+\emph{Bước 3 là nhóm khớp thành 5 vùng cơ thể}. Tensor P được hoán vị và
+reshape để đưa chiều V (joint) vào vị trí chiều đầu vào của Conv1d thứ
+hai, chiếu V khớp thành 5 vùng cơ thể. Mỗi vùng được khởi tạo bằng trung
+bình đều các khớp trong nhóm giải phẫu tương ứng theo công thức là:
+
+\(W_{part}\lbrack i,j\rbrack = \frac{1}{\left| G_{i} \right|}\) (26)
+
+Nếu khớp j thuộc nhóm \(G_{i}\), bằng 0 trong trường hợp ngược lại. Năm
+nhóm bao phủ toàn bộ cơ thể theo phân nhóm giải phẫu học, với cách chia
+khớp cụ thể cho từng bộ dữ liệu được trình bày trong bảng dưới đây.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2499}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2499}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2501}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2501}}@{}}
+\caption{\protect\phantomsection\label{_Toc226139463}{}Bảng ‑: Phân nhóm
+joint thành 5 vùng cơ thể theo bộ dữ liệu NTU RGB+D 60 và
+NWUCLA}\tabularnewline
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Nhóm bộ phận
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Vùng cơ thể
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Tọa độ NWUCLA
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Tọa độ NTU
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Nhóm bộ phận
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Vùng cơ thể
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Tọa độ NWUCLA
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Tọa độ NTU
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+G₀ & Đầu và cột sống & 0, 1, 2, 3 & 0, 1, 2, 3, 20 \\
+G₁ & Tay trái & 4, 5, 6, 7 & 4, 5, 6, 7, 21, 22 \\
+G₂ & Tay phải & 8, 9, 10, 11 & 8, 9, 10, 11, 23, 24 \\
+G₃ & Chân trái & 12, 13, 14, 15 & 12, 13, 14, 15 \\
+G₄ & Chân phải & 16, 17, 18, 19 & 16, 17, 18, 19 \\
+\end{longtable}
+
+Sự khác biệt chính giữa hai bộ dữ liệu nằm ở ba điểm. Thứ nhất, NTU
+RGB+D 60 sử dụng Kinect v2 với 25 khớp, nhiều hơn 5 khớp so với Kinect
+v1 trong NW-UCLA, trong đó các khớp bổ sung chủ yếu là đầu ngón tay và
+khớp cột sống. Thứ hai, nhóm đầu cột sống G₀ của NTU có thêm khớp Spine
+Shoulder (khớp 20), giúp mô hình nắm bắt tốt hơn các hành vi liên quan
+đến tư thế thân trên như cúi đầu hoặc nghiêng người. Thứ ba, nhóm tay G₁
+và G₂ của NTU có thêm khớp HandTip và Thumb, cung cấp thông tin chi tiết
+hơn về thao tác bàn tay, đặc biệt quan trọng cho các hành vi tương tác
+đồ vật như uống nước, gọi điện thoại hay đánh máy tính.
+
+Khởi tạo theo giải phẫu đảm bảo ngay từ đầu huấn luyện, mỗi phần đã
+tương ứng đúng với vùng cơ thể có ý nghĩa thay vì bắt đầu từ nhóm khớp
+ngẫu nhiên. Các trọng số này tiếp tục được cập nhật trong quá trình học
+để tìm phân nhóm tối ưu cho bài toán.
+
+\emph{Bước 4 là lấy mẫu thời gian và định hình tensor cuối}. Adaptive
+Average Pooling giảm chiều thời gian về đúng \(T_{fr}\) = 5, tương ứng
+với 5 frame thời gian của ảnh ST-ROI. Xong các bước này ta sẽ có
+\(SkeletonGrid = G \in R^{B \times 8 \times 5 \times 5}\).
+
+Đây là một ma trận (B, 8, 5, 5) mang thông tin được sắp xếp theo ba
+chiều ngữ nghĩa rõ ràng gồm 8 kênh là các dạng đặc trưng skeleton học
+được, 5 hàng là 5 vùng cơ thể, 5 cột là 5 khoảng thời gian tương ứng 5
+frame đại diện.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\setcounter{enumi}{2}
+\item
+  \protect\phantomsection\label{_Toc226062914}{}\textbf{Luồng xử lý RGB}
+\end{enumerate}
+
+ResNet-50 {[}12{]} trong TAM-GCM đóng vai trò xương sống trích xuất đặc
+trưng thị giác từ ảnh STROI.
+
+\begin{figure}
+\centering
+\includegraphics[width=6.52522in,height=2.18268in]{images/media/image12.png}
+\caption{\protect\phantomsection\label{_Toc226303411}{}Hình 4‑4: Mô tả
+vị trí fusion}
+\end{figure}
+
+Kiến trúc bắt đầu từ Stem (Conv 7×7 stride 2, BatchNorm, ReLU, MaxPool
+rồi sang 64 kênh, spatial 56×56), sau đó đi qua Layer1 (3 bottleneck
+blocks sang 256 kênh, spatial 56×56) và Layer2 (4 bottleneck blocks sang
+512 kênh, spatial 28×28). Tại đây, Cross-Modal Attention Gate tiêm thông
+tin skeleton vào đặc trưng RGB. Đặc trưng sau fusion tiếp tục qua Layer3
+(6 bottleneck blocks sang 1024 kênh, spatial 14×14), Layer4 (3
+bottleneck blocks sang 2048 kênh, spatial 7×7), và cuối cùng AvgPool +
+FC cho phân loại.
+
+Điểm fusion được đặt tại đầu ra Layer2 dựa trên phân tích thực nghiệm
+của Feichtenhofer et al. {[}24{]} fusion tại đặc trưng trung gian tốt
+hơn đáng kể so với fusion ở đầu vào hoặc đầu ra. Tại Layer2, đặc trưng
+512 kênh với spatial 28×28 đã đủ ngữ nghĩa để phân biệt vùng thao tác
+với nền, đồng thời vẫn giữ độ phân giải không gian để bản đồ chú ý
+skeleton hoạt động có ý nghĩa về mặt vị trí. Nếu fusion sớm hơn (mức
+pixel như baseline {[}7{]}), đặc trưng chưa mang ngữ nghĩa cao và
+attention tác động lên nhiễu nhiều hơn tín hiệu. Nếu fusion muộn hơn
+(sau Layer4 với spatial chỉ 7×7), chi tiết vị trí bị mất quá nhiều để
+skeleton có thể hướng dẫn chính xác.
+
+ResNet-50 {[}12{]} được khởi tạo từ trọng số pretrained ImageNet và
+fine-tune toàn bộ trong Giai đoạn 2. Chiến lược này cho phép mô hình
+thích nghi đặc trưng thị giác phù hợp với cấu trúc đặc thù của ảnh
+ST-ROI layout 5×5 ghép body parts khác biệt đáng kể so với ảnh tự nhiên
+thông thường mà ResNet-50 được pretrain trên đó.
+
+Ngoài luồng chính, TAM-GCM thêm một nhánh phụ RGB-only head gồm
+AdaptiveAvgPool → Flatten → Dropout(0.3) → Linear(512, num\_class), lấy
+đầu vào là feature map tại Layer2 (trước fusion) với gradient bị cắt
+(detach). Nhánh phụ này cung cấp đường cơ sở RGB thuần để phục vụ cơ chế
+Confidence Gating sẽ trình bày ở mục 4.5, và chỉ hoạt động trong quá
+trình huấn luyện.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\setcounter{enumi}{3}
+\item
+  \protect\phantomsection\label{_Toc226062915}{}\textbf{Cross-Modal
+  Attention Gate}
+\end{enumerate}
+
+Cross-Modal Attention Gate là module cốt lõi kết nối hai luồng, nhận hai
+đầu vào chính. Input 1 là Skeleton Grid (B, 8, 5, 5) cùng tọa độ khớp
+xương và chỉ số nhiễu skeleton từ luồng skeleton, và 2 feature map RGB
+\(F_{rgb}\) (B, 512, 28, 28) từ Layer2 ResNet-50. Module tạo ra feature
+map đã được điều chỉnh \(F_{fused}\) cùng kích thước (B, 512, 28, 28) để
+đưa vào Layer3.
+
+\begin{figure}
+\centering
+\includegraphics[width=6.5in,height=3.09861in]{images/media/image13.png}
+\caption{\protect\phantomsection\label{_Toc226303412}{}Hình 4‑5: Kiến
+trúc Cross-Attention}
+\end{figure}
+
+Thiết kế của module gồm hai cơ chế hoạt động channel attention xác định
+kênh đặc trưng RGB nào quan trọng cho hành vi đang thực hiện, và
+confidence gate quyết định mức độ tin tưởng vào thông tin skeleton dựa
+trên ngữ cảnh RGB và chỉ số nhiễu chuyển động.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\item
+  \protect\phantomsection\label{_Toc226062916}{}\emph{Cơ chế chú ý kênh
+  hướng dẫn bởi khung xương (Channel attention)}
+\end{enumerate}
+
+Không phải tất cả 512 kênh đặc trưng RGB đều quan trọng như nhau cho
+việc nhận dạng một hành vi cụ thể. Ví dụ, khi người thực hiện hành vi
+nhặt đồ, các kênh phát hiện cạnh vật thể ở vùng tay nên được khuếch đại,
+trong khi các kênh mã hóa texture nền nên bị giảm. Skeleton mang thông
+tin về dạng chuyển động (tay đang duỗi xuống, thân cúi về phía trước),
+do đó có thể hướng dẫn việc tái cân bằng trọng số giữa các kênh.
+
+\begin{figure}
+\centering
+\includegraphics[width=3.68704in,height=3.55164in]{images/media/image14.png}
+\caption{\protect\phantomsection\label{_Toc226303413}{}Hình 4‑6: Khối
+Channel Attention}
+\end{figure}
+
+Cơ chế này hoạt động tương tự SE-Net {[}40{]} đã trình bày ở mục 2.5.1,
+nhưng thay vì trích xuất query từ chính feature map RGB
+(self-attention), TAM-GCM sử dụng Skeleton Grid làm nguồn query
+(cross-modal attention). Skeleton Grid (B, 8, 5, 5) được phẳng hóa thành
+vector \(z \in R^{B \times 200}\), sau đó đi qua mạng MLP hai tầng với
+cổ chai là:
+
+\(z = Flatten(SkeletonGrid)\) \(\in R^{B \times 200}\) (27)
+
+\(w_{ch} = \sigma\left( W^{2} \cdot ReLU\left( W^{1} \cdot z \right) \right)\)
+\(\in R^{B \times 512}\) (28)
+
+\(F_{ch} = F_{rgb} \odot w_{ch}\)
+\(\in R^{B \times 512 \times 28 \times 28}\) (29)
+
+Trong đó \(W^{1} \in R^{128 \times 200}\) là ma trận giảm chiều với tỉ
+lệ nén
+\(reduction = 4\left( 512\text{/}4 = 128 \right)\),\(W^{2} \in R^{512 \times 128}\)là
+ma trận tăng chiều, σ là hàm Sigmoid tạo trọng số trong khoảng {[}0,
+1{]}, và ⊙ là phép nhân theo chiều kênh. Sigmoid đảm bảo mỗi kênh được
+tái cân bằng chứ không tạo giá trị mới kênh ít liên quan bị giảm về gần
+0, kênh quan trọng được giữ gần 1.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\setcounter{enumi}{1}
+\item
+  \protect\phantomsection\label{_Toc226062917}{}Cổng tin cậy (Confidence
+  gate)
+\end{enumerate}
+
+Channel attention sử dụng Skeleton Grid làm nguồn truy vấn để tái cân
+bằng kênh RGB. Tuy nhiên, cơ chế này hoạt động dựa trên giả định rằng
+thông tin skeleton đầu vào là đáng tin cậy. Trong thực tế, skeleton có
+thể bị suy giảm chất lượng nghiêm trọng do nhiều nguyên nhân là bị che
+khuất khi một người đứng trước người khác, sai số của bộ phát hiện khớp
+xương khi ánh sáng yếu, hoặc nhiễu sensor từ thiết bị. Khi skeleton bị
+nhiễu, Skeleton Grid mang thông tin sai lệch và channel attention sẽ
+khuếch đại sai các kênh không liên quan, dẫn đến hiệu suất thấp hơn so
+với chỉ dùng RGB thuần. Do đó, TAM-GCM cần một cơ chế tự động đánh giá
+mức độ tin cậy của skeleton cho từng mẫu, và điều chỉnh mức đóng góp của
+skeleton vào feature map RGB tương ứng.
+
+Để confidence gate có thể nhận biết skeleton bị nhiễu, TAM-GCM tính toán
+chỉ số giật chuẩn hóa (normalized jitter)
+\(j \in \mathbb{R}^{\mathbb{B} \times \mathbb{5}}\) trực tiếp từ tọa độ
+skeleton thô, không yêu cầu nhãn hay thông tin bên ngoài. Quá trình tính
+toán gồm ba bước:
+
+Bước 1 là tính vận tốc và gia tốc từ chuỗi tọa độ:
+
+\(v_{t} = ct - ct - 1,\quad a_{t} = vt - vt - 1\) (30)
+
+Trong đó
+\(c_{t} \in \mathbb{R}^{\mathbb{B} \times \mathbb{2} \times \mathbb{V}}\)
+là tọa độ (x, y) đã chuẩn hóa về {[}-1, 1{]} tại frame t.
+
+Bước 2 là tính chỉ số giật chuẩn hóa cho từng khớp:
+
+\(\text{norm\_jitter}_{v} = \frac{\overline{|a|_{v}^{2}}}{{\overline{|v|_{v}}}^{2} + \epsilon}\)
+(31)
+
+Trong đó tử số là trung bình gia tốc bình phương (đo mức giật), mẫu số
+là trung bình tốc độ bình phương (chuẩn hóa theo mức chuyển động). Phép
+chia này đảm bảo tính bất biến theo tỉ lệ là một người đi nhanh có vận
+tốc cao nhưng gia tốc mượt sẽ cho jitter thấp, trong khi một khớp bị
+nhiễu nhảy lung tung dù chậm vẫn cho jitter cao.
+
+Bước 3 là nhóm theo 5 vùng cơ thể, tương ứng với cách phân nhóm trong
+Skeleton Grid:
+
+\(j_{i} = \frac{1}{\left| G_{i} \right|}\sum_{v \in G_{i}}^{}\text{norm\_jitter}_{v},\quad i = 0,\ldots,4\)
+(32)
+
+Kết quả là vector \(j \in \mathbb{R}^{\mathbb{B} \times \mathbb{5}}\),
+mỗi phần tử phản ánh mức độ nhiễu của một vùng cơ thể. Khi skeleton bình
+thường, các giá trị jitter thấp (chuyển động mượt). Khi skeleton bị
+nhiễu, khớp nhảy không liên tục giữa các frame dẫn đến gia tốc đột biến
+và jitter tăng cao.
+
+\begin{figure}
+\centering
+\includegraphics[width=6.5in,height=3.23958in]{images/media/image15.png}
+\caption{\protect\phantomsection\label{_Toc226303414}{}Hình 4‑7: Kiến
+trúc confidence gate}
+\end{figure}
+
+Confidence gate nhận ba nguồn thông tin đầu vào và sinh ra hệ số tin cậy
+\(\alpha \in \lbrack 0,1\rbrack\) cho từng mẫu trong batch:
+
+\(xgate = \lbrack z;grgb;j\rbrack \in \mathbb{R}^{\mathbb{B} \times \mathbb{717}}\)
+(33)
+
+Trong đó:
+
+\begin{itemize}
+\item
+  \(\mathbf{z} = \text{Flatten}\left( \text{Skeleton Grid} \right) \in \mathbb{R}^{\mathbb{B} \times \mathbb{200}}\)
+  là đặc trưng từ Skeleton Grib mà được làm phẳng thành.
+\item
+  \(\mathbf{g}rgb = \text{AdaptiveAvgPool}(Frgb) \in \mathbb{R}^{\mathbb{B} \times \mathbb{512}}\)
+  là ngữ cảnh toàn cục của ảnh RGB
+\item
+  \(\mathbf{j} \in \mathbb{R}^{\mathbb{B} \times \mathbb{5}}\) là từ chỉ
+  số giật chuẩn hóa, skeleton có đáng tin không
+\end{itemize}
+
+Ba nguồn này được nối ghép và đưa qua mạng MLP:
+
+\(\alpha = \sigma\left( W^{2} \cdot \text{ReLU}\left( W^{1} \cdot x_{gate} + b^{1} \right) + b^{2} \right)\)
+(34)
+
+Trong đó \(W^{1} \in \mathbb{R}^{\mathbb{64} \times \mathbb{717}}\),
+\(W^{2} \in \mathbb{R}^{\mathbb{1} \times \mathbb{64}}\), và \(\sigma\)
+là hàm Sigmoid. Dropout 0.1 được áp dụng sau ReLU để tránh gate
+overfitting trên tập huấn luyện.
+
+Chiến lược khởi tạo được thiết kế bias của lớp cuối được đặt bằng 0.5
+(tức \(\sigma(0.5) \approx 0.62\)), nhằm đảm bảo gate ngay từ đầu huấn
+luyện đã có xu hướng mở ở mức trung bình cao (khoảng 62\%), tức là hơi
+thiên về tin tưởng thông tin skeleton nhưng chưa bão hòa, từ đó vừa cho
+phép mô hình khai thác tín hiệu skeleton ngay từ giai đoạn đầu, vừa vẫn
+giữ được gradient đủ lớn để tiếp tục học điều chỉnh mức độ tin cậy một
+cách linh hoạt; nếu bias = 0 thì \(\sigma(0) = 0.5\) khiến gate hoàn
+toàn trung tính, còn nếu quá lớn (ví dụ \textgreater1) thì sigmoid dễ
+bão hòa gần 1 làm giảm khả năng học. Trọng số lớp cuối được khởi tạo
+Xavier với gain = 0.1 (phạm vi nhỏ), tránh gate dao động mạnh trong giai
+đoạn đầu huấn luyện.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\item
+  \protect\phantomsection\label{_Toc226062918}{}Hàm mất mát nhất quán
+  (Consistency loss)
+\end{enumerate}
+
+Loss phân loại chính chỉ tối ưu dự đoán đúng class mà không cung cấp tín
+hiệu trực tiếp cho confidence gate biết skeleton đang giúp ích hay gây
+nhiễu. Nếu chỉ dựa vào gradient gián tiếp, gate có xu hướng hội tụ về
+giá trị \(\alpha\) gần hằng số cho mọi mẫu, mất khả năng điều chỉnh
+per-sample. TAM-GCM giải quyết bằng nhánh phụ RGB-only, lấy feature map
+tại Layer2 trước fusion với gradient bị cắt.
+
+\[\widehat{y}rgb = \text{Linear}512 \rightarrow C\left( \text{Dropout}0.3\left( \text{Flatten}\left( \text{AdaptiveAvgPool}(Frgb) \right) \right) \right)\]
+
+Nhánh này tạo dự đoán \(\widehat{y}rgb\) chỉ dựa trên RGB thuần, đóng
+vai trò đường cơ sở. Tại mỗi batch, hệ thống so sánh dự đoán fusion
+\(\widehat{y}fused\) và dự đoán RGB-only \(\widehat{y_{rgb}}\) với nhãn
+thật y.
+
+\[f_{c}\mathbb{= 1}\left\lbrack \widehat{y}fused = y \right\rbrack,\quad r_{c}\mathbb{= 1}\left\lbrack \widehat{y}rgb = y \right\rbrack\]
+
+Trong đó \(f_{c}\) và \(r_{c}\) lần lượt biểu thị việc dự đoán của
+fusion và RGB-only là đúng (=1) hay sai (=0). Dựa trên hai tín hiệu này,
+mô hình xác định vai trò của skeleton đối với kết quả cuối cùng và gán
+giá trị mục tiêu.
+
+Bước 1 là lấy trọng số \(\alpha^{*}\) theo quy tắc sau khi fusion đúng
+nhưng RGB sai thì \(\alpha^{*} = 1\) \emph{,} ngược lại nếu RGB đúng mà
+fusion sai thì \(\alpha^{*} = 0\)\emph{,} đối với trường hợp cả 2 đúng
+thì \(\alpha^{*} = 0.9\) do đây là mô hình RGB được skeleton hướng dẫn
+nên kết quả phải nghiên về fusion, và cuối cùng là cả 2 sai thì vì không
+được tin vào nhánh nào cả thì \(\alpha^{*}\)\emph{=}0.5 . Ta có thể coi
+bảng sau để hiểu rõ hơn.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.1511}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.1213}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.6216}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.1060}}@{}}
+\caption{\protect\phantomsection\label{_Toc226139464}{}Bảng ‑: Quy tắc
+gán nhãn cho Confidence Gate}\tabularnewline
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\[RGB_{fused}\]
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\[RGB\]
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Ý nghĩa
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\[\alpha^{*}\]
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\[RGB_{fused}\]
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\[RGB\]
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Ý nghĩa
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\[\alpha^{*}\]
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Đúng & Sai & Skeleton giúp RGB dự đoán đúng & 1.0 \\
+Đúng & Đúng & Cả hai đúng & 0.9 \\
+Sai & Đúng & Skeleton gây nhiễu khiến fusion sai & 0.0 \\
+Sai & Sai & Cả hai sai & 0.5 \\
+\end{longtable}
+
+Sau đó consistency loss sử dụng Binary Cross-Entropy là công thức này đo
+khoảng cách giữa \(\alpha\)(đây là \(\alpha\) mà mô hình học trong lúc
+trích xuất đặc trưng skeleton) và\(\ \alpha^{*}\). Khi hai giá trị lệch
+nhau nhiều, loss cao và gradient lớn, đẩy W1, W2 cập nhật mạnh để lần
+sau gate dự đoán gần target hơn:
+
+\(\mathcal{L}cons = \frac{1}{N}\sum_{}^{}{i = 1^{N}w_{i}\left\lbrack - \alpha_{i}\log\left( \alpha_{i} \right) - \left( 1 - \alpha_{i} \right)\log\left( 1 - \alpha_{i} \right) \right\rbrack}\)
+(35)
+
+Trong đó:
+
+\begin{itemize}
+\item
+  \(N\) là số mẫu trong batch
+\item
+  \(\alpha_{i}\) là hệ số tin cậy do confidence gate dự đoán cho mẫu thứ
+  \(i\)
+\item
+  \(\alpha_{i}^{*}\) là giá trị target được gán dựa trên bảng so sánh
+  fusion/RGB-only
+\item
+  \(w_{i}\) là trọng số của mẫu thứ i (bằng 1.0 cho ba trường hợp đầu,
+  bằng 0.3 khi cả hai đều sai)
+\end{itemize}
+
+Tiếp theo là sau khi có Loss của mô hình kết hợp hai thành phần:
+
+\(\mathcal{L = L}CE + \lambda \cdot \mathcal{L}cons\) (36)
+
+Trong đó \(\mathcal{L}CE\) là cross-entropy loss dạy mô hình phân loại
+đúng hành vi, còn \(\mathcal{L}cons\) dạy confidence gate biết khi nào
+nên tin skeleton. Hệ số \(\lambda = \ 0.1\) giữ cho consistency loss ở
+vai trò hướng dẫn phụ, đủ lớn để gate học được, đủ nhỏ để không lấn át
+nhiệm vụ phân loại chính.
+
+Nhánh RGB-only head chỉ cần thiết để tạo \(\widehat{y}rgb\) phục vụ tính
+\(\mathcal{L}cons\), do đó chỉ hoạt động trong huấn luyện và được loại
+bỏ khi inference.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\item
+  \protect\phantomsection\label{_Toc226062919}{}Kết hợp đặc trưng
+  (Fusion)
+\end{enumerate}
+
+Hệ số \(\alpha\) kiểm soát mức đóng góp của skeleton vào feature map
+RGB:
+
+\(F_{fused} = F_{rgb} + \alpha \cdot F_{ch}\) (37)
+
+Trong đó:
+
+\begin{itemize}
+\item
+  \(F_{fused}\)là đầu ra của Cross-Modal attention.
+\item
+  \(F_{rgb}\) là đặc trưng output từ layer 2 của Resnet.
+\item
+  \(F_{ch}\) là đặc trưng sau khi đi qua channel attention.
+\item
+  \(\alpha\) là trọng số từ module confidence gate.
+\end{itemize}
+
+Công thức này có dạng residual là \(F_{rgb}\) luôn được bảo toàn nguyên
+vẹn, skeleton chỉ có thể cộng thêm (không bao giờ xóa) thông tin. Khi
+\(\alpha \approx 0\) (skeleton không đáng tin),
+\(F_{fused} \approx F_{rgb}\) và mô hình hoạt động như ResNet-50 thuần.
+Khi \(\alpha \approx 1\) (là skeleton có giá trị), channel attention
+được áp dụng tối đa, khuếch đại các kênh liên quan đến hành vi đang thực
+hiện.
+
+\section{THỰC NGHIỆM VÀ ĐÁNH
+GIÁ}\label{thux1ef1c-nghiux1ec7m-vuxe0-ux111uxe1nh-giuxe1}
+
+\emph{Chương này trình bày các thiết lập thực nghiệm, bao gồm môi trường
+huấn luyện, tham số mô hình và các tiêu chí đánh giá. Kết quả thực
+nghiệm được báo cáo trên các bộ dữ liệu chuẩn, đồng thời so sánh với các
+phương pháp hiện có nhằm đánh giá hiệu quả của mô hình đề xuất. Ngoài
+ra, chương này cũng thực hiện các thí nghiệm phân tích để làm rõ đóng
+góp của từng thành phần trong mô hình.}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\item
+  \protect\phantomsection\label{_Toc226062921}{}\textbf{Môi trường thực
+  nghiệm}
+\end{enumerate}
+
+Thực nghiệm hoàn thành được toàn bộ mô hình đề xuất trên bộ dữ liệu
+NWUCLA bằng kaggle với thông số như sau
+
+\begin{itemize}
+\item
+  GPU 2x NVIDIA Tesla T4 12GB
+\item
+  CPU Intel(R) Xeon(R) CPU @ 2.30GHz
+\item
+  RAM 30 GB
+\item
+  Dataset NWUCLA
+\end{itemize}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3334}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3334}}@{}}
+\caption{\protect\phantomsection\label{_Toc226139465}{}Bảng 5‑1: Thông
+số để train trên bộ dữ liệu NWUCLA}\tabularnewline
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Thông số \textbackslash{} Loại mô hình
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+GCN
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+ResNet + CTROGC-GCN
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Thông số \textbackslash{} Loại mô hình
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+GCN
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+ResNet + CTROGC-GCN
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Epochs & 65 & 80 \\
+Optimizer & SGD (default) & SGD (default) \\
+Learning rate & 0.1 & 0.005 \\
+Weight decay & 0.0001 & 0.0001 \\
+Batch size & 16 (train), 64 (test) & 32 (train), 32 (test) \\
+Các thông số khác & Momentum: 0.9
+
+Nesterov: Có
+
+Scheduler: Step decay~{[}50{]}, rate 0.1
+
+Warm-up: 5 epoch & Momentum: 0.9
+
+Label smoothing: 0.1
+
+Scheduler: Cosine annealing
+
+Warm-up: 5 epoch
+
+Consistency weight: 0.1 \\
+\end{longtable}
+
+Thực nghiệm hoàn thành được toàn bộ mô hình đề xuất trên bộ dữ liệu NTU
+RGB+D 60 bằng Colab với thông số như sau
+
+\begin{itemize}
+\item
+  GPU NVIDIA G4 96GB
+\item
+  RAM 170 GB
+\item
+  Dataset NTU RGB+D 60
+\end{itemize}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.2878}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3789}}@{}}
+\caption{\protect\phantomsection\label{_Toc226139466}{}Bảng 5‑2: Thông
+số để train trên bộ dữ liệu NTU RGB+D 60}\tabularnewline
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Thông số \textbackslash{} Loại mô hình
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+GCN
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+ResNet + CTROGC-GCN
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Thông số \textbackslash{} Loại mô hình
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+GCN
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+ResNet + CTROGC-GCN
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Mô hình & Chuỗi khung xương & Chuỗi hình ảnh+khung xương \\
+Epochs & 65 & 80 \\
+Optimizer & SGD & SGD \\
+Learning rate & 0.8 & 0.16 \\
+Weight decay & 0.0016 & 0.0008 \\
+Batch size & 512 (train), 1024(test) & 512 (train), 1024 (test) \\
+Các thông số khác & Momentum: 0.9
+
+Nesterov: Có
+
+Scheduler: Step decay~{[}35, 55{]}, rate 0.8
+
+Warm-up: 5 epoch & Momentum: 0.9
+
+Label smoothing: 0.1
+
+Scheduler: Step decay~{[}30, 60{]}, rate 0.8
+
+Warm-up: 10 epoch
+
+Consistency weight: 0.1 \\
+\end{longtable}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\item
+  \protect\phantomsection\label{_Toc226062922}{}\textbf{Kết quả thực
+  nghiệm trên NW-UCLA}
+\end{enumerate}
+
+Thực nghiệm CTROGC-GCN đạt 94.18\% cao hơn mô hình gốc 1.08\% mỗi nhánh
+Joint. Kết quả chi tiết ở dưới bảng sau:
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2420}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.0910}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.0909}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1819}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.3941}}@{}}
+\caption{\protect\phantomsection\label{_Toc226139467}{}Bảng 5‑3: Kết quả
+thực nghiệm CTROGC-GC trên NWUCLA}\tabularnewline
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Name}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Joint}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Bone}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Joint + Bone}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Joint + Bone + Joint Motion + Bone Motion}
+\end{minipage} \\
+\begin{minipage}[b]{\linewidth}\raggedright
+CTR-GCN {[}23{]}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+93.1
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+92.75
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+-
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+96.5
+\end{minipage} \\
+\begin{minipage}[b]{\linewidth}\raggedright
+2S-AGCN {[}43{]}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+92
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+92.2
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+92.2
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+95
+\end{minipage} \\
+\begin{minipage}[b]{\linewidth}\raggedright
+ST-GCN {[}20{]}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+93.1
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+-
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+-
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+-
+\end{minipage} \\
+\begin{minipage}[b]{\linewidth}\raggedright
+\textbf{CTR-GC + OGC}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{94.18}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{93.75}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{95.9}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{96.767}
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Name}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Joint}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Bone}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Joint + Bone}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Joint + Bone + Joint Motion + Bone Motion}
+\end{minipage} \\
+\begin{minipage}[b]{\linewidth}\raggedright
+CTR-GCN {[}23{]}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+93.1
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+92.75
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+-
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+96.5
+\end{minipage} \\
+\begin{minipage}[b]{\linewidth}\raggedright
+2S-AGCN {[}43{]}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+92
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+92.2
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+92.2
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+95
+\end{minipage} \\
+\begin{minipage}[b]{\linewidth}\raggedright
+ST-GCN {[}20{]}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+93.1
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+-
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+-
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+-
+\end{minipage} \\
+\begin{minipage}[b]{\linewidth}\raggedright
+\textbf{CTR-GC + OGC}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{94.18}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{93.75}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{95.9}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{96.767}
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\end{longtable}
+
+Lưu ý các kết quả ở CTR-GCN là được thực nghiệm bằng mô hình gốc với
+chung dataset, chung feeder. Kết quả trên cho thấy thực sự OGC làm khả
+năng prediction của mô hình ở nhánh Joint cao hơn các nhánh còn lại, còn
+về cụ thể hơn phải nhìn vào confusion matric của mô hình đề xuất.
+
+\begin{figure}
+\centering
+\includegraphics[width=4.84056in,height=4.07in]{images/media/image16.png}
+\caption{\protect\phantomsection\label{_Toc226303415}{}Hình ‑: Ma trận
+nhầm lẫn của CTROGC-GC}
+\end{figure}
+
+\begin{figure}
+\centering
+\includegraphics[width=4.69351in,height=4.06119in]{images/media/image17.png}
+\caption{\protect\phantomsection\label{_Toc226303416}{}Hình ‑: Ma trận
+nhầm lẫn của CTR-GC}
+\end{figure}
+
+Kết quả so sánh trên cho thấy cho thấy là OGC thực sự có cải thiện sự
+chênh lệch của các chi tiết nhỏ sau khi đi qua 1 block so với mô hình
+gốc. OGC ma trận nhầm lẫn ở mô hình gốc thì giữa hành động 3 và 2 có bị
+nhầm lẫn 12\% nhưng khi thêm OGC thì nó giảm còn 10\% đây là nhầm lẫn
+giữa 2 hành động gồm bỏ rác và đi vòng vòng. Lý do dẫn đến việc nhầm lẫn
+là hành động bỏ rác trong dataset này là bao gồm cả đi bộ và bỏ rác. OGC
+có giữ được các đặc trưng gốc là chỉ có cuối người bỏ rác, do giữ được
+nên nó cải thiện được 2\% so với CTR-GC.
+
+Đặc biệt là hành động Doning là mặc đồ, trước tiên cần phải hiểu đây là
+hành động cần rất nhiều chi tiết, và cử chỉ. OGC giữ gần như hết các đặc
+trưng gốc dựa theo \% c từ block đầu tiên xuống block cuối cùng để cho
+model học. Kết quả là tăng từ 84\% lên 95\% đối với hành động này.
+
+Tiếp theo là kết quả toàn bộ mô hình:
+
+\begin{longtable}[]{@{}
+  >{\centering\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3026}}
+  >{\centering\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3487}}
+  >{\centering\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3486}}@{}}
+\caption{\protect\phantomsection\label{_Toc226139468}{}Bảng 5‑4: So sánh
+mô hình đề xuất với các mô hình lân cận}\tabularnewline
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\centering
+\textbf{Phương pháp}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+\textbf{Phương thức}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+\textbf{NW-UCLA}
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\centering
+\textbf{Phương pháp}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+\textbf{Phương thức}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+\textbf{NW-UCLA}
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+2s-AGCN {[}44{]} & Skeleton (J+B) & 95.0\% \\
+PoseConv3D {[}25{]} & Skeleton + RGB & 86.9\% \\
+CTR-GCN {[}23{]} & Skeleton (J+B+V) & 96.5\% \\
+SeparableSTA {[}45{]} & Skeleton + RGB & 92.40\% \\
+P-I3D {[}46{]} & Skeleton + RGB & 93.10\% \\
+VPN {[}26{]} & Skeleton + RGB & 93.50\% \\
+BASELINE {[}7{]} & Skeleton + RGB & 89.8\% \\
+\textbf{TAM-GCM (đề xuất)} & \textbf{Skeleton + RGB} &
+\textbf{95.69\%} \\
+\end{longtable}
+
+Kết quả thực nghiệm tại Bảng 5-4 cho thấy mô hình TAM-GCM đạt độ chính
+xác 95.69\% trên bộ dữ liệu NW-UCLA, vượt trội hơn hẳn so với mức 89.8\%
+của mô hình cơ sở (baseline {[}7{]}). Khi so sánh với các phương pháp
+kết hợp đa phương thức (Skeleton + RGB) khác, TAM-GCM cho thấy hiệu năng
+vượt qua các mô hình như PoseConv3D (86.9\%), SeparableSTA (92.40\%),
+P-I3D (93.10\%) và VPN (93.50\%).
+
+So với các phương pháp chỉ sử dụng dữ liệu khung xương (Skeleton-based),
+mô hình đề xuất cũng đạt kết quả nhỉnh hơn so với 2s-AGCN (95.0\%). Mặc
+dù độ chính xác của TAM-GCM (95.69\%) có phần thấp hơn một chút so với
+mức 96.5\% của CTR-GCN {[}23{]}, nhưng cần lưu ý rằng kết quả 96.5\% của
+CTR-GCN đạt được là nhờ cơ chế kết hợp (ensemble) đến 4 luồng dữ liệu
+khung xương (Joint, Bone, Joint Motion, Bone Motion). Trong khi đó,
+TAM-GCM chỉ cần sử dụng hai phương thức (một luồng Joint kết hợp với
+luồng RGB) thông qua kỹ thuật late fusion với hệ số \(\alpha = \ 1.0\)
+được tối ưu (theo phương pháp của baseline), tức là
+\(\text{score}final = \text{softmax}\left( \widehat{y}fused \right) + \alpha \cdot \text{softmax}\left( \widehat{y_{gcn}} \right)\).
+Điều này chứng minh rằng cơ chế chú ý chéo giữa hai luồng đã khai thác
+rất hiệu quả thông tin bổ trợ từ hình ảnh RGB để bù đắp cho việc sử dụng
+ít luồng dữ liệu khung xương hơn.
+
+\begin{figure}
+\centering
+\includegraphics[width=6.5in,height=2.75in]{images/media/image18.png}
+\caption{\protect\phantomsection\label{_Toc226303417}{}Hình 5‑3: Biểu đồ
+của \% của TAM-GCM trên NWUCLA}
+\end{figure}
+
+Phân tích per-class trong hình 5-4 cho thấy hai đặc điểm. Thứ nhất,
+TAM-GCM vượt trội ở các hành vi tương tác đồ vật ví dụ Pick up one hand
+đạt 93.8\% so với 85.4\% của CTR-GCN (+8.4\%), nhờ channel attention
+khuếch đại các kênh RGB phát hiện cạnh vật thể mà skeleton thuần không
+thể nhìn thấy. Thứ hai, ensemble cải thiện đáng kể các hành vi mà mỗi
+luồng riêng lẻ gặp khó khăn là Walk around từ 85.7\% và 65.3\% lên
+91.8\% khi kết hợp, cho thấy hai luồng bổ sung lỗi cho nhau hiệu quả.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\setcounter{enumi}{1}
+\item
+  \protect\phantomsection\label{_Toc226062923}{}\textbf{Kết quả thực
+  nghiệm trên NTU RGB+D}
+\end{enumerate}
+
+Kết quả CTROGC-GCN trên NTU RGB+D 60, CTROGC-GCN đạt 95\% X-View và
+89.79\% X-SUB ở nhánh Joint, cao hơn mô hình CTR-GCN gốc lần lượt
+{[}0.37\%{]} và {[}+0.5\%{]}. Kết quả chi tiết ở bảng sau trên
+Cross-View:
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2420}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1580}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.0998}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1819}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.3183}}@{}}
+\caption{\protect\phantomsection\label{_Toc226139469}{}Bảng 5‑5: Thực
+nghiệm CTROGC-GC trên Crossview NTU RGB+D 60}\tabularnewline
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Name}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Joint}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Bone}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Joint + Bone}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Joint + Bone + Joint Motion + Bone Motion}
+\end{minipage} \\
+\begin{minipage}[b]{\linewidth}\raggedright
+CTR-GCN {[}23{]}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+94.63
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{94.4}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{95.9}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{96.8}
+\end{minipage} \\
+\begin{minipage}[b]{\linewidth}\raggedright
+2S-AGCN {[}43{]}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+88.5
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+89.2
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+91.5
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+95.1
+\end{minipage} \\
+\begin{minipage}[b]{\linewidth}\raggedright
+ST-GCN {[}20{]}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+81.5
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+-
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+-
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+-
+\end{minipage} \\
+\begin{minipage}[b]{\linewidth}\raggedright
+CTR-GC + OGC
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{95.0}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+-
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+-
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+-
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Name}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Joint}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Bone}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Joint + Bone}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Joint + Bone + Joint Motion + Bone Motion}
+\end{minipage} \\
+\begin{minipage}[b]{\linewidth}\raggedright
+CTR-GCN {[}23{]}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+94.63
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{94.4}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{95.9}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{96.8}
+\end{minipage} \\
+\begin{minipage}[b]{\linewidth}\raggedright
+2S-AGCN {[}43{]}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+88.5
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+89.2
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+91.5
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+95.1
+\end{minipage} \\
+\begin{minipage}[b]{\linewidth}\raggedright
+ST-GCN {[}20{]}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+81.5
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+-
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+-
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+-
+\end{minipage} \\
+\begin{minipage}[b]{\linewidth}\raggedright
+CTR-GC + OGC
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{95.0}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+-
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+-
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+-
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\end{longtable}
+
+\begin{figure}
+\centering
+\includegraphics[width=6.27569in,height=2.32083in]{images/media/image19.png}
+\caption{}
+\end{figure}
+
+\protect\phantomsection\label{_Toc226303418}{}Hình 5‑4: Phần trăm các
+class ở bộ dữ liệu NTU RGB+D 60 trên CTR-GC joint
+
+\begin{figure}
+\centering
+\includegraphics[width=6.27569in,height=2.32083in]{images/media/image20.png}
+\caption{\protect\phantomsection\label{_Toc226303419}{}Hình 5‑5: Phần
+trăm các class ở bộ dữ liệu NTU RGB+D 60 của mô hình CTROGC-GC joint}
+\end{figure}
+
+Tương tự như trên NW-UCLA, thì đối với NTU RGB+D 60 thì block OGC cũng
+giữ được các đặc trưng gốc qua từng block và cải thiện khả năng phân
+biệt các hành động chi tiết. Đặc biệt trên tập dữ liệu CrossView của NTU
+RGB+D 60, CTROGC-GC đạt kết quả rất cao với 15 lớp đạt ≥99.6\% accuracy,
+cho thấy OGC giúp skeleton features tổng quát hóa tốt hơn khi thay đổi
+người thực hiện. Cụ thể hơn về các class đã giúp tăng độ chính xác là:
+
+\begin{itemize}
+\item
+  A32. Taking a selfie tăng mạnh nhất (+15)
+\item
+  A30. Typing on a keyboard tăng (+14)
+\item
+  A1. Drink water tăng (+10)
+\item
+  A29. Playing with phone/tablet tăng (+10)
+\item
+  A16. Wear a shoe và A18 Wear on glasses cùng tăng (+8).
+\end{itemize}
+
+Tóm lại module OGC có cải thiện mô hình CTR-GCN nhưng chỉ cải thiện các
+hành động cần nhiều đặc trưng nhỏ, ví dụ nhiều cử chỉ, nhiều hoạt động
+của các ngón tay nhỏ. Và nó sẽ không có tác động mạnh lên các hành động
+rõ ràng, đơn giản.
+
+Kết quả khi kết hợp nhánh RGB và module Crossattenion và Ensemble trên
+bộ dữ liệu NTU RGB+D 60 so sánh với các phương pháp khác ở dưới bảng
+sau:
+
+\begin{longtable}[]{@{}
+  >{\centering\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1966}}
+  >{\centering\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.2729}}
+  >{\centering\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1213}}
+  >{\centering\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1213}}
+  >{\centering\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1515}}
+  >{\centering\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1365}}@{}}
+\caption{\protect\phantomsection\label{_Toc226139470}{}Bảng ‑: So sánh
+với các phương pháp khác trên NTU RGB+D 60}\tabularnewline
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\centering
+\textbf{Phương pháp}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+\textbf{Phương thức}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+\textbf{X-Sub}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+\textbf{X-View}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+\textbf{Params}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+\textbf{FLOPs}
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\centering
+\textbf{Phương pháp}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+\textbf{Phương thức}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+\textbf{X-Sub}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+\textbf{X-View}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+\textbf{Params}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+\textbf{FLOPs}
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+ST-GCN {[}44{]} & Skeleton & 81.5\% & 88.3\% & 3.1M & 17G \\
+2s-AGCN {[}44{]} & Skeleton (J+B) & 88.5\% & 95.1\% & 3.5M & 8.8G \\
+CTR-GCN {[}23{]} & Skeleton (J+B+V) & 92.4\% & 96.5\% & 5.6M & 8.0G \\
+BASELINE {[}7{]} & Skeleton + RGB & 91.5\% & 95\% & - & - \\
+MMFF & Skeleton + RGB & 89.6\% & 96.3\% & 29.1M~ & 24.5G~ \\
+MMNet {[}6{]} & Skeleton + RGB & 93.9\% & 97.5\% & 34.2M~ & 89.2G~ \\
+SAM-Ne & Skeleton + RGB & 93.6\% & 97.8\% & - & - \\
+\textbf{TAM-GCM} & \textbf{Skeleton + RGB} & \textbf{95.08\%} &
+\textbf{96.91\%} & \textbf{25.5M} & \textbf{-} \\
+\end{longtable}
+
+Kết quả ensemble được tính theo công thức late fusion:
+
+\[\text{scorefinal} = \text{softmax}\left( \widehat{y}\text{fused} \right) + \alpha \cdot \text{softmax}\left( \widehat{y_{\text{gcn}}} \right)\]
+
+Trong đó \(\widehat{y}\text{fused}\) là output của TAM-GCM và
+\(\widehat{y}\text{gcn}\) là output của CTROGC-GCN. Hệ số \(\alpha\)
+được tối ưu qua alpha sweep trên tập validation.
+
+Cross-View trên bộ dữ liệu này TAM-GCM đạt 96.48\%, CTROGC-GCN đạt
+94.90\%, ensemble đạt 96.91\% với \(\alpha = 0.7\), cải thiện +0.43\% so
+với model tốt nhất. Giá trị \(\alpha = 0.7\  < \ 1.0\) cho thấy luồng
+TAM-GCM chiếm ưu thế trong split này RGB fusion bổ sung hiệu quả khi
+thay đổi góc nhìn camera.
+
+Cross-Subject trên bộ dữ liệu này CTROGC-GCN đạt 89.64\%, TAM-GCM đạt
+94.75\% (riêng lẻ), ensemble đạt 95.08\% với \(\alpha = 0.7\), cải thiện
++0.32\%. Giá trị \(\alpha = 0.7\  < \ 1.0\) cho thấy luồng TAM-GCM chiếm
+ưu thế khi thay đổi người thực hiện, đặc trưng skeleton bất biến với
+ngoại hình (quần áo, vóc dáng) nên tổng quát hóa tốt hơn Skeleton.
+
+Phân tích per-class trên split CrossView cho thấy TAM-GCM vượt trội rõ
+rệt ở các hành vi tương tác đồ vật nhóm hành động mà skeleton thuần
+không thể nhận diện đối tượng tương tác:
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1359}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2729}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2274}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2122}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1516}}@{}}
+\caption{\protect\phantomsection\label{_Toc226139471}{}Bảng 5‑7: Sáu
+hành động mô hình nhận diện tốt hơn trong tập CrossView của NTU RGB+D
+60}\tabularnewline
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\textbf{ID}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Hành động}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{CTROGC-GCN}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Guided Resnet}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Ensemble}
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\textbf{ID}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Hành động}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{CTROGC-GCN}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Guided Resnet}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Ensemble}
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+A12 & Writing & 66.7\% & 86.0\% & 85.7\% \\
+A30 & Typing & 76.9\% & 94.9\% & 94.6\% \\
+A29 & Phone & 82.0\% & 92.7\% & 92.7\% \\
+A10 & Clapping & 88.9\% & 93.7\% & 94.0\% \\
+A37 & Wipe face & 94.3\% & 98.7\% & 99.1\% \\
+A2 & Eat meal & 91.1\% & 94.6\% & 94.6\% \\
+\end{longtable}
+
+\begin{figure}
+\centering
+\includegraphics[width=6.45064in,height=3.72727in]{images/media/image21.png}
+\caption{\protect\phantomsection\label{_Toc226303420}{}Hình ‑: Ảnh STROI
+và đặc trưng từ Skeleton Grid của hành động viết (A12 - writing)}
+\end{figure}
+
+\begin{figure}
+\centering
+\includegraphics[width=6.21543in,height=2.03788in]{images/media/image22.png}
+\caption{\protect\phantomsection\label{_Toc226303421}{}Hình ‑: GradCAM
+sau khi đi qua Layer2 của ResNet-50 và đặc trưng Channel Attention của
+hành động viết (A12 - writing)}
+\end{figure}
+
+\begin{figure}
+\centering
+\includegraphics[width=6.43871in,height=3.38636in]{images/media/image23.png}
+\caption{\protect\phantomsection\label{_Toc226303422}{}Hình ‑: Ảnh STROI
+và đặc trưng từ Skeleton Grid của hành động gõ phím (A30 - type on a
+keyboard~)}
+\end{figure}
+
+\begin{figure}
+\centering
+\includegraphics[width=6.43279in,height=2.0303in]{images/media/image23.png}
+\caption{\protect\phantomsection\label{_Toc226303423}{}Hình ‑: GradCAM
+sau khi đi qua Layer2 và Layer2 và đặc trưng Channel Attention của hành
+động gõ phím (A30 - type on a keyboard~)}
+\end{figure}
+
+Ví dụ như hành động writing (A12) ở trên và type on a keyboard~(A30) là
+hai trường hợp điển hình skeleton chỉ ghi nhận tư thế ngồi với tay hướng
+xuống, nhưng channel attention trong TAM-GCM khuếch đại các kênh RGB
+phát hiện bàn phím, bút, giấy đặc trưng mà skeleton không thể thấy. Kết
+quả writing tăng từ 66.7\% lên 86.0\%, type on a keyboard~từ 76.9\% lên
+94.9\%.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.0753}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2578}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2274}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2123}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2273}}@{}}
+\caption{\protect\phantomsection\label{_Toc226139472}{}Bảng 5‑8: Hai
+hành động nhận diện không tốt trong tập CrossView của NTU RGB+D
+60}\tabularnewline
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\textbf{ID}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Hành động}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{CTROGC-GCN}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Guided Resnet}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Ensemble}
+
+\textbf{(đề xuất)}
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\textbf{ID}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Hành động}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{CTROGC-GCN}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Guided Resnet}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Ensemble}
+
+\textbf{(đề xuất)}
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+A40 & Sneeze/cough & 94.6\% & 89.6\% & 93.4\% \\
+A56 & Touch other\textquotesingle s pocket & 96.8\% & 93.7\% & 95.6\% \\
+\end{longtable}
+
+\begin{figure}
+\centering
+\includegraphics[width=6.60021in,height=3.38636in]{images/media/image24.png}
+\caption{\protect\phantomsection\label{_Toc226303424}{}Hình ‑: Skeleton
+Grid và heat map đặc trưng sau khi đi qua Cross-Attention của hành động
+hắt xì (A40 - sneeze)}
+\end{figure}
+
+\begin{figure}
+\centering
+\includegraphics[width=6.52835in,height=3.30303in]{images/media/image24.png}
+\caption{\protect\phantomsection\label{_Toc226303425}{}Hình ‑: GradCAM
+của Layer4 và 512 đặc trưng attention của hành động hắt xì (A40 -
+sneeze)}
+\end{figure}
+
+Ngược lại, một số hành động GCN vẫn tốt hơn đó là sneeze ví dụ như hình
+trên skeleton xử lí rất tốt nhưng Resnet do chỉ lấy 5 khung hình nên
+không thể quan sát toàn bộ hành động và giảm phần trăm của tổng nhánh
+xuống (A40: 94.6\% vs 89.6\%, −5.0\%) tương tự touch
+other\textquotesingle s pocket (A56: 96.8\% vs 93.7\%, −3.1\%). Đây là
+các hành động với chuyển động cơ thể nhanh/vi mô mà RGB bị nhiễu motion
+blur.
+
+Ensemble cải thiện đáng kể các hành vi mà cả hai luồng gặp khó ví dụ như
+là reading (A10) từ best single 82.9\% lên 85.4\% (+2.5\%), touch neck
+(A46) từ 96.5\% lên 97.8\% (+1.3\%), take off glasses (A18) từ 97.5\%
+lên 98.7\% (+1.2\%), cho thấy hai luồng bổ sung lỗi hiệu quả.
+
+Phân tích per-class trên split X-Sub cho thấy TAM-GCM vượt trội rõ rệt ở
+các hành vi tương tác đồ vật nhóm hành động mà skeleton thuần không thể
+nhận diện đối tượng tương tác:
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1359}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2729}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2274}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2122}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1516}}@{}}
+\caption{\protect\phantomsection\label{_Toc226139473}{}Bảng 5‑9: Sáu
+hành động mô hình nhận diện tốt hơn trong tập CrossSub của NTU RGB+D
+60}\tabularnewline
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\textbf{ID}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Hành động}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{CTROGC-GCN}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Guided Resnet}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Ensemble}
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\textbf{ID}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Hành động}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{CTROGC-GCN}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Guided Resnet}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Ensemble}
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+A11 & writing & 54.0\% & 87.1\% & 86.4\% \\
+A29 & typing on keyboard & 71.3\% & 91.3\% & 90.5\% \\
+A2 & brushing teeth & 80.6\% & 95.2\% & 95.6\% \\
+A0 & drink water & 82.1\% & 95.6\% & 95.6\% \\
+A43 & touch head & 81.9\% & 93.8\% & 93.8\% \\
+A10 & reading & 65.2\% & 76.6\% & 76.2\% \\
+\end{longtable}
+
+Hành động writing (A11) và typing on keyboard (A29) là hai trường hợp
+điển hình khi dữ liệu khung xương chỉ ghi nhận tư thế ngồi với tay hướng
+xuống tương tự như X-View. Cơ chế chú ý kênh trong hệ thống đề xuất đã
+khuếch đại các đặc trưng từ luồng dữ liệu RGB, giúp phát hiện bàn phím,
+bút và giấy - những đối tượng mà mô hình khung xương không thể quan sát
+được. Kết quả cho thấy độ chính xác của hành động writing tăng mạnh từ
+54.0\% lên 87.1\% , và typing on keyboard tăng từ 71.3\% lên 91.3\%.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1359}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2729}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2274}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2122}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1516}}@{}}
+\caption{\protect\phantomsection\label{_Toc226139474}{}Bảng 5‑10: Hai
+hành động nhận diện không tốt trong tập X-Sub của NTU RGB+D
+60}\tabularnewline
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\textbf{ID}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Hành động}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{CTROGC-GCN}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Guided Resnet}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Ensemble}
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\textbf{ID}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Hành động}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{CTROGC-GCN}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Guided Resnet}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Ensemble}
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+A18 & take off glasses & 93.4\% & 91.2\% & 94.9\% \\
+A14 & take off jacket & 97.5\% & 96.0\% & 96.7\% \\
+\end{longtable}
+
+Ngược lại, một số hành động mô hình GCN (khung xương) vẫn mang lại hiệu
+suất tốt hơn luồng hình ảnh, điển hình như take off glasses (A18: 93.4\%
+so với 91.2\%, giảm 2.2\%) và take off jacket (A14: 97.5\% so với
+96.0\%, giảm 1.4\%). Đây là các hành động có chuyển động cơ thể nhanh
+hoặc vi mô xung quanh khu vực dễ bị che khuất, dẫn đến việc dữ liệu
+luồng RGB bị nhiễu do mờ chuyển động (motion blur).
+
+Phương pháp học kết hợp cải thiện đáng kể các hành vi mà cả hai luồng
+độc lập đều gặp khó khăn. Ví dụ, hành động eat meal/snack (A1) tăng từ
+mức tốt nhất của một luồng là 77.5\% lên 80.4\% (+2.9\%) , playing with
+phone/tablet (A28) tăng từ 83.6\% lên 85.8\% (+2.2\%) , và sneeze/cough
+(A40) tăng từ 85.1\% lên 87.3\% (+2.2\%). Kết quả này minh chứng rõ ràng
+cho việc hai luồng dữ liệu đã bổ sung và bù trừ lỗi cho nhau một cách
+hiệu quả trên tập Cross-Subject.
+
+Tóm lại vẫn có một số hành động mà do chuyển động quá nhanh nên làm mất
+đặc trưng của ảnh ví dụ như hành động ngã
+
+\begin{figure}
+\centering
+\includegraphics[width=6.72737in,height=3.75758in]{images/media/image25.png}
+\caption{\protect\phantomsection\label{_Toc226303426}{}Hình ‑: Ảnh STROI
+và đặc trưng từ Skeleton Grid của hành động ngã}
+\end{figure}
+
+\begin{figure}
+\centering
+\includegraphics[width=6.2033in,height=2.05303in]{images/media/image25.png}
+\caption{\protect\phantomsection\label{_Toc226303427}{}Hình ‑: GradCAM
+sau khi đi qua Layer2 và Layer2 và đặc trưng Channel Attention của hành
+động ngã}
+\end{figure}
+
+Có thể thấy đặc trưng GradCAM từ layer2 không có dấu hiệu của heatmap do
+hình ảnh không được rõ ràng do các chuyển động quá nhanh và không cụ
+thể. Nên khi có một số hành động như ngã thì sẽ phụ thuộc vào đặc trưng
+của skeleton 100\%. Có thể nói rằng mô hình khắc phục được hầu hết điểm
+yếu của 1 nhánh skeleton hoặc rgb bằng cách gộp cả 2 mô hình
+lại.\hl{\hfill\break
+}
+
+\section{\texorpdfstring{KẾT LUẬN VÀ HƯỚNG PHÁT TRIỂN
+}{KẾT LUẬN VÀ HƯỚNG PHÁT TRIỂN }}\label{kux1ebft-luux1eadn-vuxe0-hux1b0ux1edbng-phuxe1t-triux1ec3n}
+
+\emph{Chương này tổng kết các kết quả đạt được của khóa luận, nhấn mạnh
+những đóng góp chính của mô hình đề xuất trong bài toán nhận dạng hành
+vi. Bên cạnh đó, các hạn chế còn tồn tại cũng được thảo luận một cách
+khách quan. Cuối cùng, chương đề xuất một số hướng nghiên cứu và phát
+triển trong tương lai nhằm tiếp tục cải thiện hiệu quả và khả năng ứng
+dụng của mô hình.}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\item
+  \protect\phantomsection\label{_Toc226062925}{}\textbf{Kết luận}
+\end{enumerate}
+
+Khóa luận này đã tổng hợp và trình bày toàn bộ quá trình nghiên cứu và
+phát triển mô hình học sâu đa phương thức TAM-GCM nhằm giải quyết bài
+toán nhận dạng hành vi con người từ video. Mục tiêu của đề tài là kết
+hợp hiệu quả sự chuẩn xác về mặt cấu trúc hình học của dữ liệu khung
+xương (skeleton) với lượng thông tin ngữ cảnh phong phú từ hình ảnh RGB.
+Thay vì chỉ ghép nối hai nguồn dữ liệu này một cách cứng nhắc, nghiên
+cứu đã chứng minh được hiệu quả của việc để luồng skeleton đóng vai trò
+như một người dẫn đường, giúp mô hình thị giác biết nên tập trung vào
+đâu trên khung hình.
+
+Đóng góp đầu tiên của nghiên cứu là việc cải tiến mạng tích chập đồ thị
+thông qua module Offset Graph Convolution (OGC). Qua quá trình phân tích
+và thực nghiệm với backbone CTR-GCN, nghiên cứu chỉ ra rằng việc xếp
+chồng nhiều lớp đồ thị dẫn đến hiện tượng suy giảm và làm mờ đặc trưng
+(over-smoothing). Việc bổ sung thêm một hàm bù trừ học từ phần dư đã
+giúp mạng giữ lại được những chi tiết chuyển động nhỏ và sắc nét nhất,
+đặc biệt hữu ích khi nhận diện các cử chỉ ở bàn tay hay ngón tay. Cùng
+với đó, việc thiết kế cấu trúc Skeleton Grid đã giúp biến đổi một lượng
+lớn dữ liệu khung xương phức tạp thành một ma trận đặc trưng nhỏ gọn,
+vừa giảm tải tính toán vừa giữ được trọn vẹn thông tin về động lực học
+của các vùng cơ thể theo thời gian.
+
+Đóng góp tiếp theo là cơ chế Chú ý chéo (Cross-Modal Attention) kết hợp
+cùng Cổng tin cậy (Confidence Gate). Trong thực tế, không phải lúc nào
+dữ liệu khung xương thu được cũng hoàn hảo. Bằng cách thiết kế một hàm
+mất mát nhất quán dựa trên độ nhiễu của skeleton, mô hình TAM-GCM có khả
+năng tự đánh giá xem bộ khung xương của mẫu dữ liệu hiện tại có đáng tin
+cậy hay không. Nhờ vậy, hệ thống có thể linh hoạt chuyển hướng tập trung
+sang luồng ảnh RGB khi skeleton bị nhiễu, giúp mô hình không bị đánh lừa
+bởi các dữ liệu đầu vào kém chất lượng.
+
+Tính đúng đắn và hiệu quả của các đề xuất trên đã được minh chứng cụ thể
+qua các kết quả thực nghiệm. Trên bộ dữ liệu NW-UCLA, mô hình đạt độ
+chính xác 95.69\%, cao hơn đáng kể so với các phương pháp cơ sở. Khi thử
+thách với tập dữ liệu quy mô lớn hơn là NTU RGB+D 60, TAM-GCM kết hợp
+Ensemble đã đạt mức 96.91\% đối với tập Cross-View và 95.08\% đối với
+tập Cross-Subject. Mô hình đã khắc phục triệt để điểm yếu của các phương
+pháp đơn phương thức chỉ dùng khung xương, thể hiện qua khả năng phân
+biệt chính xác các hành vi phức tạp, có sự tương tác trực tiếp với đồ
+vật (như viết bài, gõ phím hay sử dụng điện thoại di động) mà phương
+pháp truyền thống thường xuyên nhầm lẫn.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\setcounter{enumi}{1}
+\item
+  \protect\phantomsection\label{_Toc226062926}{}\textbf{Hạn chế}
+\end{enumerate}
+
+Mặc dù đạt được kết quả khả quan trên các bộ dữ liệu thử nghiệm, mô hình
+đề xuất vẫn còn tồn tại một số hạn chế cốt lõi xuất phát từ đặc thù của
+dữ liệu đầu vào và độ phức tạp của kiến trúc mạng:
+
+\begin{itemize}
+\item
+  Thứ nhất, mô hình vẫn còn phụ thuộc lớn vào chất lượng của thuật toán
+  trích xuất khung xương tiền xử lý. Trong các môi trường thực tế với
+  điều kiện ánh sáng yếu hoặc đối tượng bị che khuất, dữ liệu khung
+  xương trích xuất thường bị suy thoái (degraded) hoặc thất bại hoàn
+  toàn {[}47{]}. Mặc dù cơ chế Cổng tin cậy (Confidence Gate) đã được
+  thiết kế nhằm giảm thiểu rủi ro từ việc nhiễu tín hiệu khung xương,
+  nhưng nếu dữ liệu skeleton hoàn toàn không thể trích xuất từ đầu,
+  luồng chú ý hướng dẫn sẽ mất tác dụng, làm giảm đáng kể hiệu suất tổng
+  thể của mô hình.
+\item
+  Thứ hai, cấu trúc mạng hiện tại có chi phí tính toán và yêu cầu tài
+  nguyên phần cứng cao. Việc sử dụng song song hai mạng học sâu có số
+  lượng tham số lớn là ResNet-50 cho luồng RGB và CTROGC-GCN cho luồng
+  skeleton đòi hỏi dung lượng bộ nhớ và năng lực xử lý GPU rất lớn. Do
+  đó, trong phạm vi của khóa luận, mô hình chỉ mới được triển khai và
+  đánh giá trong kịch bản xử lý ngoại tuyến (offline) trên máy chủ. Việc
+  ứng dụng trực tiếp kiến trúc này lên các thiết bị biên (edge devices)
+  hoặc camera giám sát thông thường để xử lý trong thời gian thực
+  (real-time) vẫn còn nhiều rào cản về mặt tài nguyên.
+\item
+  Cuối cùng, như đã được phân tích chi tiết trong kết quả thực nghiệm
+  trên tập NTU RGB+D 60 (Chương 5), luồng đa phương thức đôi khi cho
+  hiệu suất thấp hơn luồng khung xương thuần túy đối với các hành động
+  diễn ra ở tốc độ cao hoặc bị khuất tầm nhìn (ví dụ: hành động hắt hơi
+  hoặc cởi áo khoác). Nguyên nhân chủ yếu là do các chuyển động quá
+  nhanh gây ra hiện tượng mờ chuyển động (motion blur) trên ảnh RGB.
+  Điều này làm suy giảm chất lượng đặc trưng thị giác, khiến cơ chế chú
+  ý chéo có nguy cơ thu thập tín hiệu nhiễu và phân bổ trọng số sai
+  lệch, ảnh hưởng đến độ chính xác cuối cùng.
+
+  \begin{enumerate}
+  \def\labelenumi{\arabic{enumi}.}
+  \item
+    \protect\phantomsection\label{_Toc226062927}{}\textbf{Hướng phát
+    triển}
+  \end{enumerate}
+\end{itemize}
+
+Từ những điểm hạn chế đã được phân tích, nghiên cứu đề xuất ba hướng
+phát triển tiềm năng nhằm tiếp tục hoàn thiện mô hình và mở rộng khả
+năng ứng dụng thực tế:
+
+\begin{itemize}
+\item
+  Thứ nhất, cải thiện năng lực nhận dạng đối với các hành vi khó và phức
+  tạp. Dựa trên các phân tích lỗi ở Chương 5, mô hình hiện tại vẫn gặp
+  khó khăn với các hành động diễn ra nhanh hoặc bị khuất tầm nhìn (như
+  hắt hơi, cởi áo khoác). Để khắc phục nhược điểm này, các nghiên cứu
+  tiếp theo cần đào sâu hơn vào việc mô hình hóa chuỗi thời gian. Hiện
+  tại, kiến trúc TAM-GCM chủ yếu tập trung hướng dẫn sự chú ý không gian
+  trên một số lượng khung hình đại diện hạn chế. Việc tích hợp thêm các
+  module học chú ý thời gian (temporal attention) hoặc các chiến lược
+  lấy mẫu khung hình động (adaptive frame sampling) sẽ giúp hệ thống nắm
+  bắt tốt hơn các biến đổi trạng thái nhanh và các chuỗi động lực học
+  phức tạp của con người.
+\item
+  Thứ hai, tối ưu hóa kích thước mô hình hướng đến triển khai thực tế.
+  Để tăng tính khả thi khi ứng dụng hệ thống vào các thiết bị giám sát
+  thông thường, việc giảm thiểu chi phí tính toán là yêu cầu bắt buộc.
+  Hướng đi này hoàn toàn phù hợp với xu hướng nghiên cứu hiện nay là
+  triển khai các mô hình AI trên các thiết bị biên (edge devices) có tài
+  nguyên hạn chế {[}48{]}. Thay vì sử dụng kiến trúc mạng lớn như
+  ResNet-50, các nghiên cứu tương lai có thể thử nghiệm tích hợp các
+  mạng xương sống nhẹ hơn (như MobileNet, EfficientNet) hoặc áp dụng kỹ
+  thuật chưng cất tri thức (knowledge distillation) {[}49{]} để chuyển
+  giao năng lực biểu diễn từ mô hình phức tạp hiện tại sang một mô hình
+  "học sinh" nhỏ gọn hơn mà không làm suy giảm đáng kể độ chính xác.
+\item
+  Cuối cùng, tích hợp ngôn ngữ tự nhiên làm phương thức thứ ba. Một
+  hướng nghiên cứu mở rộng đầy triển vọng là kết hợp thêm thông tin văn
+  bản vào bài toán nhận dạng. Việc tận dụng các mô hình ngôn ngữ lớn để
+  sinh ra các câu lệnh mồi (prompts) mô tả hành động đang cho thấy những
+  tiềm năng to lớn trong lĩnh vực phân tích video {[}50{]}. Phương thức
+  ngôn ngữ sẽ cung cấp thêm một lớp ngữ nghĩa bổ trợ vững chắc, giúp hệ
+  thống dễ dàng phân biệt các hành động có chung quỹ đạo chuyển động tay
+  chân nhưng lại khác biệt hoàn toàn về mục đích và ngữ cảnh thực tế.
+\end{itemize}
+
+\section{TÀI LIỆU THAM KHẢO}\label{tuxe0i-liux1ec7u-tham-khux1ea3o}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.0472}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.9528}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+{[}1{]}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+B. e. al., ``Vision-based human activity recognition: a survey,''
+\emph{Multimedia Tools and Applications,} 2020.
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+{[}2{]} & S. e. al, ``Application of human activity/action recognition:
+a review,'' \emph{Multimedia Tools and Applications,} 2025. \\
+{[}3{]} & R. e. al., ``Robust gait recognition: a comprehensive
+survey,'' \emph{Biometrics,} 2019. \\
+{[}4{]} & J. e. al., ``Rtmpose: Real-time multi-person pose estimation
+based on mmpose,'' 2023. \\
+{[}5{]} & Gupta, ``Quo vadis, skeleton action recognition?,''
+\emph{IJCV,} 2021. \\
+{[}6{]} & Z. \&. Wang, ``A comprehensive survey on RGB-D-based human
+action recognition,'' \emph{EURASIP,} 2025. \\
+{[}7{]} & B. X. B. Yu, Y. Liu và K. C. C. Chan, ``Skeleton Focused Human
+Activity Recognition in RGB Video,'' \emph{arXiv preprint,} tập
+abs/2004.13979, số 10.48550/arXiv.2004.13979, 2020. \\
+{[}8{]} & L. e. al, ``SGM-Net: Skeleton-guided Multimodal Network for
+Action Recognition,'' \emph{Pattern Recognition,} 2020. \\
+{[}9{]} & O. \&. Nash, ``An Introduction to Convolutional Neural
+Networks,'' \emph{arXiv,} 2015. \\
+{[}10{]} & K. e. al., ``ImageNet Classification with Deep Convolutional
+Neural Networks,'' \emph{NeurIPS ,} 2012 . \\
+{[}11{]} & S. \&. Zisserman, ``Very Deep Convolutional Networks for
+Large-Scale Image Recognition,'' \emph{ICLR ,} 2015 . \\
+{[}12{]} & X. Z. S. R. J. S. Kaiming He, ``Deep Residual Learning for
+Image Recognition,'' \emph{IEEE Conference on Computer Vision and
+Pattern Recognition,} tập 10, số 1109, p. 770--778, 2015. \\
+{[}13{]} & A. Shahroudy, J. Liu, T.-T. Ng và G. Wang, ``NTU RGB+D: A
+Large Scale Dataset for 3D Human Activity Analysis,'' \emph{Proceedings
+of the IEEE Conference on Computer Vision and Pattern Recognition
+(CVPR),} p. 1010--1019, 2016. \\
+{[}14{]} & T. e. al., ``Learning Spatiotemporal Features with 3D
+Convolutional Networks,'' \emph{ICCV ,} 2015 . \\
+{[}15{]} & J. Carreira và A. Zisserman, ``Quo Vadis, Action Recognition?
+A New Model and the Kinetics Dataset,'' \emph{Proceedings of the IEEE
+Conference on Computer Vision and Pattern Recognition (CVPR),} số
+10.1109/CVPR.2017.502, p. 6299--6308, 2017. \\
+{[}16{]} & A. Vaswani, N. Shazeer, N. Parmar, J. Uszkoreit, L. Jones, A.
+N. Gomez, L. Kaiser và I. Polosukhin, ``Attention Is All You Need,''
+\emph{NeurIPS,} p. 5998--6008, 2017. \\
+{[}17{]} & G. Bertasius, H. Wang và L. Torresani, ``Is Space-Time
+Attention All You Need for Video Understanding?,'' \emph{Proceedings of
+the International Conference on Machine Learning (ICML),} p. 813--824,
+2021. \\
+{[}18{]} & Z. Liu, J. Ning, Y. Cao, Y. Wei, Z. Zhang, S. Lin và H. Hu,
+``Video Swin Transformer,'' \emph{Proceedings of the IEEE Conference on
+Computer Vision and Pattern Recognition (CVPR),} p. 3202--3211, 2022. \\
+{[}19{]} & W. W. a. L. W. Y. Du, ``Hierarchical Recurrent Neural Network
+for Skeleton Based Action Recognition,'' \emph{Proceedings of the IEEE
+Conference on Computer Vision and Pattern Recognition (CVPR),} p.
+1110--1118, 2015. \\
+{[}20{]} & S. Yan, Y. Xiong và D. Lin, ``Spatial Temporal Graph
+Convolutional Networks for Skeleton-Based Action Recognition,'' trong
+\emph{AAAI Conference on Artificial Intelligence}, 2018. \\
+{[}21{]} & M. Liu, H. Liu, Q. Hu, B. Ren, J. Yuan, J. Lin và J. Wen,
+``3D Skeleton-Based Action Recognition: A Review,'' \emph{arXiv
+preprint,} 2025. \\
+{[}22{]} & S. e. al, ``Two-Stream Adaptive Graph Convolutional Networks
+for Skeleton-Based Action Recognition,'' 2018. \\
+{[}23{]} & Y. Chen, Z. Zhang, C. Yuan, B. Li, Y. Deng và W. Hu,
+``Channel-wise Topology Refinement Graph Convolution for Skeleton-Based
+Action Recognition,'' \emph{Proceedings of the IEEE International
+Conference on Computer Vision (ICCV),} số 10.48550/arXiv.2107.12213. \\
+{[}24{]} & C. Feichtenhofer, A. Pinz và A. Zisserman, ``Convolutional
+Two-Stream Network Fusion for Video Action Recognition,'' \emph{CVPR,}
+2016. \\
+{[}25{]} & H. Duan, Y. Zhao, K. Chen, D. Lin và B. Dai, ``Revisiting
+Skeleton-Based Action Recognition,'' \emph{CVPR,} 2022. \\
+{[}26{]} & D. e. al, ``VPN: Learning Video-Pose Embedding for Activities
+of Daily Living,'' \emph{ECCV ,} 2020. \\
+{[}27{]} & S. Das, S. Sharma, R. Dai, F. Bremond và M. Thonnat, ``VPN:
+Learning Video-Pose Embedding for Activities of Daily Living,''
+\emph{ECCV,} 2020. \\
+{[}28{]} & A. R. Z. M. S. Khurram Soomro, ``UCF101: A Dataset of 101
+Human Actions Classes From Videos in The Wild,'' \emph{arXiv preprint
+arXiv:1212.0402,} 2012. \\
+{[}29{]} & H. J. E. G. T. P. T. S. Hildegard Kuehne, ``HMDB: A Large
+Video Database for Human Motion Recognition,'' trong \emph{IEEE
+International Conference on Computer Vision (ICCV)}, 2011. \\
+{[}30{]} & J. C. K. S. B. Z. C. H. S. V. F. V. T. G. T. B. P. N. M. S.
+A. Z. Will Kay, ``The Kinetics Human Action Video Dataset,'' trong
+\emph{arXiv preprint arXiv:1705.06950}, 2017. \\
+{[}31{]} & Z. L. Y. W. J. Y. Jiang Wang, ``Mining Actionlet Ensemble for
+Action Recognition with Depth Cameras,'' trong \emph{IEEE Conference on
+Computer Vision and Pattern Recognition (CVPR)}, 2012. \\
+{[}32{]} & J. Wang, X. Nie, Y. Xia, Y. Wu và S.-C. Zhu, ``Cross-View
+Action Modeling, Learning, and Recognition,'' \emph{Proceedings of the
+IEEE Conference on Computer Vision and Pattern Recognition (CVPR),} p.
+2649--2656, 2014. \\
+{[}33{]} & R. J. N. K. Chen Chen, ``UTD-MHAD: A Multimodal Dataset for
+Human Action Recognition Utilizing a Depth Camera and a Wearable
+Inertial Sensor,'' trong \emph{IEEE International Conference on Image
+Processing (ICIP)}, 2015. \\
+{[}34{]} & Y. H. Y. L. S. S. J. L. Chunhui Liu, ``PKU-MMD: A Large Scale
+Benchmark for Continuous Multi-Modal Human Action Understanding,'' trong
+\emph{arXiv preprint arXiv:1703.07475}, 2017. \\
+{[}35{]} & M. Zhang, H. Luo, W. Song, H. Mei và C. Su,
+``Spectral-Spatial Offset Graph Convolutional Networks for Hyperspectral
+Image Classification,'' \emph{Remote Sensing,} tập 13, số 21, p. 4342,
+2021. \\
+{[}36{]} & T. B. Moeslund, A. Hilton và V. Krüger, ``A Survey of
+Advances in Vision-Based Human Motion Capture and Analysis,''
+\emph{Computer Vision and Image Understanding,} tập 104, số 2--3, p.
+90--126, 2006. \\
+{[}37{]} & R. N. Keiron O\textquotesingle Shea, ``An Introduction to
+Convolutional Neural Networks,'' \emph{arXiv preprint,} tập
+abs/1511.08458, 2015. \\
+{[}38{]} & I. S. G. H. Alex Krizhevsky, ``ImageNet Classification with
+Deep Convolutional Neural Networks,'' \emph{Advances in Neural
+Information Processing Systems,} p. 1097--1105, 2012. \\
+{[}39{]} & A. Z. Karen Simonyan, ``Very Deep Convolutional Networks for
+Large-Scale Image Recognition,'' \emph{International Conference on
+Learning Representations,} 2015. \\
+{[}40{]} & J. Hu, L. Shen và G. Sun, ``Squeeze-and-Excitation
+Networks,'' \emph{CVPR,} p. 7132--7141, 2018. \\
+{[}41{]} & Z. Cao, G. Hidalgo, T. Simon, S.-E. Wei và Y. Sheikh,
+``OpenPose: Realtime Multi-Person 2D Pose Estimation using Part Affinity
+Fields,'' \emph{IEEE Transactions on Pattern Analysis and Machine
+Intelligence,} tập 43, số 1, p. 172--186, 2019. \\
+{[}42{]} & K. Simonyan và A. Zisserman, ``Two-Stream Convolutional
+Networks for Action Recognition in Videos,'' \emph{NeurIPS,} tập 27, p.
+1--11, 2014. \\
+{[}43{]} & L. Shi, Y. Zhang, J. Cheng và H. Lu, ``Two-Stream Adaptive
+Graph Convolutional Networks for Skeleton-Based Action Recognition,''
+\emph{arXiv preprint,} 2018. \\
+{[}44{]} & Sun, ``A Comprehensive Survey of RGB-Based and Skeleton-Based
+Human Action Recognition,'' \emph{IEEE,} 2023. \\
+{[}45{]} & Das, S.; Sharma, S.; Dai, R.; Bremond, F.; Thonnat, M.,
+``Toyota Smarthome: Real-World Activities of Daily Living,'' trong
+\emph{IEEE}, 2019. \\
+{[}46{]} & Das, S.; Chaudhary, A.; Bremond, F.; Thonnat, M., ``Where to
+Focus on for Human Action Recognition?,'' trong \emph{Proceedings of the
+IEEE Winter Conference on Applications of Computer Vision (WACV)},
+2019. \\
+{[}47{]} & N. M. R. W. v. V. N. S. Malzard, ``SHARDeg: A Benchmark for
+Skeletal Human Action Recognition in Degraded Scenarios,'' số arXiv
+preprint arXiv:2505.18048, 2025. \\
+{[}48{]} & A. R. Siam, ``A Survey of Recent Graph-Based Methods for
+Skeleton-Based Action Recognition,'' \emph{Eng OA,} tập 4, số 2,
+2026. \\
+{[}49{]} & Geoffrey Hinton; Oriol Vinyals; Jeff Dean, ``Distilling the
+Knowledge in a Neural Network,'' \emph{arXiv preprint arXiv:1503.02531,}
+2015. \\
+{[}50{]} & C. L. Y. Z. B. W. v. L. Z. W. Xiang, ``Generative action
+description prompts for skeleton-based action recognition,''
+\emph{Proceedings of the IEEE/CVF International Conference on Computer
+Vision (ICCV),} pp. 10276-10285, 2023. \\
+{[}51{]} & W. \&. Yan, ``A Comprehensive Survey of RGB-Based and
+Skeleton-Based Human Action Recognition,'' \emph{IEEE Access,} 2023. \\
+\end{longtable}
+}

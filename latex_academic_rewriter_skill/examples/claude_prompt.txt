@@ -1,0 +1,18 @@
+Use the local skill at ./latex_academic_rewriter_skill/SKILL.md and follow its workflow.
+
+Read:
+- ./latex_academic_rewriter_skill/references/prompt_templates.md
+- ./latex_academic_rewriter_skill/references/operations.md
+
+Input files:
+- ./main.tex
+- ./images
+
+Task:
+Rewrite the document into a publication-ready IEEE-style paper.
+Preserve all math, citations, labels, figures, tables, image paths, and technical meaning.
+Use a multi-agent workflow internally with planner, writer, cleaner, math, figure/table, reviewer, and finalizer roles.
+Drop thesis-only front matter when appropriate for an IEEE paper.
+Work directly on local files and write the result to ./paper_ieee.tex.
+Also save a short review artifact to ./latex_academic_rewriter_skill/run_artifacts_claude/manual_review.md.
+Return only when the paper file is generated.

@@ -1,0 +1,188 @@
+\relax 
+\providecommand\hyper@newdestlabel[2]{}
+\providecommand\HyField@AuxAddToFields[1]{}
+\providecommand\HyField@AuxAddToCoFields[2]{}
+\citation{ref7}
+\citation{ref1,ref2}
+\citation{ref1}
+\citation{ref3}
+\citation{ref4}
+\citation{ref5}
+\citation{ref6,ref7}
+\citation{ref7}
+\citation{ref23}
+\@writefile{toc}{\contentsline {section}{\numberline {I}Introduction}{1}{section.1}\protected@file@percent }
+\newlabel{sec:intro}{{I}{1}{Introduction}{section.1}{}}
+\citation{ref32}
+\citation{ref13}
+\citation{ref7}
+\citation{ref9}
+\citation{ref10}
+\citation{ref11}
+\citation{ref12}
+\citation{ref14}
+\citation{ref15}
+\citation{ref17}
+\citation{ref18}
+\citation{ref19,ref13}
+\citation{ref20}
+\citation{ref22}
+\citation{ref23}
+\citation{ref24}
+\citation{ref24}
+\citation{ref25}
+\citation{ref26}
+\citation{ref7}
+\citation{ref23}
+\citation{ref7}
+\citation{ref12}
+\citation{ref7}
+\citation{ref7}
+\citation{ref7}
+\citation{ref20}
+\citation{ref23}
+\citation{ref23}
+\citation{ref35}
+\citation{ref35}
+\@writefile{toc}{\contentsline {section}{\numberline {II}Related Work}{2}{section.2}\protected@file@percent }
+\newlabel{sec:related}{{II}{2}{Related Work}{section.2}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {II-A}}RGB-Based Action Recognition}{2}{subsection.2.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {II-B}}Skeleton-Based Action Recognition}{2}{subsection.2.2}\protected@file@percent }
+\newlabel{eq:ctrgcn}{{1}{2}{Skeleton-Based Action Recognition}{equation.1}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {II-C}}Multi-Modal Fusion}{2}{subsection.2.3}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {1}{\ignorespaces Overall architecture of TAM-GCM. The skeleton stream (top) produces a Skeleton Grid that guides the RGB stream (bottom) through the Cross-Modal Attention Gate inserted between Layer2 and Layer3 of ResNet-50.}}{2}{figure.1}\protected@file@percent }
+\newlabel{fig:arch}{{1}{2}{Overall architecture of TAM-GCM. The skeleton stream (top) produces a Skeleton Grid that guides the RGB stream (bottom) through the Cross-Modal Attention Gate inserted between Layer2 and Layer3 of ResNet-50}{figure.1}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {I}{\ignorespaces Architectural comparison with baseline~\cite  {ref7}.}}{2}{table.1}\protected@file@percent }
+\newlabel{tab:arch_compare}{{I}{2}{Architectural comparison with baseline~\cite {ref7}}{table.1}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {III}Proposed Method: TAM-GCM}{2}{section.3}\protected@file@percent }
+\newlabel{sec:method}{{III}{2}{Proposed Method: TAM-GCM}{section.3}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {III-A}}Architecture Overview}{2}{subsection.3.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {III-B}}Offset Graph Convolution (OGC)}{2}{subsection.3.2}\protected@file@percent }
+\newlabel{sec:ogc}{{\mbox  {III-B}}{2}{Offset Graph Convolution (OGC)}{subsection.3.2}{}}
+\newlabel{eq:residual_std}{{2}{2}{Offset Graph Convolution (OGC)}{equation.2}{}}
+\citation{ref12}
+\citation{ref7}
+\citation{ref24}
+\citation{ref40}
+\@writefile{lof}{\contentsline {figure}{\numberline {2}{\ignorespaces Offset Graph Convolution (OGC) block. The compensatory path learns from the difference between skip and GCN-filtered features.}}{3}{figure.2}\protected@file@percent }
+\newlabel{fig:ogc}{{2}{3}{Offset Graph Convolution (OGC) block. The compensatory path learns from the difference between skip and GCN-filtered features}{figure.2}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {3}{\ignorespaces Skeleton Grid construction pipeline: person averaging, channel projection ($256 \to 8$), joint grouping ($V \to 5$), and temporal pooling ($T' \to 5$).}}{3}{figure.3}\protected@file@percent }
+\newlabel{fig:skgrid}{{3}{3}{Skeleton Grid construction pipeline: person averaging, channel projection ($256 \to 8$), joint grouping ($V \to 5$), and temporal pooling ($T' \to 5$)}{figure.3}{}}
+\newlabel{eq:ogc}{{3}{3}{Offset Graph Convolution (OGC)}{equation.3}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {III-C}}Skeleton Grid}{3}{subsection.3.3}\protected@file@percent }
+\newlabel{sec:skgrid}{{\mbox  {III-C}}{3}{Skeleton Grid}{subsection.3.3}{}}
+\newlabel{eq:skgrid1}{{4}{3}{Skeleton Grid}{equation.4}{}}
+\newlabel{eq:skgrid2}{{5}{3}{Skeleton Grid}{equation.5}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {4}{\ignorespaces Fusion injection point at the output of Layer2 in ResNet-50, where feature maps have 512 channels at $28{\times }28$ spatial resolution.}}{3}{figure.4}\protected@file@percent }
+\newlabel{fig:fusion_point}{{4}{3}{Fusion injection point at the output of Layer2 in ResNet-50, where feature maps have 512 channels at $28{\times }28$ spatial resolution}{figure.4}{}}
+\newlabel{eq:skgrid3}{{6}{3}{Skeleton Grid}{equation.6}{}}
+\newlabel{eq:skgrid4}{{7}{3}{Skeleton Grid}{equation.7}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {III-D}}RGB Stream}{3}{subsection.3.4}\protected@file@percent }
+\newlabel{sec:rgb}{{\mbox  {III-D}}{3}{RGB Stream}{subsection.3.4}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {III-E}}Cross-Modal Attention Gate}{3}{subsection.3.5}\protected@file@percent }
+\newlabel{sec:crossattn}{{\mbox  {III-E}}{3}{Cross-Modal Attention Gate}{subsection.3.5}{}}
+\citation{ref32}
+\@writefile{lof}{\contentsline {figure}{\numberline {5}{\ignorespaces Cross-Modal Attention Gate with channel attention and confidence gating.}}{4}{figure.5}\protected@file@percent }
+\newlabel{fig:crossattn}{{5}{4}{Cross-Modal Attention Gate with channel attention and confidence gating}{figure.5}{}}
+\newlabel{sec:chanattn}{{\mbox  {III-E}1}{4}{Skeleton-Driven Channel Attention}{subsubsection.3.5.1}{}}
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {\mbox  {III-E}1}Skeleton-Driven Channel Attention}{4}{subsubsection.3.5.1}\protected@file@percent }
+\newlabel{eq:ca1}{{8}{4}{Skeleton-Driven Channel Attention}{equation.8}{}}
+\newlabel{eq:ca2}{{9}{4}{Skeleton-Driven Channel Attention}{equation.9}{}}
+\newlabel{eq:ca3}{{10}{4}{Skeleton-Driven Channel Attention}{equation.10}{}}
+\newlabel{sec:confgate}{{\mbox  {III-E}2}{4}{Confidence Gate}{subsubsection.3.5.2}{}}
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {\mbox  {III-E}2}Confidence Gate}{4}{subsubsection.3.5.2}\protected@file@percent }
+\newlabel{eq:jitter1}{{11}{4}{Confidence Gate}{equation.11}{}}
+\newlabel{eq:jitter2}{{12}{4}{Confidence Gate}{equation.12}{}}
+\newlabel{eq:gate_input}{{13}{4}{Confidence Gate}{equation.13}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {6}{\ignorespaces Confidence gate architecture. Three inputs---Skeleton Grid, global RGB context, and jitter index---are fused to produce a per-sample trust coefficient $\alpha $.}}{4}{figure.6}\protected@file@percent }
+\newlabel{fig:confgate}{{6}{4}{Confidence gate architecture. Three inputs---Skeleton Grid, global RGB context, and jitter index---are fused to produce a per-sample trust coefficient $\alpha $}{figure.6}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {II}{\ignorespaces Target gate values for consistency loss.}}{4}{table.2}\protected@file@percent }
+\newlabel{tab:gate_rules}{{II}{4}{Target gate values for consistency loss}{table.2}{}}
+\newlabel{eq:gate_alpha}{{14}{4}{Confidence Gate}{equation.14}{}}
+\newlabel{sec:consloss}{{\mbox  {III-E}3}{4}{Consistency Loss}{subsubsection.3.5.3}{}}
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {\mbox  {III-E}3}Consistency Loss}{4}{subsubsection.3.5.3}\protected@file@percent }
+\newlabel{eq:cons_loss}{{15}{4}{Consistency Loss}{equation.15}{}}
+\newlabel{eq:total_loss}{{16}{4}{Consistency Loss}{equation.16}{}}
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {\mbox  {III-E}4}Feature Fusion}{4}{subsubsection.3.5.4}\protected@file@percent }
+\newlabel{eq:fusion}{{17}{4}{Feature Fusion}{equation.17}{}}
+\citation{ref13}
+\citation{ref7}
+\citation{ref20}
+\citation{ref22}
+\citation{ref23}
+\citation{ref7}
+\citation{ref25}
+\citation{ref7}
+\citation{ref45}
+\citation{ref46}
+\citation{ref26}
+\citation{ref22}
+\citation{ref23}
+\citation{ref20}
+\citation{ref22}
+\citation{ref23}
+\citation{ref7}
+\citation{ref6}
+\@writefile{toc}{\contentsline {section}{\numberline {IV}Experiments}{5}{section.4}\protected@file@percent }
+\newlabel{sec:experiments}{{IV}{5}{Experiments}{section.4}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {IV-A}}Datasets}{5}{subsection.4.1}\protected@file@percent }
+\newlabel{sec:datasets}{{\mbox  {IV-A}}{5}{Datasets}{subsection.4.1}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {IV-B}}Implementation Details}{5}{subsection.4.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {IV-C}}Results on NW-UCLA}{5}{subsection.4.3}\protected@file@percent }
+\newlabel{sec:res_nwucla}{{\mbox  {IV-C}}{5}{Results on NW-UCLA}{subsection.4.3}{}}
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {\mbox  {IV-C}1}Skeleton Stream Ablation}{5}{subsubsection.4.3.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {\mbox  {IV-C}2}Full Model Comparison}{5}{subsubsection.4.3.2}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {III}{\ignorespaces Skeleton stream results on NW-UCLA (\% accuracy).}}{5}{table.3}\protected@file@percent }
+\newlabel{tab:ogc_nwucla}{{III}{5}{Skeleton stream results on NW-UCLA (\% accuracy)}{table.3}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {IV}{\ignorespaces Comparison with state-of-the-art on NW-UCLA (\%).}}{5}{table.4}\protected@file@percent }
+\newlabel{tab:full_nwucla}{{IV}{5}{Comparison with state-of-the-art on NW-UCLA (\%)}{table.4}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {IV-D}}Results on NTU RGB+D 60}{5}{subsection.4.4}\protected@file@percent }
+\newlabel{sec:res_ntu}{{\mbox  {IV-D}}{5}{Results on NTU RGB+D 60}{subsection.4.4}{}}
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {\mbox  {IV-D}1}Skeleton Stream Ablation}{5}{subsubsection.4.4.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {\mbox  {IV-D}2}Full Model Comparison}{5}{subsubsection.4.4.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {\mbox  {IV-D}3}Per-Class Analysis}{5}{subsubsection.4.4.3}\protected@file@percent }
+\citation{ref49}
+\citation{ref50}
+\bibcite{ref1}{1}
+\bibcite{ref2}{2}
+\bibcite{ref3}{3}
+\bibcite{ref4}{4}
+\bibcite{ref5}{5}
+\bibcite{ref6}{6}
+\bibcite{ref7}{7}
+\bibcite{ref9}{8}
+\bibcite{ref10}{9}
+\bibcite{ref11}{10}
+\bibcite{ref12}{11}
+\bibcite{ref13}{12}
+\bibcite{ref14}{13}
+\bibcite{ref15}{14}
+\bibcite{ref17}{15}
+\bibcite{ref18}{16}
+\bibcite{ref19}{17}
+\@writefile{lof}{\contentsline {figure}{\numberline {7}{\ignorespaces Per-class accuracy comparison on NW-UCLA.}}{6}{figure.7}\protected@file@percent }
+\newlabel{fig:perclass_nwucla}{{7}{6}{Per-class accuracy comparison on NW-UCLA}{figure.7}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {V}{\ignorespaces Comparison on NTU~RGB+D~60 (\% accuracy).}}{6}{table.5}\protected@file@percent }
+\newlabel{tab:full_ntu}{{V}{6}{Comparison on NTU~RGB+D~60 (\% accuracy)}{table.5}{}}
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {\mbox  {IV-D}4}Qualitative Visualization}{6}{subsubsection.4.4.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {V}Conclusion}{6}{section.5}\protected@file@percent }
+\newlabel{sec:conclusion}{{V}{6}{Conclusion}{section.5}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {VI}{\ignorespaces Per-class improvements on NTU~RGB+D~60 X-View.}}{6}{table.6}\protected@file@percent }
+\newlabel{tab:perclass_ntu}{{VI}{6}{Per-class improvements on NTU~RGB+D~60 X-View}{table.6}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {8}{\ignorespaces ST-ROI image and Skeleton Grid features for \emph  {writing} (A12). The skeleton cues successfully direct attention to hand regions interacting with writing instruments.}}{6}{figure.8}\protected@file@percent }
+\newlabel{fig:gradcam}{{8}{6}{ST-ROI image and Skeleton Grid features for \emph {writing} (A12). The skeleton cues successfully direct attention to hand regions interacting with writing instruments}{figure.8}{}}
+\@writefile{toc}{\contentsline {section}{References}{6}{section*.2}\protected@file@percent }
+\bibcite{ref20}{18}
+\bibcite{ref22}{19}
+\bibcite{ref23}{20}
+\bibcite{ref24}{21}
+\bibcite{ref25}{22}
+\bibcite{ref26}{23}
+\bibcite{ref32}{24}
+\bibcite{ref35}{25}
+\bibcite{ref40}{26}
+\bibcite{ref45}{27}
+\bibcite{ref46}{28}
+\bibcite{ref49}{29}
+\bibcite{ref50}{30}
+\gdef \@abspage@last{7}

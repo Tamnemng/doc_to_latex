@@ -1,0 +1,32 @@
+{
+  "title": "Skeleton-Guided Video Understanding",
+  "author_block": "Jane Doe",
+  "manifest": [
+    {
+      "section_index": 0,
+      "title": "Introduction",
+      "normalized_role": "introduction",
+      "drop_from_ieee_body": false,
+      "token_estimate": 106
+    },
+    {
+      "section_index": 1,
+      "title": "Method",
+      "normalized_role": "method",
+      "drop_from_ieee_body": false,
+      "token_estimate": 121
+    },
+    {
+      "section_index": 2,
+      "title": "Experiments",
+      "normalized_role": "experiments",
+      "drop_from_ieee_body": false,
+      "token_estimate": 61
+    }
+  ],
+  "dropped_sections": [],
+  "sanity": {
+    "ok": true,
+    "issues": []
+  }
+}

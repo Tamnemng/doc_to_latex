@@ -1,0 +1,57 @@
+[
+  {
+    "section_index": 0,
+    "title": "Introduction",
+    "normalized_role": "introduction",
+    "rewrite_priority": "high",
+    "strategy": "Rewrite into concise IEEE paper style and keep the technical content intact.",
+    "preserve": [
+      "Keep every citation key, math symbol, figure label, table label, and cross-reference valid.",
+      "Do not invent datasets, metrics, equations, or results."
+    ],
+    "emphasis": [
+      "Motivation",
+      "Gap statement",
+      "Contributions",
+      "Paper roadmap"
+    ],
+    "drop_from_ieee_body": false
+  },
+  {
+    "section_index": 1,
+    "title": "Method",
+    "normalized_role": "method",
+    "rewrite_priority": "high",
+    "strategy": "Rewrite into concise IEEE paper style and keep the technical content intact.",
+    "preserve": [
+      "Keep every citation key, math symbol, figure label, table label, and cross-reference valid.",
+      "Do not invent datasets, metrics, equations, or results."
+    ],
+    "emphasis": [
+      "Algorithm clarity",
+      "Notation consistency",
+      "Design rationale",
+      "Training details"
+    ],
+    "drop_from_ieee_body": false
+  },
+  {
+    "section_index": 2,
+    "title": "Experiments",
+    "normalized_role": "experiments",
+    "rewrite_priority": "high",
+    "strategy": "Rewrite into concise IEEE paper style and keep the technical content intact.",
+    "preserve": [
+      "Keep every citation key, math symbol, figure label, table label, and cross-reference valid.",
+      "Do not invent datasets, metrics, equations, or results."
+    ],
+    "emphasis": [
+      "Dataset setup",
+      "Baselines",
+      "Metrics",
+      "Ablations",
+      "Error analysis"
+    ],
+    "drop_from_ieee_body": false
+  }
+]

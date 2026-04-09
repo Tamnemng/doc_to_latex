@@ -1,0 +1,29 @@
+[
+  {
+    "section_index": 0,
+    "title": "Introduction",
+    "command": "section",
+    "heuristic_role": "introduction",
+    "token_estimate": 107,
+    "label": null,
+    "preview": "Introduction Human action recognition remains challenging because appearance and motion cues may disagree under occlusion or viewpoint shifts. Our draft currently mixes motivation, method, and results in one long pass..."
+  },
+  {
+    "section_index": 1,
+    "title": "Method",
+    "command": "section",
+    "heuristic_role": "method",
+    "token_estimate": 121,
+    "label": "fig:pipeline",
+    "preview": "Method We encode the RGB stream with a CNN backbone and the skeleton stream with a graph convolutional network. Let the fused representation be equation z = f_ rgb (x) + (1- ) f_ skel (s). equation Then a confidence g..."
+  },
+  {
+    "section_index": 2,
+    "title": "Experiments",
+    "command": "section",
+    "heuristic_role": "experiments",
+    "token_estimate": 61,
+    "label": null,
+    "preview": "Experiments We evaluate on two benchmark datasets and compare against strong baselines. Table values and exact metrics are omitted in this short example, but the real system must preserve them whenever they exist. refs"
+  }
+]

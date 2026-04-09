@@ -1,0 +1,620 @@
+
+\documentclass[conference]{IEEEtran}
+
+% ---- Packages ----
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{array}
+\usepackage{hyperref}
+\usepackage{cite}
+\usepackage{bm}
+\usepackage{float}
+
+% ---- Custom commands ----
+\newcommand{\ie}{\textit{i.e.}}
+\newcommand{\eg}{\textit{e.g.}}
+\newcommand{\etal}{\textit{et al.}}
+
+\begin{document}
+
+\title{Skeleton-Guided Spatiotemporal Feature Learning for\\Action Recognition via Topology-Aware Cross-Modal Attention}
+
+\author{
+\IEEEauthorblockN{Duc Tam Nguyen}
+\IEEEauthorblockA{
+Faculty of Information Technology\\
+Ho Chi Minh City University of Education\\
+Ho Chi Minh City, Vietnam}
+}
+
+\maketitle
+
+% ============================================================
+%  ABSTRACT
+% ============================================================
+\begin{abstract}
+Human activity recognition from video remains a challenging problem in computer vision due to the complementary yet heterogeneous nature of skeleton and RGB modalities.
+Skeleton data provides precise geometric structure of body joints but lacks contextual information about interacted objects, while RGB frames are rich in visual context but sensitive to background clutter and illumination changes.
+We propose \textbf{TAM-GCM} (Topology-Aware Multi-modal Graph Cross-attention Model), an asymmetric two-stream architecture in which the skeleton stream \emph{guides} the RGB stream through a cross-modal attention gate.
+Three key contributions are introduced:
+(1)~\textbf{Offset Graph Convolution (OGC)}, a residual refinement module that mitigates over-smoothing in deep graph convolutional networks by learning a compensatory function from the residual between the original and graph-filtered features;
+(2)~\textbf{Skeleton Grid}, a compact $8{\times}5{\times}5$ tensor that distills high-dimensional skeleton features into semantically aligned channels, body-part regions, and temporal segments;
+(3)~\textbf{Cross-Modal Attention Gate} with channel attention driven by skeleton cues and a per-sample confidence gate that adaptively modulates the skeleton contribution based on a normalized jitter index.
+Experiments on NW-UCLA and NTU~RGB+D~60 demonstrate that TAM-GCM achieves 95.69\% accuracy on NW-UCLA, 95.08\% Cross-Subject and 96.91\% Cross-View on NTU~RGB+D~60, consistently outperforming the skeleton-guided baseline~\cite{ref7} by a significant margin and rivaling four-stream skeleton ensembles with only two modalities.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Action recognition, skeleton, RGB, cross-modal attention, graph convolutional network, multi-modal fusion, confidence gating
+\end{IEEEkeywords}
+
+% ============================================================
+%  I. INTRODUCTION
+% ============================================================
+\section{Introduction}\label{sec:intro}
+
+Human Activity Recognition (HAR) from video is a cornerstone task in computer vision, with applications spanning surveillance, elderly care, human-robot interaction, and autonomous driving~\cite{ref1,ref2}.
+Recent progress has been driven by advances in depth sensors, pose estimation algorithms, and computational hardware~\cite{ref1}.
+
+Skeleton-based methods offer notable advantages over conventional RGB approaches.
+Skeleton data represents body structure as a compact set of joint coordinates, inherently invariant to illumination, clothing, and background complexity~\cite{ref3}, with substantially lower computational cost than raw video models~\cite{ref4}.
+However, relying solely on skeleton data creates an information bottleneck: actions such as \emph{drinking water} and \emph{raising hand to mouth} produce nearly identical joint trajectories, and the distinguishing cue---interaction with an object---is available only in the visual modality~\cite{ref5}.
+
+Multi-modal fusion has been shown to overcome single-modality limitations~\cite{ref6,ref7}.
+Nevertheless, most existing approaches employ simple early or late fusion strategies that do not allow the two streams to exchange information during feature learning, failing to fully exploit the complementarity between skeleton and RGB data.
+Recent skeleton-guided fusion methods such as~\cite{ref7} use skeleton joint coordinates to generate pixel-level attention maps for the RGB stream, but they suffer from three key limitations:
+(i)~coarse spatial resolution (fixed $45{\times}45$ pixel blocks);
+(ii)~use of only 5 fixed joints, discarding information from remaining joints;
+(iii)~the attention map is computed outside the deep learning pipeline, breaking end-to-end optimization.
+Moreover, no prior method incorporates a per-sample confidence mechanism to modulate skeleton influence when the skeleton signal is noisy.
+
+This paper proposes \textbf{TAM-GCM} (Topology-Aware Multi-modal Graph Cross-attention Model), which addresses these gaps through three contributions:
+
+\begin{enumerate}
+    \item \textbf{Offset Graph Convolution (OGC):} A residual refinement module inserted into CTR-GCN~\cite{ref23} blocks that learns a compensatory offset from the difference between graph-filtered and original features, mitigating over-smoothing and preserving fine-grained motion cues critical for distinguishing subtle actions.
+
+    \item \textbf{Skeleton Grid:} A compact representation that compresses the high-dimensional CTR-GCN output into an $8{\times}5{\times}5$ tensor encoding 8 learned dynamic channels, 5 anatomical body-part regions, and 5 temporal segments aligned with the ST-ROI representation.
+
+    \item \textbf{Cross-Modal Attention Gate:} A feature-level fusion module comprising skeleton-driven channel attention and a confidence gate. The channel attention reweights 512 RGB feature channels using the Skeleton Grid as query source. The confidence gate produces a per-sample trust coefficient $\alpha \in [0,1]$ conditioned on the Skeleton Grid, global RGB context, and a normalized jitter index, enabling the model to gracefully degrade to RGB-only processing when skeleton quality is poor.
+\end{enumerate}
+
+Extensive experiments on NW-UCLA~\cite{ref32} and NTU~RGB+D~60~\cite{ref13} demonstrate that TAM-GCM achieves state-of-the-art results among multi-modal methods, surpassing the baseline~\cite{ref7} by +5.89\% on NW-UCLA and rivaling four-stream CTR-GCN ensembles using only a single skeleton stream plus RGB.
+
+
+% ============================================================
+%  II. RELATED WORK
+% ============================================================
+\section{Related Work}\label{sec:related}
+
+\subsection{RGB-Based Action Recognition}
+Early approaches applied 2D CNNs~\cite{ref9} frame-by-frame using architectures such as AlexNet~\cite{ref10}, VGG~\cite{ref11}, and ResNet~\cite{ref12}, followed by temporal pooling or LSTMs.
+To model temporal dynamics directly, C3D~\cite{ref14} introduced 3D convolutions, and I3D~\cite{ref15} inflated pretrained 2D kernels into 3D, achieving 84.0\% Cross-Subject on NTU~RGB+D~60.
+Transformer-based methods such as TimeSformer~\cite{ref17} and Video Swin Transformer~\cite{ref18} have achieved 88.8\% Cross-Subject, but all RGB methods share a fundamental weakness: sensitivity to background noise, lighting changes, and viewpoint variations, along with heavy computational requirements.
+
+\subsection{Skeleton-Based Action Recognition}
+Skeleton representations evolved from RNN-based sequential processing~\cite{ref19,ref13} to spatiotemporal graph convolutions.
+ST-GCN~\cite{ref20} pioneered modeling skeleton sequences as spatiotemporal graphs, achieving 81.5\% Cross-Subject on NTU~RGB+D~60 but with a fixed adjacency matrix limiting non-local joint interactions.
+2s-AGCN~\cite{ref22} made the adjacency matrix learnable, reaching 88.5\%.
+CTR-GCN~\cite{ref23} introduced channel-wise topology refinement, learning a per-channel adjacency offset $\Delta A_c$ combined with a shared base matrix:
+\begin{equation}\label{eq:ctrgcn}
+    A_c = A_{\text{shared}} + \alpha \cdot \Delta A_c
+\end{equation}
+achieving 92.4\% Cross-Subject and 96.5\% with four-stream ensemble on NTU~RGB+D~60.
+Despite high accuracy, skeleton-only methods cannot capture object interactions visible only in RGB.
+
+\subsection{Multi-Modal Fusion}
+Early fusion concatenates skeleton heatmaps with RGB at the input level, but this dilutes modality-specific semantics~\cite{ref24}.
+Late fusion trains independent models and combines scores at decision time, preventing information exchange during feature learning~\cite{ref24}.
+PoseConv3D~\cite{ref25} converts skeleton to 3D heatmaps for fusion with RGB via 3D CNN (93.7\% Cross-Subject) but loses graph topology information.
+VPN~\cite{ref26} learns pose embeddings to guide video feature extraction via attention.
+The skeleton-guided baseline~\cite{ref7} uses ST-GCN features to generate a coarse spatial weight map for RGB (91.6\% on NW-UCLA), but the pixel-level blending approach lacks fine-grained control.
+Our work advances this line by performing feature-level fusion with learned channel attention and adaptive per-sample confidence gating.
+
+
+% ============================================================
+%  III. PROPOSED METHOD
+% ============================================================
+\section{Proposed Method: TAM-GCM}\label{sec:method}
+
+\subsection{Architecture Overview}
+TAM-GCM follows an asymmetric two-stream design where skeleton serves as the \emph{guide} for the RGB stream (Fig.~\ref{fig:arch}).
+The \textbf{Skeleton Stream} processes 3D joint coordinates through a CTR-GCN~\cite{ref23} backbone enhanced with Offset Graph Convolution, producing a compact Skeleton Grid.
+The \textbf{RGB Stream} processes Spatiotemporal Region of Interest (ST-ROI) images~\cite{ref7} through ResNet-50~\cite{ref12} pretrained on ImageNet.
+At the junction between Layer2 and Layer3 of ResNet-50, the \textbf{Cross-Modal Attention Gate} injects skeleton information into the 512-channel, $28{\times}28$ feature map via channel attention and confidence gating.
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=\columnwidth]{images/media/image9.png}
+    \caption{Overall architecture of TAM-GCM. The skeleton stream (top) produces a Skeleton Grid that guides the RGB stream (bottom) through the Cross-Modal Attention Gate inserted between Layer2 and Layer3 of ResNet-50.}
+    \label{fig:arch}
+\end{figure}
+
+Table~\ref{tab:arch_compare} summarizes the key architectural differences between TAM-GCM and the baseline~\cite{ref7}.
+
+\begin{table}[t]
+\centering
+\caption{Architectural comparison with baseline~\cite{ref7}.}
+\label{tab:arch_compare}
+\begin{tabular}{@{}lll@{}}
+\toprule
+\textbf{Aspect} & \textbf{Baseline~\cite{ref7}} & \textbf{TAM-GCM} \\
+\midrule
+Skeleton backbone & ST-GCN~\cite{ref20} & CTR-GCN~\cite{ref23} + OGC \\
+RGB backbone & ResNet-18 & ResNet-50 \\
+Fusion level & Pixel-level & Feature-level \\
+Channel attention & None & 512 channel weights \\
+Confidence gate & None & $\alpha \in [0,1]$ per-sample \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Offset Graph Convolution (OGC)}\label{sec:ogc}
+
+Standard CTR-GCN~\cite{ref23} blocks use a residual connection of the form:
+\begin{equation}\label{eq:residual_std}
+    H_{\text{out}} = \text{GCN}(H_{\text{in}}) + \text{down}(H_{\text{in}})
+\end{equation}
+where $\text{down}(\cdot)$ is a channel projection when input and output dimensions differ.
+Stacking multiple such blocks causes \emph{over-smoothing}~\cite{ref35}: the graph convolution acts as a low-pass filter, and after 10 blocks the features of distinct joints converge, losing the fine-grained cues needed to distinguish subtle actions (\eg, pick up with one hand vs.\ two hands).
+
+Inspired by spectral-spatial offset convolution for hyperspectral classification~\cite{ref35}, we propose OGC (Fig.~\ref{fig:ogc}):
+\begin{equation}\label{eq:ogc}
+\begin{split}
+    H_{\text{out}} = \text{ReLU}\big(&\text{GCN}(H_{\text{in}}) \\
+    &+ f_\delta\!\big(\text{down}(H_{\text{in}}) - \text{GCN}(H_{\text{in}})\big) \\
+    &+ \text{down}(H_{\text{in}})\big)
+\end{split}
+\end{equation}
+where $f_\delta$ is a learned compensatory function parameterized by Conv2d~$1{\times}1$, BatchNorm, and Tanh.
+The difference $\text{down}(H_{\text{in}}) - \text{GCN}(H_{\text{in}})$ captures information lost during graph filtering.
+Function $f_\delta$ learns to distill from this residual the components useful for classification.
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=0.85\columnwidth]{images/media/image10.png}
+    \caption{Offset Graph Convolution (OGC) block. The compensatory path learns from the difference between skip and GCN-filtered features.}
+    \label{fig:ogc}
+\end{figure}
+
+Key design choices: (i)~$f_\delta$ is initialized with zero weights, so at the start of training the block reduces to standard CTR-GCN; (ii)~Tanh bounds the offset in $[-1,1]$, preventing unbounded amplification at deep layers (256 channels); (iii)~the additional parameter cost is $\mathcal{O}(C^2)$ per block, negligible relative to the full model.
+
+\subsection{Skeleton Grid}\label{sec:skgrid}
+
+The raw CTR-GCN output has shape $(B, 256, T', V, M)$.
+To create a compact guide signal compatible with the RGB stream, we construct the Skeleton Grid through four steps (Fig.~\ref{fig:skgrid}):
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=\columnwidth]{images/media/image11.png}
+    \caption{Skeleton Grid construction pipeline: person averaging, channel projection ($256 \to 8$), joint grouping ($V \to 5$), and temporal pooling ($T' \to 5$).}
+    \label{fig:skgrid}
+\end{figure}
+
+\textbf{Step 1: Person Averaging.}
+If $M > 1$, features are averaged along the person dimension; otherwise the dimension is removed.
+The result is reshaped:
+\begin{equation}\label{eq:skgrid1}
+    F = \text{mean}_M(\text{feat}_s) \;\to\; F \in \mathbb{R}^{B \times 256 \times (T' \cdot V)}
+\end{equation}
+
+\textbf{Step 2: Channel Projection.}
+A learnable Conv1d projects 256 channels down to $K{=}8$ representative dynamic channels:
+\begin{equation}\label{eq:skgrid2}
+    P = \text{ReLU}\!\big(\text{BN}(\text{Conv1d}_{256 \to 8}(F))\big) \in \mathbb{R}^{B \times 8 \times T' \times V}
+\end{equation}
+
+\textbf{Step 3: Anatomical Joint Grouping.}
+A second Conv1d projects $V$ joints into 5 body-part regions, initialized with anatomical priors:
+\begin{equation}\label{eq:skgrid3}
+    W_{\text{part}}[i,j] = \frac{1}{|G_i|} \quad \text{if joint } j \in G_i, \;\; 0 \text{ otherwise}
+\end{equation}
+where $G_0$--$G_4$ correspond to head\,\&\,spine, left arm, right arm, left leg, and right leg respectively.
+For NTU~RGB+D~60 ($V{=}25$), finger-tip joints are included in arm groups; for NW-UCLA ($V{=}20$), each group contains 4 joints.
+
+\textbf{Step 4: Temporal Pooling.}
+Adaptive average pooling reduces the temporal dimension to $T_{\text{fr}}{=}5$, matching the 5 temporal segments of the ST-ROI image:
+\begin{equation}\label{eq:skgrid4}
+    G \in \mathbb{R}^{B \times 8 \times 5 \times 5}
+\end{equation}
+This tensor encodes three semantic dimensions: 8 learned dynamics channels, 5 body regions, and 5 time segments---only 200 scalars per sample.
+
+\subsection{RGB Stream}\label{sec:rgb}
+
+The RGB stream uses ResNet-50~\cite{ref12} pretrained on ImageNet to process ST-ROI images~\cite{ref7}.
+Each ST-ROI image is a $5P {\times} 5P$ pixel grid composed of $K{=}5$ body-part crops at $L{=}5$ uniformly sampled time steps, resized to $224{\times}224$ and normalized with ImageNet statistics.
+
+The fusion point is placed at the output of Layer2 (512 channels, $28{\times}28$ spatial), following the finding of Feichtenhofer~\etal~\cite{ref24} that intermediate-level fusion significantly outperforms early or late fusion.
+At this level, features are sufficiently semantic to distinguish action-relevant regions from background while retaining enough spatial resolution for the skeleton attention map to be meaningful.
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=\columnwidth]{images/media/image12.png}
+    \caption{Fusion injection point at the output of Layer2 in ResNet-50, where feature maps have 512 channels at $28{\times}28$ spatial resolution.}
+    \label{fig:fusion_point}
+\end{figure}
+
+An auxiliary RGB-only classification head (AdaptiveAvgPool $\to$ Dropout(0.3) $\to$ Linear) branches from the Layer2 output \emph{before} fusion with detached gradients, providing a pure-RGB baseline for the confidence gate (Section~\ref{sec:confgate}).
+This head is active only during training.
+
+\subsection{Cross-Modal Attention Gate}\label{sec:crossattn}
+
+The Cross-Modal Attention Gate receives the Skeleton Grid $G$ and the RGB feature map $F_{\text{rgb}} \in \mathbb{R}^{B \times 512 \times 28 \times 28}$ from Layer2 (Fig.~\ref{fig:crossattn}).
+It produces a modulated feature map $F_{\text{fused}}$ of the same shape.
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=\columnwidth]{images/media/image13.png}
+    \caption{Cross-Modal Attention Gate with channel attention and confidence gating.}
+    \label{fig:crossattn}
+\end{figure}
+
+\subsubsection{Skeleton-Driven Channel Attention}\label{sec:chanattn}
+
+Following the squeeze-and-excitation paradigm~\cite{ref40}, but using the Skeleton Grid as the query source instead of self-attention on the RGB feature map, we compute channel weights:
+\begin{align}
+    z &= \text{Flatten}(G) \in \mathbb{R}^{B \times 200} \label{eq:ca1}\\
+    w_{\text{ch}} &= \sigma\!\big(W^2 \cdot \text{ReLU}(W^1 \cdot z)\big) \in \mathbb{R}^{B \times 512} \label{eq:ca2}\\
+    F_{\text{ch}} &= F_{\text{rgb}} \odot w_{\text{ch}} \in \mathbb{R}^{B \times 512 \times 28 \times 28} \label{eq:ca3}
+\end{align}
+where $W^1 \in \mathbb{R}^{128 \times 200}$ (reduction ratio $r{=}4$, bottleneck $512/4{=}128$), $W^2 \in \mathbb{R}^{512 \times 128}$, $\sigma$ is the sigmoid function, and $\odot$ denotes channel-wise multiplication.
+Sigmoid ensures each channel is reweighted in $[0,1]$: channels irrelevant to the current action are suppressed while action-relevant channels are preserved.
+
+\subsubsection{Confidence Gate}\label{sec:confgate}
+
+Channel attention assumes reliable skeleton input.
+In practice, skeleton quality may be severely degraded due to occlusion, poor lighting, or sensor noise.
+When the skeleton is noisy, the Skeleton Grid carries misleading information that can amplify irrelevant channels, degrading performance below RGB-only.
+TAM-GCM therefore includes a confidence gate that produces a per-sample trust coefficient $\alpha \in [0,1]$.
+
+\textbf{Normalized Jitter Index.}
+We compute a skeleton quality indicator directly from raw joint coordinates without requiring external labels.
+Given normalized 2D coordinates $c_t \in \mathbb{R}^{B \times 2 \times V}$:
+\begin{align}
+    v_t &= c_t - c_{t-1}, \quad a_t = v_t - v_{t-1} \label{eq:jitter1}\\
+    \text{jitter}_v &= \frac{\overline{|a|_v^2}}{\overline{|v|_v}^2 + \epsilon} \label{eq:jitter2}
+\end{align}
+The jitter is averaged over the 5 body-part groups to yield $\mathbf{j} \in \mathbb{R}^{B \times 5}$.
+Smooth motion yields low jitter; noisy skeleton tracking produces high jitter due to erratic accelerations.
+
+\textbf{Gate Network.}
+Three information sources are concatenated:
+\begin{equation}\label{eq:gate_input}
+    x_{\text{gate}} = [z;\; g_{\text{rgb}};\; \mathbf{j}] \in \mathbb{R}^{B \times 717}
+\end{equation}
+where $z \in \mathbb{R}^{B \times 200}$ is the flattened Skeleton Grid, $g_{\text{rgb}} = \text{AdaptiveAvgPool}(F_{\text{rgb}}) \in \mathbb{R}^{B \times 512}$ is the global RGB context, and $\mathbf{j} \in \mathbb{R}^{B \times 5}$ is the jitter index.
+The gate MLP produces:
+\begin{equation}\label{eq:gate_alpha}
+    \alpha = \sigma\!\big(W^2_g \cdot \text{ReLU}(W^1_g \cdot x_{\text{gate}} + b^1_g) + b^2_g\big)
+\end{equation}
+with $W^1_g \in \mathbb{R}^{64 \times 717}$, $W^2_g \in \mathbb{R}^{1 \times 64}$, and dropout~0.1 after ReLU.
+The output bias is initialized to 0.5 ($\sigma(0.5) \approx 0.62$), so the gate starts slightly open, and Xavier initialization with gain~0.1 prevents large initial fluctuations.
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=\columnwidth]{images/media/image15.png}
+    \caption{Confidence gate architecture. Three inputs---Skeleton Grid, global RGB context, and jitter index---are fused to produce a per-sample trust coefficient $\alpha$.}
+    \label{fig:confgate}
+\end{figure}
+
+\subsubsection{Consistency Loss}\label{sec:consloss}
+
+The classification loss alone does not provide direct supervision for the confidence gate.
+We therefore introduce a consistency loss using the auxiliary RGB-only head.
+At each training step, let $\hat{y}_{\text{fused}}$ and $\hat{y}_{\text{rgb}}$ denote the predictions of the fused and RGB-only heads, and let $y$ be the ground-truth label.
+Define $f_c = \mathbf{1}[\hat{y}_{\text{fused}} = y]$ and $r_c = \mathbf{1}[\hat{y}_{\text{rgb}} = y]$.
+Target gate values $\alpha^*$ are assigned as in Table~\ref{tab:gate_rules}.
+
+\begin{table}[t]
+\centering
+\caption{Target gate values for consistency loss.}
+\label{tab:gate_rules}
+\begin{tabular}{@{}cccc@{}}
+\toprule
+$f_c$ (fused) & $r_c$ (RGB) & Interpretation & $\alpha^*$ \\
+\midrule
+Correct & Wrong & Skeleton helps & 1.0 \\
+Correct & Correct & Both correct & 0.9 \\
+Wrong & Correct & Skeleton hurts & 0.0 \\
+Wrong & Wrong & Both wrong & 0.5 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The consistency loss uses weighted Binary Cross-Entropy:
+\begin{equation}\label{eq:cons_loss}
+    \mathcal{L}_{\text{cons}} = \frac{1}{N}\sum_{i=1}^{N} w_i \big[-\alpha_i^* \log(\alpha_i) - (1-\alpha_i^*)\log(1-\alpha_i)\big]
+\end{equation}
+where $w_i = 1.0$ for the first three cases and $w_i = 0.3$ when both are wrong.
+The total loss is:
+\begin{equation}\label{eq:total_loss}
+    \mathcal{L} = \mathcal{L}_{\text{CE}} + \lambda \cdot \mathcal{L}_{\text{cons}}, \quad \lambda = 0.1
+\end{equation}
+
+\subsubsection{Feature Fusion}
+
+The final fused feature map follows a residual design:
+\begin{equation}\label{eq:fusion}
+    F_{\text{fused}} = F_{\text{rgb}} + \alpha \cdot F_{\text{ch}}
+\end{equation}
+When $\alpha \approx 0$ (unreliable skeleton), $F_{\text{fused}} \approx F_{\text{rgb}}$ and the model degrades gracefully to ResNet-50 only.
+When $\alpha \approx 1$ (reliable skeleton), channel attention is fully applied.
+
+% ============================================================
+%  IV. EXPERIMENTS
+% ============================================================
+\section{Experiments}\label{sec:experiments}
+
+\subsection{Datasets}\label{sec:datasets}
+
+\textbf{NW-UCLA}~\cite{ref32} contains 1,494 videos of 10 daily activities captured simultaneously by three Kinect cameras from different viewpoints, with 20-joint skeleton data.
+The standard cross-view protocol trains on views~1\,\&\,2 and tests on view~3, directly evaluating cross-view generalization.
+
+\textbf{NTU~RGB+D~60}~\cite{ref13} is a large-scale benchmark with 56,880 videos of 60 action classes performed by 40 subjects, captured by three Kinect~v2 cameras providing 25-joint skeleton data.
+Two standard protocols are used: \textit{Cross-Subject} (X-Sub) splits by performer identity, and \textit{Cross-View} (X-View) splits by camera viewpoint.
+
+Both datasets provide synchronized skeleton and RGB data, making them ideal for evaluating multi-modal architectures.
+ST-ROI images~\cite{ref7} are constructed by cropping $P{\times}P$ patches around 5 key joints (head, left/right wrists, left/right ankles) at 5 uniformly sampled frames, forming a $5P{\times}5P$ grid resized to $224{\times}224$.
+Crop size $P{=}96$ for NW-UCLA and $P{=}48$ for NTU~RGB+D~60.
+
+\subsection{Implementation Details}
+
+Training proceeds in two stages.
+\textbf{Stage~1} trains the skeleton stream (CTR-GCN + OGC) in isolation: 65 epochs with SGD (lr~0.1, momentum~0.9, Nesterov, weight decay~$10^{-4}$, step decay at epoch~50, 5-epoch warm-up) on NW-UCLA; 65 epochs with SGD (lr~0.8, weight decay~$1.6{\times}10^{-3}$, step decay at epochs~35 and 55) on NTU~RGB+D~60.
+Skeleton input is padded/interpolated to 52 frames for NW-UCLA and 64 frames for NTU~RGB+D~60 with random temporal cropping during training and center cropping during testing.
+Random viewpoint augmentation ($\alpha, \beta \sim \mathcal{U}(-60^\circ, 60^\circ)$, $s \sim \mathcal{U}(0.5, 1.5)$) and min-max normalization to $[-1,1]$ are applied for NW-UCLA.
+
+\textbf{Stage~2} freezes the skeleton backbone, loads pretrained weights, and trains the full model (ResNet-50 + Cross-Modal Attention Gate): 80 epochs with SGD (lr~0.005, cosine annealing, label smoothing~0.1, consistency weight $\lambda{=}0.1$, 5-epoch warm-up) on NW-UCLA; 80 epochs with SGD (lr~0.16, step decay at epochs~30 and 60) on NTU~RGB+D~60.
+
+Hardware: 2$\times$NVIDIA Tesla T4 (12\,GB) for NW-UCLA; NVIDIA A100 (96\,GB) for NTU~RGB+D~60.
+
+\subsection{Results on NW-UCLA}\label{sec:res_nwucla}
+
+\subsubsection{Skeleton Stream Ablation}
+Table~\ref{tab:ogc_nwucla} shows that OGC improves single-stream Joint accuracy from 93.1\% to 94.18\% (+1.08\%) and the four-stream ensemble from 96.5\% to 96.77\%.
+Per-class analysis reveals that OGC particularly improves actions requiring fine-grained cues: \emph{donning} increases from 84\% to 95\% (+11\%), and confusion between \emph{drop trash} and \emph{walk around} decreases from 12\% to 10\%.
+
+\begin{table}[t]
+\centering
+\caption{Skeleton stream results on NW-UCLA (\% accuracy).}
+\label{tab:ogc_nwucla}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+\textbf{Method} & \textbf{J} & \textbf{B} & \textbf{J+B} & \textbf{4-stream} \\
+\midrule
+ST-GCN~\cite{ref20} & 93.1 & -- & -- & -- \\
+2s-AGCN~\cite{ref22} & 92.0 & 92.2 & 92.2 & 95.0 \\
+CTR-GCN~\cite{ref23} & 93.1 & 92.75 & -- & 96.5 \\
+\textbf{CTR-GCN + OGC} & \textbf{94.18} & \textbf{93.75} & \textbf{95.9} & \textbf{96.77} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsubsection{Full Model Comparison}
+Table~\ref{tab:full_nwucla} presents the full model comparison.
+TAM-GCM achieves \textbf{95.69\%}, surpassing the baseline~\cite{ref7} by +5.89\% and all other multi-modal methods.
+Notably, this result uses only two modalities (one Joint stream + RGB), compared to CTR-GCN's four-stream skeleton ensemble (96.5\%).
+
+\begin{table}[t]
+\centering
+\caption{Comparison with state-of-the-art on NW-UCLA (\%).}
+\label{tab:full_nwucla}
+\begin{tabular}{@{}llc@{}}
+\toprule
+\textbf{Method} & \textbf{Modality} & \textbf{Acc.} \\
+\midrule
+PoseConv3D~\cite{ref25} & Skel.+RGB & 86.9 \\
+Baseline~\cite{ref7} & Skel.+RGB & 89.8 \\
+SeparableSTA~\cite{ref45} & Skel.+RGB & 92.40 \\
+P-I3D~\cite{ref46} & Skel.+RGB & 93.10 \\
+VPN~\cite{ref26} & Skel.+RGB & 93.50 \\
+2s-AGCN~\cite{ref22} & Skel.~(J+B) & 95.0 \\
+\textbf{TAM-GCM (ours)} & \textbf{Skel.+RGB} & \textbf{95.69} \\
+\midrule
+CTR-GCN~\cite{ref23} & Skel.~(4-stream) & 96.5 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Per-class analysis (Fig.~\ref{fig:perclass_nwucla}) shows TAM-GCM excels at object-interaction actions: \emph{pick up one hand} reaches 93.8\% vs.\ 85.4\% for CTR-GCN (+8.4\%), as channel attention amplifies RGB channels detecting object edges invisible to skeleton.
+Late-fusion ensemble further improves difficult cases: \emph{walk around} rises from 85.7\%/65.3\% (individual streams) to 91.8\%.
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=\columnwidth]{images/media/image18.png}
+    \caption{Per-class accuracy comparison on NW-UCLA.}
+    \label{fig:perclass_nwucla}
+\end{figure}
+
+\subsection{Results on NTU RGB+D 60}\label{sec:res_ntu}
+
+\subsubsection{Skeleton Stream Ablation}
+On Cross-View, CTR-GCN + OGC achieves 95.0\% Joint accuracy (+0.37\% over original CTR-GCN).
+On Cross-Subject, it achieves 89.79\% (+0.5\%).
+The improvement is concentrated on fine-grained actions: \emph{taking a selfie} (+15\%), \emph{typing on keyboard} (+14\%), \emph{drink water} (+10\%).
+
+\subsubsection{Full Model Comparison}
+Table~\ref{tab:full_ntu} presents the comprehensive comparison.
+With late-fusion ensemble ($\text{score} = \text{softmax}(\hat{y}_{\text{fused}}) + \alpha_e \cdot \text{softmax}(\hat{y}_{\text{gcn}})$, $\alpha_e{=}0.7$), TAM-GCM achieves \textbf{95.08\%} X-Sub and \textbf{96.91\%} X-View.
+
+\begin{table}[t]
+\centering
+\caption{Comparison on NTU~RGB+D~60 (\% accuracy).}
+\label{tab:full_ntu}
+\begin{tabular}{@{}llcccc@{}}
+\toprule
+\textbf{Method} & \textbf{Modality} & \textbf{X-Sub} & \textbf{X-View} & \textbf{Params} \\
+\midrule
+ST-GCN~\cite{ref20} & Skel. & 81.5 & 88.3 & 3.1M \\
+2s-AGCN~\cite{ref22} & Skel.~(J+B) & 88.5 & 95.1 & 3.5M \\
+CTR-GCN~\cite{ref23} & Skel.~(4-str.) & 92.4 & 96.5 & 5.6M \\
+Baseline~\cite{ref7} & Skel.+RGB & 91.5 & 95.0 & -- \\
+MMFF & Skel.+RGB & 89.6 & 96.3 & 29.1M \\
+MMNet~\cite{ref6} & Skel.+RGB & 93.9 & 97.5 & 34.2M \\
+\textbf{TAM-GCM} & \textbf{Skel.+RGB} & \textbf{95.08} & \textbf{96.91} & \textbf{25.5M} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsubsection{Per-Class Analysis}
+
+TAM-GCM shows the most dramatic improvement on object-interaction actions where skeleton alone fails to distinguish the interacted object (Table~\ref{tab:perclass_ntu}).
+For example, \emph{writing} (A12) improves from 66.7\% (skeleton) to 86.0\% (guided ResNet), and \emph{typing} (A30) from 76.9\% to 94.9\%.
+Channel attention amplifies RGB channels that detect keyboards, pens, and paper---features invisible to the skeleton.
+
+\begin{table}[t]
+\centering
+\caption{Per-class improvements on NTU~RGB+D~60 X-View.}
+\label{tab:perclass_ntu}
+\begin{tabular}{@{}clccc@{}}
+\toprule
+\textbf{ID} & \textbf{Action} & \textbf{GCN} & \textbf{Guided} & \textbf{Ens.} \\
+\midrule
+A12 & Writing & 66.7 & 86.0 & 85.7 \\
+A30 & Typing & 76.9 & 94.9 & 94.6 \\
+A29 & Phone & 82.0 & 92.7 & 92.7 \\
+A10 & Clapping & 88.9 & 93.7 & 94.0 \\
+A37 & Wipe face & 94.3 & 98.7 & 99.1 \\
+A2 & Eat meal & 91.1 & 94.6 & 94.6 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Conversely, fast/occluded actions where RGB suffers motion blur are handled better by the skeleton stream: \emph{sneeze} drops from 94.6\% to 89.6\% on the guided branch, but the ensemble recovers to 93.4\%.
+This complementary error pattern validates the confidence gating mechanism: the gate learns to suppress skeleton influence when it introduces noise and to leverage it when it provides discriminative guidance.
+
+\subsubsection{Qualitative Visualization}
+
+Fig.~\ref{fig:gradcam} shows GradCAM visualizations after Layer2 for two representative actions.
+For \emph{writing}, the skeleton-guided attention highlights the hand and writing surface regions, while for \emph{falling down}, the rapid motion produces blurred ST-ROI patches and the model relies primarily on the skeleton stream ($\alpha \approx 0$).
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=\columnwidth]{images/media/image21.png}
+    \caption{ST-ROI image and Skeleton Grid features for \emph{writing} (A12). The skeleton cues successfully direct attention to hand regions interacting with writing instruments.}
+    \label{fig:gradcam}
+\end{figure}
+
+% ============================================================
+%  V. CONCLUSION
+% ============================================================
+\section{Conclusion}\label{sec:conclusion}
+
+We presented TAM-GCM, an asymmetric two-stream architecture for skeleton-guided multi-modal action recognition.
+Three contributions---Offset Graph Convolution, Skeleton Grid, and the Cross-Modal Attention Gate with confidence gating---enable effective feature-level fusion where the skeleton stream guides the RGB stream to focus on action-relevant regions while adapting to varying skeleton quality.
+
+Experiments on NW-UCLA (95.69\%) and NTU~RGB+D~60 (95.08\% X-Sub, 96.91\% X-View) demonstrate consistent improvements over the baseline (+5.89\% on NW-UCLA) and competitive performance against four-stream skeleton ensembles using only two modalities.
+Per-class analysis confirms that the architecture excels at object-interaction actions (\eg, writing, typing) where visual context is essential, while the confidence gate prevents performance degradation on fast-motion actions with poor RGB quality.
+
+\textbf{Limitations and Future Work.}
+The model depends on skeleton extraction quality; when skeleton detection fails entirely, the guidance mechanism becomes inactive.
+The dual-backbone architecture (ResNet-50 + CTR-GCN, 25.5M parameters) is not yet suitable for real-time edge deployment.
+Future directions include: (i)~temporal attention and adaptive frame sampling for fast-motion actions; (ii)~lightweight backbones (\eg, MobileNet) or knowledge distillation~\cite{ref49} for edge deployment; (iii)~language-guided prompts as a third modality~\cite{ref50} to provide semantic disambiguation for actions with similar motion patterns.
+
+% ============================================================
+%  ACKNOWLEDGMENT
+% ============================================================
+\section*{Acknowledgment}
+
+The authors thank M.Sc.\ Tran Thanh Nha and M.Sc.\ Truong Thi Thanh Tuyen for their guidance, and all volunteers who participated in dataset construction.
+
+% ============================================================
+%  REFERENCES
+% ============================================================
+\begin{thebibliography}{50}
+
+\bibitem{ref1}
+B.~\etal, ``Vision-based human activity recognition: a survey,'' \textit{Multimedia Tools and Applications}, 2020.
+
+\bibitem{ref2}
+S.~\etal, ``Application of human activity/action recognition: a review,'' \textit{Multimedia Tools and Applications}, 2025.
+
+\bibitem{ref3}
+R.~\etal, ``Robust gait recognition: a comprehensive survey,'' \textit{Biometrics}, 2019.
+
+\bibitem{ref4}
+J.~\etal, ``RTMPose: Real-time multi-person pose estimation based on MMPose,'' 2023.
+
+\bibitem{ref5}
+A.~Gupta, ``Quo vadis, skeleton action recognition?,'' \textit{IJCV}, 2021.
+
+\bibitem{ref6}
+Z.~Wang \etal, ``A comprehensive survey on RGB-D-based human action recognition,'' \textit{EURASIP}, 2025.
+
+\bibitem{ref7}
+B.~X.~B.~Yu, Y.~Liu, and K.~C.~C.~Chan, ``Skeleton focused human activity recognition in RGB video,'' \textit{arXiv:2004.13979}, 2020.
+
+\bibitem{ref9}
+K.~O'Shea and R.~Nash, ``An introduction to convolutional neural networks,'' \textit{arXiv:1511.08458}, 2015.
+
+\bibitem{ref10}
+A.~Krizhevsky, I.~Sutskever, and G.~E.~Hinton, ``ImageNet classification with deep convolutional neural networks,'' in \textit{NeurIPS}, 2012, pp.~1097--1105.
+
+\bibitem{ref11}
+K.~Simonyan and A.~Zisserman, ``Very deep convolutional networks for large-scale image recognition,'' in \textit{ICLR}, 2015.
+
+\bibitem{ref12}
+K.~He, X.~Zhang, S.~Ren, and J.~Sun, ``Deep residual learning for image recognition,'' in \textit{Proc. IEEE CVPR}, 2015, pp.~770--778.
+
+\bibitem{ref13}
+A.~Shahroudy, J.~Liu, T.-T.~Ng, and G.~Wang, ``NTU RGB+D: A large scale dataset for 3D human activity analysis,'' in \textit{Proc. IEEE CVPR}, 2016, pp.~1010--1019.
+
+\bibitem{ref14}
+D.~Tran \etal, ``Learning spatiotemporal features with 3D convolutional networks,'' in \textit{ICCV}, 2015.
+
+\bibitem{ref15}
+J.~Carreira and A.~Zisserman, ``Quo vadis, action recognition? A new model and the Kinetics dataset,'' in \textit{Proc. IEEE CVPR}, 2017, pp.~6299--6308.
+
+\bibitem{ref17}
+G.~Bertasius, H.~Wang, and L.~Torresani, ``Is space-time attention all you need for video understanding?,'' in \textit{ICML}, 2021, pp.~813--824.
+
+\bibitem{ref18}
+Z.~Liu \etal, ``Video Swin Transformer,'' in \textit{Proc. IEEE CVPR}, 2022, pp.~3202--3211.
+
+\bibitem{ref19}
+Y.~Du, W.~Wang, and L.~Wang, ``Hierarchical recurrent neural network for skeleton based action recognition,'' in \textit{Proc. IEEE CVPR}, 2015, pp.~1110--1118.
+
+\bibitem{ref20}
+S.~Yan, Y.~Xiong, and D.~Lin, ``Spatial temporal graph convolutional networks for skeleton-based action recognition,'' in \textit{AAAI}, 2018.
+
+\bibitem{ref22}
+L.~Shi, Y.~Zhang, J.~Cheng, and H.~Lu, ``Two-stream adaptive graph convolutional networks for skeleton-based action recognition,'' \textit{arXiv:1805.07694}, 2018.
+
+\bibitem{ref23}
+Y.~Chen, Z.~Zhang, C.~Yuan, B.~Li, Y.~Deng, and W.~Hu, ``Channel-wise topology refinement graph convolution for skeleton-based action recognition,'' in \textit{Proc. IEEE ICCV}, 2021.
+
+\bibitem{ref24}
+C.~Feichtenhofer, A.~Pinz, and A.~Zisserman, ``Convolutional two-stream network fusion for video action recognition,'' in \textit{CVPR}, 2016.
+
+\bibitem{ref25}
+H.~Duan, Y.~Zhao, K.~Chen, D.~Lin, and B.~Dai, ``Revisiting skeleton-based action recognition,'' in \textit{CVPR}, 2022.
+
+\bibitem{ref26}
+S.~Das, S.~Sharma, R.~Dai, F.~Bremond, and M.~Thonnat, ``VPN: Learning video-pose embedding for activities of daily living,'' in \textit{ECCV}, 2020.
+
+\bibitem{ref32}
+J.~Wang, X.~Nie, Y.~Xia, Y.~Wu, and S.-C.~Zhu, ``Cross-view action modeling, learning, and recognition,'' in \textit{Proc. IEEE CVPR}, 2014, pp.~2649--2656.
+
+\bibitem{ref35}
+M.~Zhang, H.~Luo, W.~Song, H.~Mei, and C.~Su, ``Spectral-spatial offset graph convolutional networks for hyperspectral image classification,'' \textit{Remote Sensing}, vol.~13, no.~21, p.~4342, 2021.
+
+\bibitem{ref40}
+J.~Hu, L.~Shen, and G.~Sun, ``Squeeze-and-excitation networks,'' in \textit{CVPR}, 2018, pp.~7132--7141.
+
+\bibitem{ref45}
+S.~Das \etal, ``Toyota Smarthome: Real-world activities of daily living,'' in \textit{IEEE}, 2019.
+
+\bibitem{ref46}
+S.~Das, A.~Chaudhary, F.~Bremond, and M.~Thonnat, ``Where to focus on for human action recognition?,'' in \textit{Proc. IEEE WACV}, 2019.
+
+\bibitem{ref49}
+G.~Hinton, O.~Vinyals, and J.~Dean, ``Distilling the knowledge in a neural network,'' \textit{arXiv:1503.02531}, 2015.
+
+\bibitem{ref50}
+C.~Xiang \etal, ``Generative action description prompts for skeleton-based action recognition,'' in \textit{Proc. IEEE/CVF ICCV}, 2023, pp.~10276--10285.
+
+\end{thebibliography}
+
+\end{document}
